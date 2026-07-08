@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../settings_screen.dart';
 
+
 class DocumentsScreen extends StatefulWidget {
   const DocumentsScreen({super.key});
 
@@ -28,13 +29,13 @@ class _DocumentsScreenState extends State<DocumentsScreen> {
 
     DocumentItem(
       title: "Vehicle Photo",
-      subtitle: "Upload front side of your Riksha",
+      subtitle:"Upload front side of your Riksha",
       icon: "assets/autodocument.png",
       verified: true,
     ),
 
     DocumentItem(
-      title: "Aadhaar Card",
+      title:"Aadhaar Card",
       subtitle: "Upload front side of your Aadhaar",
       icon: "assets/document.png",
       verified: true,
@@ -97,7 +98,7 @@ class _DocumentsScreenState extends State<DocumentsScreen> {
 
                   ),
 
-                  const Expanded(
+                   Expanded(
 
                     child: Text(
 
@@ -440,7 +441,7 @@ class _DocumentsScreenState extends State<DocumentsScreen> {
 
             ),
 
-            child: const Text(
+            child:  Text(
 
               "Update Now",
 

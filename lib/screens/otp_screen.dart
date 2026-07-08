@@ -218,6 +218,7 @@ class _OTPScreenState extends State<OTPScreen> {
                   length: 6,
                   controller: otpController,
                   keyboardType: TextInputType.number,
+                  autoDismissKeyboard: false,
 
                   animationType: AnimationType.fade,
 

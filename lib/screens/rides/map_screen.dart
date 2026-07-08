@@ -124,6 +124,8 @@ class _MapScreenState extends State<MapScreen> {
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
 
+    int completedRides = 5; // Dummy value for frontend
+
     return Scaffold(
       key: _scaffoldKey,
       drawer: SizedBox(
@@ -293,8 +295,7 @@ class _MapScreenState extends State<MapScreen> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children:  [
 
-                                    Text(
-                                      "Todays Rides",
+                                    Text(AppText.getText("Todays Rides"),
                                       style: TextStyle(
                                         fontSize: 14,
                                         fontWeight: FontWeight.w700,
@@ -303,13 +304,16 @@ class _MapScreenState extends State<MapScreen> {
 
                                     SizedBox(height: 15),
 
-                                    Text(
-                                      "5 Rides Completed",
-                                      style: TextStyle(
-                                        fontSize: 16,
-                                        fontWeight: FontWeight.w700,
-                                      ),
-                                    ),
+
+              Text(
+              "$completedRides ${AppText.getText("Rides Completed")}",
+            style: const TextStyle(
+              fontSize: 16,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+
+
                                   ],
                                 ),
                               ),
@@ -443,10 +447,10 @@ class _MapScreenState extends State<MapScreen> {
                             children: [
 
                               RichText(
-                                text: const TextSpan(
+                                text: TextSpan(
                                   children: [
                                     TextSpan(
-                                      text: "Time left today: ",
+                                      text: AppText.getText("Time left today: "),
                                       style: TextStyle(
                                         color: Colors.black,
                                         fontSize: 14,
@@ -467,10 +471,10 @@ class _MapScreenState extends State<MapScreen> {
                               const SizedBox(height: 6),
 
                               RichText(
-                                text: const TextSpan(
+                                text:  TextSpan(
                                   children: [
                                     TextSpan(
-                                      text: "Days Left: ",
+                                      text: AppText.getText("Days Left: "),
                                       style: TextStyle(
                                         color: Colors.black,
                                         fontSize: 14,

@@ -20,7 +20,7 @@ class _LoginScreenState extends State<LoginScreen> {
   // 🔥 LOGIN API FUNCTION
   Future<void> loginDriver() async {
 
-    final url = Uri.parse("http://10.95.155.50:5000/api/driver/login");
+    final url = Uri.parse("http://10.126.88.50:5000/api/driver/login");
 
     try {
 

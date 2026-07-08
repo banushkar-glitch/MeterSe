@@ -3,6 +3,13 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import '../slidedrawer/slidebar_screen.dart';
 import 'rideaccept_screen.dart';
 import '../slidedrawer/reject_slider.dart';
+import '../../utils/app_text.dart';
+
+/// these imports are of direction api
+import 'package:flutter_polyline_points/flutter_polyline_points.dart';
+import 'package:http/http.dart' as http;
+import 'dart:convert';
+
 class NewRideRequestScreen extends StatefulWidget {
   const NewRideRequestScreen({super.key});
 
@@ -18,6 +25,9 @@ class _NewRideRequestScreenState
 
   GoogleMapController? mapController;
 
+///direction api
+  String googleApiKey = "AIzaSyBnFfcdwX3UJB9LPbDSZmj3KJ1XYulcrgU";
+
   final LatLng pickupPoint =
   const LatLng(18.5204, 73.8567);
 
@@ -28,6 +38,9 @@ class _NewRideRequestScreenState
 
   Set<Polyline> polylines = {};
 
+   ///direction api
+  List<LatLng> polylineCoordinates = [];
+
   @override
   void initState() {
     super.initState();
@@ -37,32 +50,41 @@ class _NewRideRequestScreenState
       Marker(
         markerId: const MarkerId("pickup"),
         position: pickupPoint,
-        infoWindow:
-        const InfoWindow(title: "Pickup"),
+        infoWindow: InfoWindow(
+            title: AppText.getText("Pickup"),
+        ),
       ),
 
       Marker(
         markerId: const MarkerId("drop"),
         position: dropPoint,
         infoWindow:
-        const InfoWindow(title: "Drop"),
+         InfoWindow(title: AppText.getText("Drop"),
+         ),
       ),
     };
 
-    polylines = {
-
-      Polyline(
-        polylineId:
-        const PolylineId("route"),
-        color: Colors.black,
-        width: 5,
-        points: [
-          pickupPoint,
-          dropPoint,
-        ],
-      ),
-    };
+    polylines = {};
+    getDirections();
   }
+
+  ///get direction api
+  Future<void> getDirections() async {
+
+    final url =
+        "https://maps.googleapis.com/maps/api/directions/json?"
+        "origin=${pickupPoint.latitude},${pickupPoint.longitude}"
+        "&destination=${dropPoint.latitude},${dropPoint.longitude}"
+        "&key=$googleApiKey";
+
+    print(url);
+
+    final response = await http.get(Uri.parse(url));
+
+    print("STATUS CODE = ${response.statusCode}");
+    print("BODY = ${response.body}");
+  }
+
 
   @override
   Widget build(BuildContext context) {
@@ -102,7 +124,7 @@ class _NewRideRequestScreenState
                 ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
-                  children: const [
+                  children:  [
 
                     Icon(
                       Icons.location_on,
@@ -112,8 +134,7 @@ class _NewRideRequestScreenState
 
                     SizedBox(width: 8),
 
-                    Text(
-                      "New Ride Request",
+                    Text(AppText.getText("New Ride Request"),
                       style: TextStyle(
                         color: Colors.white,
                         fontSize: 20,
@@ -188,14 +209,13 @@ class _NewRideRequestScreenState
                           const CircleAvatar(
                             radius: 18,
                             backgroundImage:
-                            AssetImage("assets/profile.png"),
+                            AssetImage("assets/Avatar.png"),
                           ),
 
                           const SizedBox(width: 18),
 
-                          const Expanded(
-                            child: Text(
-                              "Neha",
+                           Expanded(
+                            child: Text(AppText.getText("Neha"),
                               style: TextStyle(
                                 fontSize: 19,
                                 fontWeight: FontWeight.w500,
@@ -211,8 +231,7 @@ class _NewRideRequestScreenState
 
                           const SizedBox(width: 3),
 
-                          const Text(
-                            "4.9",
+                           Text(AppText.getText("4.9"),
                             style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.w500,
@@ -242,17 +261,15 @@ class _NewRideRequestScreenState
 
                           const SizedBox(width: 8),
 
-                          const Expanded(
-                            child: Text(
-                              "Shivaji Nagar",
+                           Expanded(
+                            child: Text(AppText.getText("Shivaji Nagar"),
                               style: TextStyle(
                                 fontSize: 15,
                               ),
                             ),
                           ),
 
-                          const Text(
-                            "0.5 km",
+                           Text(AppText.getText("0.5 km"),
                             style: TextStyle(
                               fontSize: 15,
                             ),
@@ -274,17 +291,15 @@ class _NewRideRequestScreenState
 
                           const SizedBox(width: 8),
 
-                          const Expanded(
-                            child: Text(
-                              "Hinjewadi Phase 1",
+                           Expanded(
+                            child: Text(AppText.getText("Hinjewadi Phase 1"),
                               style: TextStyle(
                                 fontSize: 15,
                               ),
                             ),
                           ),
 
-                          const Text(
-                            "9.5 km",
+                           Text(AppText.getText("9.5 km"),
                             style: TextStyle(
                               fontSize: 15,
                             ),
@@ -319,8 +334,7 @@ class _NewRideRequestScreenState
                       children: [
 
                         Center(
-                          child: Text(
-                            "Swipe to Accept",
+                          child: Text(AppText.getText("Swipe to Accept"),
                             style: TextStyle(
                               color: Colors.white,
                               fontSize: size.width * 0.050,
@@ -420,8 +434,7 @@ class _NewRideRequestScreenState
                     Icons.close,
                     color: Colors.red,
                   ),
-                  label: Text(
-                    "Reject",
+                  label: Text(AppText.getText("Reject"),
                     style: TextStyle(
                       color: Colors.red,
                       fontSize: size.width * 0.045,

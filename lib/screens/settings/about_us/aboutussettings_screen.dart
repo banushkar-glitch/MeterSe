@@ -58,11 +58,9 @@ class _AboutUsScreenState extends State<AboutUsScreen> {
 
                   ),
 
-                  const Expanded(
+                   Expanded(
 
-                    child: Text(
-
-                      "About us!",
+                    child: Text("About us!",
 
                       textAlign: TextAlign.center,
 
@@ -129,9 +127,7 @@ class _AboutUsScreenState extends State<AboutUsScreen> {
             /// POWERED TEXT (FIXED)
             //////////////////////////////////////////////////////
 
-            const Text(
-
-              "Driven by Trust. Powered by Technology.",
+             Text("Driven by Trust. Powered by Technology.",
 
               style: TextStyle(
                 fontSize: 18,
@@ -184,7 +180,7 @@ class _AboutUsScreenState extends State<AboutUsScreen> {
 
                   policySection(
 
-                    title: "Our Mission",
+                    title:"Our Mission",
 
                     description:
                     "To make every ride convenient, comfortable and "
@@ -204,7 +200,7 @@ class _AboutUsScreenState extends State<AboutUsScreen> {
 
                           policySection(
 
-                            title: "Our Vision",
+                            title:"Our Vision",
 
                             description:
                             "To become the most trusted mobility platform that "
@@ -224,7 +220,7 @@ class _AboutUsScreenState extends State<AboutUsScreen> {
 
                           policySection(
 
-                            title: "Our Values",
+                            title:"Our Values",
 
                             description:
                             "We prioritize the safety of our riders and drivers. "

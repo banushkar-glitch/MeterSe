@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'map_screen.dart';
 import '../slidedrawer/slidebar_screen.dart';
+import '../../utils/app_text.dart';
 class ReviewUpdateScreen extends StatefulWidget {
   const ReviewUpdateScreen({super.key});
 
@@ -89,7 +90,7 @@ class _ReviewUpdateScreen extends State<ReviewUpdateScreen> {
                   ),
 
                   Expanded(
-                    child: Text("Ride Completed",
+                    child: Text(AppText.getText("Ride Completed"),
                       textAlign: TextAlign.center,
                       style: const TextStyle(
                         fontSize: 20,
@@ -134,8 +135,8 @@ class _ReviewUpdateScreen extends State<ReviewUpdateScreen> {
                     const SizedBox(height: 20),
 
                     /// TITLE
-                    const Text(
-                      "Thank you for your review !",
+                     Text(AppText.getText(
+                      "Thank you for your review !"),
                       style: TextStyle(
                         fontSize: 20,
                         fontWeight: FontWeight.w700,

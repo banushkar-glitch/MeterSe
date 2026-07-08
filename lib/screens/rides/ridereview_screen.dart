@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'map_screen.dart';
 import 'reviewupdated_screen.dart';
 import '../slidedrawer/slidebar_screen.dart';
+import '../../utils/app_text.dart';
 class RateRideScreen extends StatefulWidget {
   const RateRideScreen({super.key});
 
@@ -75,9 +76,9 @@ class _RateRideScreenState extends State<RateRideScreen> {
                       ),
                     ),
 
-                    const Expanded(
-                      child: Text(
-                        "RIDE COMPLETED",
+                     Expanded(
+                      child: Text(AppText.getText(
+                        "RIDE COMPLETED"),
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontSize: 20,
@@ -130,8 +131,8 @@ class _RateRideScreenState extends State<RateRideScreen> {
                             );
 
                           },
-                          child: const Text(
-                            "Skip",
+                          child: Text(AppText.getText(
+                            "Skip"),
                             style: TextStyle(
                               fontSize: 16,
                               decoration: TextDecoration.underline,
@@ -149,8 +150,8 @@ class _RateRideScreenState extends State<RateRideScreen> {
 
                       const SizedBox(height: 5),
 
-                      const Text(
-                        "Ride Completed!",
+                       Text(AppText.getText(
+                        "Ride Completed!"),
                         style: TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.bold,
@@ -159,8 +160,8 @@ class _RateRideScreenState extends State<RateRideScreen> {
 
                       const SizedBox(height: 3),
 
-                      const Text(
-                        "How was your experience?",
+                       Text(AppText.getText(
+                        "How was your experience?"),
                         style: TextStyle(
                           fontSize: 9,
                         ),
@@ -186,8 +187,8 @@ class _RateRideScreenState extends State<RateRideScreen> {
 
                       const SizedBox(height: 1),
 
-                      const Text(
-                        "Rate your Experience",
+                       Text(AppText.getText(
+                        "Rate your Experience"),
                         style: TextStyle(
                           fontSize: 18,
                         ),
@@ -195,8 +196,8 @@ class _RateRideScreenState extends State<RateRideScreen> {
 
                       const SizedBox(height: 10),
 
-                      const Text(
-                        "Your feedback helps us improve",
+                       Text(AppText.getText(
+                        "Your Feedback Helps Us Improve"),
                         style: TextStyle(
                           fontSize: 18,
                         ),
@@ -230,8 +231,8 @@ class _RateRideScreenState extends State<RateRideScreen> {
                         ),
                       ),
 
-                      const Text(
-                        "Write a review (optional)",
+                       Text(AppText.getText(
+                        "Write a review (optional)"),
                         style: TextStyle(
                           fontSize: 12,
                         ),
@@ -255,8 +256,8 @@ class _RateRideScreenState extends State<RateRideScreen> {
                         child: TextField(
                           controller: reviewController,
 
-                          decoration: const InputDecoration(
-                            hintText: "Enter your review",
+                          decoration: InputDecoration(
+                            hintText: AppText.getText("Enter your Review"),
                             border: InputBorder.none,
                             contentPadding: EdgeInsets.symmetric(
                               horizontal: 12,
@@ -293,9 +294,9 @@ class _RateRideScreenState extends State<RateRideScreen> {
 
                           },
 
-                          child: const Center(
-                            child: Text(
-                              "Submit Review",
+                          child: Center(
+                            child: Text(AppText.getText(
+                              "Submit Review"),
                               style: TextStyle(
                                 fontSize: 12,
                                 fontWeight: FontWeight.bold,

@@ -31,7 +31,7 @@ dependencies:
   flutter:
     sdk: flutter
 
-  http: ^0.13.6
+  http: ^1.6.0
   google_maps_flutter: ^2.5.0
   geolocator: ^10.1.0
   firebase_core: ^2.25.4
@@ -40,6 +40,9 @@ dependencies:
   shared_preferences: ^2.2.3
   slide_to_act: ^2.0.2
   pin_code_fields: ^8.0.1
+  # below 2 are for direction api
+  flutter_polyline_points: ^2.0.0
+
 
 
   # The following adds the Cupertino Icons font to your application.
@@ -81,6 +84,8 @@ flutter:
     - assets/account.png
     - assets/payment.png
     - assets/message.png
+    - assets/locationmap.png
+    - assets/Avatar.png
 
   fonts:
     - family: InriaSerif

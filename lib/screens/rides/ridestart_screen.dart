@@ -3,6 +3,7 @@ import 'dropride_screen.dart';
 import '../slidedrawer/reject_slider.dart';
 import '../slidedrawer/slidebar_screen.dart';
 import '../slidedrawer/rejectbox.dart';
+import '../../utils/app_text.dart';
 class RideStartedScreen extends StatefulWidget {
   const RideStartedScreen({super.key});
 
@@ -58,9 +59,9 @@ class _RideStartedScreenState extends State<RideStartedScreen> {
                         ),
                       ),
 
-                      const Expanded(
-                        child: Text(
-                          "Active Ride",
+                       Expanded(
+                        child: Text(AppText.getText(
+                          "Active Ride"),
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             fontFamily: 'Geologica',
@@ -111,8 +112,8 @@ class _RideStartedScreenState extends State<RideStartedScreen> {
                             child: ClipRRect(
                               borderRadius:
                               BorderRadius.circular(0),
-                              child: Image.network(
-                                "https://maps.gstatic.com/tactile/basepage/pegman_sherlock.png",
+                              child: Image.asset(
+                                "assets/locationmap.png",
                                 fit: BoxFit.cover,
                               ),
                             ),
@@ -141,8 +142,8 @@ class _RideStartedScreenState extends State<RideStartedScreen> {
                               child: Column(
                                 children: [
 
-                                  const Text(
-                                    "PICK UP DETAILS",
+                                   Text(AppText.getText(
+                                    "PICK UP DETAILS"),
                                     style: TextStyle(
                                       fontSize: 16,
                                       fontWeight: FontWeight.w400,
@@ -159,7 +160,7 @@ class _RideStartedScreenState extends State<RideStartedScreen> {
                                       CircleAvatar(
                                         radius: 28,
                                         backgroundImage:
-                                        AssetImage("assets/images/user.png"),
+                                        AssetImage("assets/Avatar.png"),
                                       ),
 
                                       const SizedBox(width: 12),
@@ -168,7 +169,7 @@ class _RideStartedScreenState extends State<RideStartedScreen> {
                                         child: Column(
                                           crossAxisAlignment:
                                           CrossAxisAlignment.start,
-                                          children: const [
+                                          children:  [
 
                                             Text(
                                               "Neha",
@@ -239,8 +240,8 @@ class _RideStartedScreenState extends State<RideStartedScreen> {
                                                 ),
                                               ),
 
-                                              child: const Text(
-                                                "Message",
+                                              child: Text(AppText.getText(
+                                                "Message"),
                                                 style: TextStyle(
                                                   color: Colors.black,
                                                   fontSize: 12,
@@ -272,8 +273,8 @@ class _RideStartedScreenState extends State<RideStartedScreen> {
                                                 ),
                                               ),
 
-                                              child: const Text(
-                                                "Call",
+                                              child: Text(AppText.getText(
+                                                "Call"),
                                                 style: TextStyle(
                                                   color: Colors.black,
                                                   fontSize: 12,
@@ -430,8 +431,8 @@ class _RideStartedScreenState extends State<RideStartedScreen> {
                                               borderRadius: BorderRadius.circular(10),
                                             ),
                                           ),
-                                          child: const Text(
-                                            "Submit",
+                                          child: Text(AppText.getText(
+                                            "Submit"),
                                             style: TextStyle(
                                               color: Colors.black,
                                               fontWeight: FontWeight.w600,
@@ -493,8 +494,8 @@ class _RideStartedScreenState extends State<RideStartedScreen> {
                                     onTap: () {
                                       // CANCEL RIDE API HERE
                                     },
-                                    child: const Text(
-                                      "Cancel Ride",
+                                    child:  Text(AppText.getText(
+                                      "Cancel Ride"),
                                       style: TextStyle(
                                         color: Colors.red,
                                         fontSize: 11,

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../settings_screen.dart';
+
 class ChangePasswordScreen extends StatefulWidget {
   const ChangePasswordScreen({super.key});
 
@@ -71,7 +72,7 @@ class _ChangePasswordScreenState
                       ),
                     ),
 
-                    const Expanded(
+                     Expanded(
                       child: Text(
                         "Change Password",
                         textAlign: TextAlign.center,
@@ -122,7 +123,7 @@ class _ChangePasswordScreenState
 
                           const SizedBox(height: 10),
 
-                          const Text(
+                           Text(
                             "Change Your Password",
                             style: TextStyle(
                               fontSize: 20,
@@ -142,7 +143,7 @@ class _ChangePasswordScreenState
                               CrossAxisAlignment.start,
                               children: [
 
-                                const Text(
+                                 Text(
                                   "Current Password",
                                   style: TextStyle(
                                     fontSize: 13,
@@ -211,7 +212,7 @@ class _ChangePasswordScreenState
                               CrossAxisAlignment.start,
                               children: [
 
-                                const Text(
+                                 Text(
                                   "Enter New Password",
                                   style: TextStyle(
                                     fontSize: 13,
@@ -285,7 +286,7 @@ class _ChangePasswordScreenState
                               CrossAxisAlignment.start,
                               children: [
 
-                                const Text(
+                                 Text(
                                   "Re-Enter New Password",
                                   style: TextStyle(
                                     fontSize: 13,
@@ -422,7 +423,7 @@ class _ChangePasswordScreenState
                                 ScaffoldMessenger.of(
                                     context)
                                     .showSnackBar(
-                                  const SnackBar(
+                                   SnackBar(
                                     content: Text(
                                       "Password Updated",
                                     ),
@@ -443,7 +444,7 @@ class _ChangePasswordScreenState
                                     25),
                               ),
 
-                              child: const Center(
+                              child:  Center(
                                 child: Text(
                                   "Update Password",
                                   style: TextStyle(

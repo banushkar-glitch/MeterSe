@@ -4,7 +4,7 @@ import '../slidedrawer/reject_slider.dart';
 import '../slidedrawer/slidebar_screen.dart';
 import '../slidedrawer/rejectbox.dart';
 import 'ridereview_screen.dart';
-
+import '../../utils/app_text.dart';
 
 class DropRideScreen extends StatefulWidget {
   const DropRideScreen({super.key});
@@ -56,9 +56,9 @@ class _DropRideScreen
                         ),
                       ),
 
-                      const Expanded(
-                        child: Text(
-                          "Active Ride",
+                       Expanded(
+                        child: Text(AppText.getText(
+                          "Active Ride"),
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             fontFamily: 'Geologica',
@@ -109,8 +109,8 @@ class _DropRideScreen
                             child: ClipRRect(
                               borderRadius:
                               BorderRadius.circular(0),
-                              child: Image.network(
-                                "https://maps.gstatic.com/tactile/basepage/pegman_sherlock.png",
+                              child: Image.asset(
+                                "assets/locationmap.png",
                                 fit: BoxFit.cover,
                               ),
                             ),
@@ -139,8 +139,8 @@ class _DropRideScreen
                               child: Column(
                                 children: [
 
-                                  const Text(
-                                    "DROP OFF DETAILS",
+                                   Text(AppText.getText(
+                                    "DROP OFF DETAILS"),
                                     style: TextStyle(
                                       fontSize: 16,
                                       fontWeight: FontWeight.w400,
@@ -157,7 +157,7 @@ class _DropRideScreen
                                       CircleAvatar(
                                         radius: 28,
                                         backgroundImage:
-                                        AssetImage("assets/images/user.png"),
+                                        AssetImage("assets/Avatar.png"),
                                       ),
 
                                       const SizedBox(width: 12),
@@ -246,8 +246,8 @@ class _DropRideScreen
                                             borderRadius: BorderRadius.circular(10),
                                           ),
                                         ),
-                                        child: const Text(
-                                          "Drop Off Passenger",
+                                        child: Text(AppText.getText(
+                                          "Drop Off Passenger"),
                                           style: TextStyle(
                                             color: Colors.black,
                                             fontSize: 16,
@@ -309,8 +309,8 @@ class _DropRideScreen
                                     onTap: () {
                                       // CANCEL RIDE API HERE
                                     },
-                                    child: const Text(
-                                      "Cancel Ride",
+                                    child: Text(AppText.getText(
+                                      "Cancel Ride"),
                                       style: TextStyle(
                                         color: Colors.red,
                                         fontSize: 11,
