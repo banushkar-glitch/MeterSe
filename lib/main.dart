@@ -7,7 +7,7 @@ import 'screens/rides/map_screen.dart';
 import 'screens/paymentsubscription_screen.dart';
 import 'screens/otp_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'screens/driver_details_screen.dart';
+import 'screens/driver_signin_screen.dart';
 import 'screens/document_upload_screen.dart';
 import 'screens/rides/map_screen.dart';
 void main() async {
@@ -67,7 +67,7 @@ class DriverApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home:DriverDetailsScreen(),
+      home:AppStartScreen(),
     );
   }
 }
