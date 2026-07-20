@@ -24,7 +24,7 @@ class _DriverSigninScreenState extends State<DriverSigninScreen> {
 
   // 🔥 API FUNCTION
   Future<bool> registerDriver() async {
-    final url = Uri.parse("http://10.126.88.50:5000/api/driver/register");
+    final url = Uri.parse("http://10.95.155.50:5000/api/driver/register");
 
     setState(() {
       isLoading = true;
@@ -46,7 +46,7 @@ class _DriverSigninScreenState extends State<DriverSigninScreen> {
 
       if (response.statusCode == 200 || response.statusCode == 201) {
         final loginResponse = await http.post(
-          Uri.parse("http://10.126.88.50:5000/api/driver/login"),
+          Uri.parse("http://10.95.155.50:5000/api/driver/login"),
           headers: {"Content-Type": "application/json"},
           body: jsonEncode({
             "phone": int.tryParse(phoneController.text.trim()),
@@ -100,7 +100,7 @@ class _DriverSigninScreenState extends State<DriverSigninScreen> {
           const SizedBox(width: 10),
           Text(
             text,
-            style: const TextStyle(
+            style:  TextStyle(
               fontSize: 14,
               color: Colors.black87,
             ),
@@ -118,7 +118,7 @@ class _DriverSigninScreenState extends State<DriverSigninScreen> {
     return InputDecoration(
       hintText: hint,
 
-      hintStyle: const TextStyle(
+      hintStyle:  TextStyle(
         color: Colors.black54,
         fontSize: 15,
       ),
@@ -162,15 +162,15 @@ class _DriverSigninScreenState extends State<DriverSigninScreen> {
     final width = MediaQuery.of(context).size.width;
 
     return Scaffold(
-      resizeToAvoidBottomInset: false,
+      resizeToAvoidBottomInset: true,
       backgroundColor: const Color(0xFFEAEAEA),
 
       bottomNavigationBar: Container(
-        height: 100,
+        height: MediaQuery.of(context).size.height * 0.11,
         color: const Color(0xFF3C3A3A),
         child: Center(
           child: SizedBox(
-            width: 290,
+            width: MediaQuery.of(context).size.width * 0.82,
             height: 55,
             child: ElevatedButton(
               style: ElevatedButton.styleFrom(
@@ -219,7 +219,7 @@ class _DriverSigninScreenState extends State<DriverSigninScreen> {
 
                 /// TOP BAR
                 Container(
-                  height: 100,
+                  height: 70,
                   width: double.infinity,
                   margin: EdgeInsets.zero,
                   color: const Color(0xFFFFD329),
@@ -242,7 +242,7 @@ class _DriverSigninScreenState extends State<DriverSigninScreen> {
                           child: Text(
                             AppText.getText("Registration"),
                             textAlign: TextAlign.center,
-                            style: const TextStyle(
+                            style:  TextStyle(
                               fontSize: 22,
                               fontWeight: FontWeight.w700,
                               color: Colors.black,
@@ -264,7 +264,10 @@ class _DriverSigninScreenState extends State<DriverSigninScreen> {
                 ),
 
 
-                Expanded(
+                Flexible(
+                  fit: FlexFit.loose,
+                  child: SingleChildScrollView(
+                    physics: const BouncingScrollPhysics(),
                     child: Container(
                       width: double.infinity,
                       margin: EdgeInsets.zero,
@@ -273,19 +276,21 @@ class _DriverSigninScreenState extends State<DriverSigninScreen> {
                         left: 36,
                         right: 36,
                         top: 20,
+                        bottom: 20,
                       ),
 
                       decoration: BoxDecoration(
                         color: const Color(0xFFF5F5F5),
-                        borderRadius: BorderRadius.circular(0),
+
                       ),
 
                       child: Column(
+                        mainAxisSize: MainAxisSize.min,
                         children: [
 
-                          Container(
-                            height: 75,
-                            width: 75,
+                          SizedBox(
+                            height: width * 0.18,
+                            width: width * 0.18,
                             child: const Icon(
                               Icons.assignment_ind_outlined,
                               size: 58,
@@ -293,7 +298,7 @@ class _DriverSigninScreenState extends State<DriverSigninScreen> {
                             ),
                           ),
 
-                          const SizedBox(height: 5),
+                          SizedBox(height: height * 0.008),
 
                           /// NAME
                           Align(
@@ -398,7 +403,7 @@ class _DriverSigninScreenState extends State<DriverSigninScreen> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
 
-                                const Text(
+                                 Text(
                                   "Password must contain:",
                                   style: TextStyle(
                                     fontSize: 15,
@@ -416,30 +421,33 @@ class _DriverSigninScreenState extends State<DriverSigninScreen> {
                             ),
                           ),
 
-                          SizedBox(height: height * 0),
+                          const SizedBox(height: 150),
 
                           /// NEXT BUTTON
 
                         ],
                       ),
                     ),
+                ),
 
                 ),
               ],
             ),
           ),
         ),
-        if (isLoading)
-    Container(
-      color: Colors.black.withOpacity(0.4),
-      child: Center(
-        child: Image.asset(
-          "assets/loading_rickshaw.gif",
-          width: 200,
-          height: 200,
-        ),
-      ),
-    ),
+          if (isLoading)
+            Positioned.fill(
+              child: Container(
+                color: Colors.black45,
+                child: Center(
+                  child: Image.asset(
+                    "assets/loading_rickshaw.gif",
+                    width: 200,
+                    height: 200,
+                  ),
+                ),
+              ),
+            ),
 
     ],
     ),

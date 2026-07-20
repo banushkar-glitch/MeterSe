@@ -11,6 +11,13 @@ import 'package:flutter_polyline_points/flutter_polyline_points.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
 
+
+
+///livelocation
+import 'dart:async';
+import 'package:geolocator/geolocator.dart';
+
+
 class RideAcceptedScreen extends StatefulWidget {
   const RideAcceptedScreen({super.key});
 
@@ -23,6 +30,13 @@ class _RideAcceptedScreenState
     extends State<RideAcceptedScreen> {
 
   GoogleMapController? mapController;
+
+  ///livelocation
+
+  LatLng currentPosition = const LatLng(18.5204, 73.8567);
+
+  StreamSubscription<Position>? positionStream;
+
 
   String googleApiKey = "AIzaSyBnFfcdwX3UJB9LPbDSZmj3KJ1XYulcrgU";
 
@@ -42,6 +56,8 @@ class _RideAcceptedScreenState
   @override
   void initState() {
     super.initState();
+
+    _initLocation();
 
     markers = {
 
@@ -67,6 +83,76 @@ class _RideAcceptedScreenState
     getDirections();
   }
 
+  Future<void> _initLocation() async {
+    await _getLocation();
+    _startLiveTracking();
+  }
+
+  Future<void> _getLocation() async {
+
+    bool serviceEnabled =
+    await Geolocator.isLocationServiceEnabled();
+
+    if (!serviceEnabled) return;
+
+    LocationPermission permission =
+    await Geolocator.checkPermission();
+
+    if (permission == LocationPermission.denied) {
+      permission =
+      await Geolocator.requestPermission();
+    }
+
+    if (permission ==
+        LocationPermission.denied ||
+        permission ==
+            LocationPermission.deniedForever) {
+      return;
+    }
+
+    Position position =
+    await Geolocator.getCurrentPosition();
+
+    currentPosition =
+        LatLng(position.latitude, position.longitude);
+
+
+
+    setState(() {});
+  }
+
+  void _startLiveTracking() {
+
+    positionStream =
+        Geolocator.getPositionStream(
+
+          locationSettings:
+          const LocationSettings(
+
+            accuracy:
+            LocationAccuracy.high,
+
+            distanceFilter: 10,
+
+          ),
+
+        ).listen((position) {
+
+          currentPosition =
+
+              LatLng(
+                position.latitude,
+                position.longitude,
+              );
+
+
+
+
+          setState(() {});
+        });
+  }
+
+
 
   Future<void> getDirections() async {
     final url =
@@ -80,6 +166,15 @@ class _RideAcceptedScreenState
 
     print(response.body);
   }
+
+  @override
+  void dispose() {
+
+    positionStream?.cancel();
+
+    super.dispose();
+  }
+
 
 
   @override
@@ -154,11 +249,12 @@ class _RideAcceptedScreenState
 
                 SizedBox(height: size.height * 0.0),
 
+
+
+                /// MAP CARD
                 Expanded(
                   child: Column(
                     children: [
-
-                      /// MAP CARD
 
                       Container(
                         height: size.height * 0.45,
@@ -178,6 +274,7 @@ class _RideAcceptedScreenState
                             markers: markers,
                             polylines: polylines,
                             zoomControlsEnabled: false,
+                            myLocationEnabled: true,
                             myLocationButtonEnabled: false,
                             onMapCreated: (controller) {
                               mapController = controller;

@@ -8,6 +8,10 @@ import 'riderequest_screen.dart';
 import 'lastmilerequest_screen.dart';
 import '../../utils/app_text.dart';
 
+import 'dart:convert';
+import 'package:http/http.dart' as http;
+import 'package:shared_preferences/shared_preferences.dart';
+
 class MapScreen extends StatefulWidget {
   const MapScreen({super.key});
 
@@ -30,10 +34,25 @@ class _MapScreenState extends State<MapScreen> {
   bool showRideRequest = false;
   bool isLastMileRequest = false;
 
+  // Dashboard Data
+  String driverName = "";
+  String vehicleNumber = "";
+  String vehicleType = "";
+  String phone = "";
+
+  int driverId = 0;
+  int totalRides = 0;
+  double todayEarnings = 0.0;
+
+  bool isLoadingDashboard = false;
+
   @override
   void initState() {
     super.initState();
+
     _initLocation();
+
+    fetchDashboard();
 
     // TESTING ONLY
     Future.delayed(
@@ -42,10 +61,7 @@ class _MapScreenState extends State<MapScreen> {
         setState(() {
           showRideRequest = true;
 
-          // FRONTEND TESTING
           isLastMileRequest = false;
-          // false = Normal Ride Request
-          // true  = Last Mile Request
         });
       },
     );
@@ -114,6 +130,64 @@ class _MapScreenState extends State<MapScreen> {
     });
   }
 
+
+  Future<void> fetchDashboard() async {
+    setState(() {
+      isLoadingDashboard = true;
+    });
+
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final token = prefs.getString("jwt_token");
+
+      if (token == null) {
+        throw Exception("Token not found");
+      }
+
+      final response = await http.get(
+        Uri.parse("http://10.95.155.50:5000/api/driver/dashboard"),
+        headers: {
+          "Authorization": "Bearer $token",
+          "Content-Type": "application/json",
+        },
+      );
+
+      final data = jsonDecode(response.body);
+
+      debugPrint("Status Code: ${response.statusCode}");
+      debugPrint("Dashboard Response: ${response.body}");
+
+      if (response.statusCode == 200 && data["success"] == true) {
+        setState(() {
+          driverName = data["data"]["name"] ?? "";
+          driverId = data["data"]["id"] ?? 0;
+          phone = data["data"]["phone"] ?? "";
+          vehicleNumber = data["data"]["vehicle_number"] ?? "";
+          vehicleType = data["data"]["vehicle_type"] ?? "";
+
+          totalRides = data["data"]["total_rides"] ?? 0;
+
+          todayEarnings =
+              (data["data"]["today_earnings"] ?? 0).toDouble();
+
+          isOnline = data["data"]["is_online"] ?? false;
+        });
+
+        debugPrint("Driver Name => $driverName");
+        debugPrint("Vehicle Number => $vehicleNumber");
+        debugPrint("Driver Id => $driverId");
+        debugPrint("Online => $isOnline");
+      } else {
+        debugPrint("Dashboard Error: ${data["error"]}");
+      }
+    } catch (e) {
+      debugPrint("Dashboard Exception: $e");
+    } finally {
+      setState(() {
+        isLoadingDashboard = false;
+      });
+    }
+  }
   @override
   void dispose() {
     positionStream?.cancel();
@@ -124,7 +198,7 @@ class _MapScreenState extends State<MapScreen> {
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
 
-    int completedRides = 5; // Dummy value for frontend
+    int completedRides = totalRides; // OG value integration
 
     return Scaffold(
       key: _scaffoldKey,
@@ -238,18 +312,10 @@ class _MapScreenState extends State<MapScreen> {
                             myLocationEnabled:
                             true,
                             myLocationButtonEnabled:
-                            true,
+                            false,
                             zoomControlsEnabled:
                             false,
-                            markers: {
-                              Marker(
-                                markerId:
-                                const MarkerId(
-                                    "driver"),
-                                position:
-                                currentPosition,
-                              ),
-                            },
+
                             onMapCreated:
                                 (controller) {
                               mapController =
@@ -375,11 +441,11 @@ class _MapScreenState extends State<MapScreen> {
                               Expanded(
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: const [
+                                  children:  [
 
                                     Text(
-                                      "Ramesh Kumar",
-                                      style: TextStyle(
+                                      driverName,
+                                      style:  TextStyle(
                                         fontSize: 20,
                                         fontWeight: FontWeight.w400,
                                       ),
@@ -388,8 +454,8 @@ class _MapScreenState extends State<MapScreen> {
                                     SizedBox(height: 4),
 
                                     Text(
-                                      "Vehicle: RJ14PC5678",
-                                      style: TextStyle(
+                                      "Vehicle: $vehicleNumber",
+                                      style:  TextStyle(
                                         fontSize: 13,
                                         fontWeight: FontWeight.w700,
                                       ),
@@ -398,8 +464,8 @@ class _MapScreenState extends State<MapScreen> {
                                     SizedBox(height: 2),
 
                                     Text(
-                                      "Unique Id: 010101",
-                                      style: TextStyle(
+                                      "Unique Id: $driverId",
+                                      style:  TextStyle(
                                         fontSize: 13,
                                         fontWeight: FontWeight.w700,
                                       ),
@@ -409,7 +475,7 @@ class _MapScreenState extends State<MapScreen> {
                               ),
 
                               Switch(
-                                value: true,
+                                value: isOnline,
                                 activeColor: Colors.white,
                                 activeTrackColor: Color(0xFF5EC25C),
                                 onChanged: (value) {},
@@ -522,6 +588,36 @@ class _MapScreenState extends State<MapScreen> {
               child: isLastMileRequest
                   ? const LastMileRequest()
                   : const NewRideRequestScreen(),
+            ),
+          if (isLoadingDashboard)
+            Positioned.fill(
+              child: Container(
+                color: Colors.black.withOpacity(0.35),
+                child: Center(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+
+                      Image.asset(
+                        "assets/loading_rickshaw.gif",
+                        width: 80,
+                        height: 80,
+                      ),
+
+                      const SizedBox(height: 15),
+
+                      const Text(
+                        "Loading Dashboard...",
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 18,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
             ),
         ],
       ),

@@ -1,15 +1,51 @@
 const express = require("express");
+
 const router = express.Router();
+
 const auth = require("../middleware/auth");
+
+const profileController =
+require("../controllers/driverProfileController");
 
 const {
   registerDriver,
   loginDriver,
   updateDriverDetails,
+    resetPassword
 } = require("../controllers/driverController");
 
-router.post("/register", registerDriver);
-router.post("/login", loginDriver);
-router.post("/update-details", auth, updateDriverDetails);
+
+// ✅ Register
+router.post(
+  "/register",
+  registerDriver
+);
+
+
+// ✅ Login
+router.post(
+  "/login",
+  loginDriver
+);
+
+
+// ✅ Update Details
+router.post(
+  "/update-details",
+  auth,
+  updateDriverDetails
+);
+
+router.post(
+  "/change-password",
+  auth,
+  profileController.changePassword
+);
+
+router.post(
+  "/reset-password",
+  resetPassword
+);
+
 
 module.exports = router;

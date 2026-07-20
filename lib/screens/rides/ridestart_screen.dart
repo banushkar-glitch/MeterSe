@@ -4,6 +4,15 @@ import '../slidedrawer/reject_slider.dart';
 import '../slidedrawer/slidebar_screen.dart';
 import '../slidedrawer/rejectbox.dart';
 import '../../utils/app_text.dart';
+
+
+
+import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:flutter_polyline_points/flutter_polyline_points.dart';
+import 'package:http/http.dart' as http;
+import 'dart:convert';
+
+
 class RideStartedScreen extends StatefulWidget {
   const RideStartedScreen({super.key});
 
@@ -19,11 +28,72 @@ class _RideStartedScreenState extends State<RideStartedScreen> {
   final TextEditingController otp5 = TextEditingController();
   final TextEditingController otp6 = TextEditingController();
 
+
+  GoogleMapController? mapController;
+
+  String googleApiKey = "AIzaSyBnFfcdwX3UJB9LPbDSZmj3KJ1XYulcrgU";
+
+  final LatLng pickupPoint =
+  const LatLng(18.5204, 73.8567);
+
+  final LatLng dropPoint =
+  const LatLng(18.5912, 73.7389);
+
+  Set<Marker> markers = {};
+
+  Set<Polyline> polylines = {};
+
+  List<LatLng> polylineCoordinates = [];
+
+
+  @override
+  void initState() {
+    super.initState();
+
+    markers = {
+
+      Marker(
+        markerId: const MarkerId("pickup"),
+        position: pickupPoint,
+        infoWindow: InfoWindow(
+          title: AppText.getText("Pickup"),
+        ),
+      ),
+
+      Marker(
+        markerId: const MarkerId("drop"),
+        position: dropPoint,
+        infoWindow: InfoWindow(
+          title: AppText.getText("Drop"),
+        ),
+      ),
+    };
+
+    polylines = {};
+
+    getDirections();
+  }
+
+
+  Future<void> getDirections() async {
+    final url =
+        "https://maps.googleapis.com/maps/api/directions/json?"
+        "origin=${pickupPoint.latitude},${pickupPoint.longitude}"
+        "&destination=${dropPoint.latitude},${dropPoint.longitude}"
+        "&key=$googleApiKey";
+
+    final response =
+    await http.get(Uri.parse(url));
+
+    print(response.body);
+  }
+
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
 
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       drawer: DrawerMenu(),
       backgroundColor: const Color(0xFFEAEAEA),
 
@@ -89,45 +159,53 @@ class _RideStartedScreenState extends State<RideStartedScreen> {
 
                 SizedBox(height: size.height * 0.0),
 
-                Expanded(
-                  child: SingleChildScrollView(
-                    physics:
-                    const BouncingScrollPhysics(),
-                    child: Column(
-                      children: [
+            Expanded(
+              child: Column(
+                children: [
 
-                        /// MAP CARD
-                        GestureDetector(
-                          onTap: () {
+                  /// MAP CARD
 
-                          },
-                          child: Container(
-                            height: size.height * 0.45,
-                            width: double.infinity,
-                            decoration: BoxDecoration(
-                              color: Colors.white,
-                              borderRadius:
-                              BorderRadius.circular(0),
-                            ),
-                            child: ClipRRect(
-                              borderRadius:
-                              BorderRadius.circular(0),
-                              child: Image.asset(
-                                "assets/locationmap.png",
-                                fit: BoxFit.cover,
-                              ),
-                            ),
-                          ),
+                  Container(
+                    height: size.height * 0.45,
+                    width: double.infinity,
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius:
+                      BorderRadius.circular(0),
+                    ),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(0),
+                      child: GoogleMap(
+                        initialCameraPosition: CameraPosition(
+                          target: pickupPoint,
+                          zoom: 13,
                         ),
+                        markers: markers,
+                        polylines: polylines,
+                        zoomControlsEnabled: false,
+                        myLocationButtonEnabled: false,
+                        onMapCreated: (controller) {
+                          mapController = controller;
+                        },
+                      ),
+                    ),
+                  ),
 
                         SizedBox(
                             height: size.height * 0.0),
 
+
                         /// CUSTOMER CARD
-                        Center(
-                          child: Container(
+
+                  Expanded(
+                    child: SingleChildScrollView(
+                      physics: const BouncingScrollPhysics(),
+                      child: Column(
+                        children: [
+                          Center(
+                            child: Container(
                             width: 365,
-                            height: 230,
+
                             decoration: BoxDecoration(
                               color: const Color(0xFFD9D9D9),
                               borderRadius: BorderRadius.circular(24),
@@ -290,8 +368,12 @@ class _RideStartedScreenState extends State<RideStartedScreen> {
                                   ),
                                   const SizedBox(height: 35),
 
-                                  Row(
-                                    mainAxisAlignment: MainAxisAlignment.center,
+                        Padding(
+                          padding: EdgeInsets.only(
+                            bottom: MediaQuery.of(context).viewInsets.bottom,
+                          ),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
 
                                       SizedBox(
@@ -441,6 +523,7 @@ class _RideStartedScreenState extends State<RideStartedScreen> {
                                         ),
                                       ),
                                     ],
+                          ),
                                   ),
                                 ],
                               ),
@@ -523,6 +606,9 @@ class _RideStartedScreenState extends State<RideStartedScreen> {
 
         ],
       ),
+          ),
+    ],
+    ),
     );
   }
 }

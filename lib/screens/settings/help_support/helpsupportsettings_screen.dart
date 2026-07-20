@@ -1,4 +1,9 @@
 import 'package:flutter/material.dart';
+import 'promotionoffer_screen.dart';
+import 'riderelatedissuehelpsupport_screen.dart';
+import 'accountprofile_screen.dart';
+import 'paymentissuehelpsupport_screen.dart';
+import 'chatus_screen.dart';
 
 class HelpSupportScreen extends StatefulWidget {
   const HelpSupportScreen({super.key});
@@ -282,6 +287,47 @@ class _HelpSupportScreenState
                               /// Account Help
                               //////////////////////////////////////////////////
 
+                              //
+                              // if (index == 0) {
+                              //   // FAQ
+                              //   Navigator.push(
+                              //     context,
+                              //     MaterialPageRoute(
+                              //       builder: (context) => (),
+                              //     ),
+                              //   );
+                              // }
+                              //
+                              // else if (index == 1) {
+                              //   // Payments
+                              //   Navigator.push(
+                              //     context,
+                              //     MaterialPageRoute(
+                              //       builder: (context) => (),
+                              //     ),
+                              //   );
+                              // }
+                              //
+                              // else if (index == 2) {
+                              //   // Trips
+                              //   Navigator.push(
+                              //     context,
+                              //     MaterialPageRoute(
+                              //       builder: (context) => (),
+                              //     ),
+                              //   );
+                              // }
+                              //
+                              // else if (index == 3) {
+                              //   // Account
+                              //   Navigator.push(
+                              //     context,
+                              //     MaterialPageRoute(
+                              //       builder: (context) => (),
+                              //     ),
+                              //   );
+                              // }
+
                             },
 
                             borderRadius:
@@ -424,6 +470,42 @@ class _HelpSupportScreenState
                               /// Pass:
                               /// topics[index]["title"]
                               ///////////////////////////////////////////
+                              if (index == 0) {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (_) => PaymentIssuesScreen(),
+                                  ),
+                                );
+                              }
+
+                              else if (index == 1) {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (_) => RideIssuesScreen(),
+                                  ),
+                                );
+                              }
+
+                              else if (index == 2) {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (_) => AccountProfileHelpScreen(),
+                                  ),
+                                );
+                              }
+
+                              else if (index == 3) {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (_) => PromotionsOffersHelpScreen(),
+                                  ),
+                                );
+                              }
+
 
                             },
 

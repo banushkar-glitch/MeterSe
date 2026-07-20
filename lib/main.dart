@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'screens/splash_screen.dart';
-import 'screens/settings/logout/logoutsettings_screen.dart';
+import 'screens/settings/settings_screen.dart';
 import 'screens/rides/map_screen.dart';
 
 import 'screens/paymentsubscription_screen.dart';
@@ -9,7 +9,7 @@ import 'screens/otp_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'screens/driver_details_screen.dart';
 import 'screens/document_upload_screen.dart';
-import 'screens/rides/welcome_screen.dart';
+import 'screens/rides/map_screen.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp();
@@ -67,7 +67,7 @@ class DriverApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: AppStartScreen(),
+      home:DriverDetailsScreen(),
     );
   }
 }

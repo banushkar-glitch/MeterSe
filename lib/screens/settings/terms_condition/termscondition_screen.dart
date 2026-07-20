@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-
+import '../../settings/settings_screen.dart';
 class TermsConditionsScreen extends StatefulWidget {
   const TermsConditionsScreen({super.key});
 
@@ -284,7 +284,12 @@ class _TermsConditionsScreenState
                                     /// Send Agree = true
                                     ///
                                     /// Navigate Next Screen
-                                    ///
+                                    Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (_) => SettingsScreen(),
+                                      ),
+                                    );
                                   }
                                       : null,
 

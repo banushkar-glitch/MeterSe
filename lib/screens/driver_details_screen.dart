@@ -1,6 +1,12 @@
 import 'package:flutter/material.dart';
 import 'accountcreated_screen.dart';
 import '../utils/app_text.dart';
+import 'dart:convert';
+
+import 'package:http/http.dart' as http;
+import 'package:shared_preferences/shared_preferences.dart';
+
+
 class DriverDetailsScreen extends StatefulWidget {
   const DriverDetailsScreen({super.key});
 
@@ -12,6 +18,10 @@ class DriverDetailsScreen extends StatefulWidget {
 class _DriverDetailsScreenState
     extends State<DriverDetailsScreen> {
 
+  //////////////////////////////////////////////////////
+  /// DRIVER DETAILS VARIABLES
+//////////////////////////////////////////////////////
+  String? selectedVehicleType;
   String? selectedGender;
   String? criminalRecord;
 
@@ -19,10 +29,19 @@ class _DriverDetailsScreenState
 
   DateTime? selectedDate;
 
+  bool isUpdating = false;
+
+//////////////////////////////////////////////////////
+  /// CONTROLLERS
+//////////////////////////////////////////////////////
+
   final TextEditingController batchNumberController =
   TextEditingController();
 
   final TextEditingController vehicleTypeController =
+  TextEditingController();
+
+  final TextEditingController vehicleNumberController =
   TextEditingController();
 
   @override
@@ -32,13 +51,20 @@ class _DriverDetailsScreenState
       resizeToAvoidBottomInset: false,
       backgroundColor: const Color(0xFFEAEAEA),
 
-      body: SafeArea(
+      body: Stack(
+        children: [
+
+      SafeArea(
         child: Column(
           children: [
 
             /// HEADER
             Container(
-              height: 99,
+              height: isDesktop
+                  ? 95
+                  : isTablet
+                  ? 85
+                  : 75,
               width: double.infinity,
               color: const Color(0xFFFFD329),
 
@@ -94,7 +120,7 @@ class _DriverDetailsScreenState
                 child: Column(
                   children: [
 
-                    const SizedBox(height: 83),
+                    const SizedBox(height: 41),
 
                 GestureDetector(
                   onTap: () async {
@@ -162,7 +188,7 @@ class _DriverDetailsScreenState
 
 
 
-                    const SizedBox(height: 41),
+                    const SizedBox(height: 32),
 
                     Container(
                       width: 303,
@@ -170,94 +196,140 @@ class _DriverDetailsScreenState
 
                       decoration: BoxDecoration(
                         color: Colors.white,
-
                         border: Border.all(
                           color: Colors.black,
                           width: 1,
                         ),
-
                         borderRadius: BorderRadius.circular(11),
                       ),
 
-                      child:  Padding(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 12,
-                        ),
+                      child: TextField(
+                        controller: batchNumberController,
 
-                        child: Row(
-                          children: [
+                        textInputAction: TextInputAction.next,
 
-                            Text(AppText.getText("Batch Number"),
-                              style: TextStyle(
-                                fontFamily: 'InriaSerif',
-                                fontSize: 20,
-                                fontWeight: FontWeight.w400,
-                                height: 1.4,
-                                letterSpacing: -0.4,
-                                color: Color(0xCC000000), // 80% opacity black
-                              ),
-                            ),
+                        decoration: InputDecoration(
+                          hintText: "${AppText.getText("Batch Number")} (${AppText.getText("Optional")})",
 
-                            SizedBox(width: 4),
+                          border: InputBorder.none,
 
-                            Text(
-                              "(optional)",
-                              style: TextStyle(
-                                fontSize: 14,
-                                fontStyle: FontStyle.italic,
-                                color: Colors.black54,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-
-                    const SizedBox(height: 41),
-
-
-                GestureDetector(
-                  onTap: () {
-                    print("Vehicle Type Clicked");
-                  },
-                  child: Container(
-                      width: 303,
-                      height: 49,
-
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-
-                        border: Border.all(
-                          color: Colors.black,
-                          width: 1,
-                        ),
-
-                        borderRadius: BorderRadius.circular(9),
-                      ),
-
-                      child:  Padding(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 12,
-                        ),
-
-                        child: Align(
-                          alignment: Alignment.centerLeft,
-                          child: Text(AppText.getText("Vehicle Type"),
-                            style: TextStyle(
-                              fontFamily: 'InriaSerif',
-                              fontSize: 20,
-                              fontWeight: FontWeight.w400,
-                              height: 1.4,
-                              letterSpacing: -0.4,
-                              color: Color(0xCC000000), // 80% opacity black
-                            ),
+                          contentPadding: const EdgeInsets.symmetric(
+                            horizontal: 15,
+                            vertical: 14,
                           ),
                         ),
                       ),
                     ),
-                  ),
 
-                    const SizedBox(height: 41),
+                    const SizedBox(height: 32),
+
+
+                    Container(
+                      width: 303,
+                      height: 50,
+
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        border: Border.all(
+                          color: Colors.black,
+                          width: 1,
+                        ),
+                        borderRadius: BorderRadius.circular(9),
+                      ),
+
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 12),
+
+                        child: DropdownButtonHideUnderline(
+
+                          child: DropdownButton<String>(
+
+                            value: selectedVehicleType,
+
+                            hint: Text(
+                              AppText.getText("Vehicle Type"),
+                              style: const TextStyle(
+                                fontSize: 20,
+                                color: Colors.black54,
+                              ),
+                            ),
+
+                            isExpanded: true,
+
+                            items: [
+
+                              "Auto Rickshaw",
+                              "Cab",
+                              "Bike",
+
+                            ].map((type) {
+
+                              return DropdownMenuItem(
+
+                                value: type,
+
+                                child: Text(type),
+
+                              );
+
+                            }).toList(),
+
+                            onChanged: (value) {
+
+                              setState(() {
+
+                                selectedVehicleType = value;
+
+                                vehicleTypeController.text = value!;
+
+                              });
+
+                            },
+
+                          ),
+
+                        ),
+
+                      ),
+
+                    ),
+
+                    const SizedBox(height: 32),
+
+                    Container(
+                      width: 303,
+                      height: 50,
+
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        border: Border.all(
+                          color: Colors.black,
+                          width: 1,
+                        ),
+                        borderRadius: BorderRadius.circular(11),
+                      ),
+
+                      child: TextField(
+                        controller: vehicleNumberController,
+
+                        textCapitalization: TextCapitalization.characters,
+
+                        textInputAction: TextInputAction.next,
+
+                        decoration: InputDecoration(
+                          hintText: AppText.getText("Vehicle Number"),
+
+                          border: InputBorder.none,
+
+                          contentPadding: const EdgeInsets.symmetric(
+                            horizontal: 15,
+                            vertical: 14,
+                          ),
+                        ),
+                      ),
+                    ),
+
+                    const SizedBox(height: 32),
 
                     Container(
                       width: 303,
@@ -292,26 +364,43 @@ class _DriverDetailsScreenState
 
                             const Spacer(),
 
-                            Container(
-                              width: 92,
-                              height: 28,
+                            GestureDetector(
+                              onTap: () {
+                                setState(() {
+                                  selectedGender = "Male";
+                                });
+                              },
 
-                              decoration: BoxDecoration(
-                                color: const Color(0xFFF5F3EB),
-                                borderRadius: BorderRadius.circular(9),
-                                boxShadow: const [
-                                  BoxShadow(
-                                    blurRadius: 2,
-                                    offset: Offset(0, 2),
-                                    color: Colors.black26,
-                                  ),
-                                ],
-                              ),
+                              child: Container(
+                                width: 92,
+                                height: 28,
 
-                              child: Center(
-                                child: Text(AppText.getText("Male"),
-                                  style: TextStyle(
-                                    fontSize: 16,
+                                decoration: BoxDecoration(
+                                  color: selectedGender == "Male"
+                                      ? const Color(0xFFFFD329)
+                                      : const Color(0xFFF5F3EB),
+
+                                  borderRadius: BorderRadius.circular(9),
+
+                                  boxShadow: const [
+                                    BoxShadow(
+                                      blurRadius: 2,
+                                      offset: Offset(0, 2),
+                                      color: Colors.black26,
+                                    ),
+                                  ],
+                                ),
+
+                                child: Center(
+                                  child: Text(
+                                    AppText.getText("Male"),
+                                    style: TextStyle(
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.w500,
+                                      color: selectedGender == "Male"
+                                          ? Colors.black
+                                          : Colors.black54,
+                                    ),
                                   ),
                                 ),
                               ),
@@ -319,26 +408,43 @@ class _DriverDetailsScreenState
 
                             const SizedBox(width: 12),
 
-                            Container(
-                              width: 92,
-                              height: 28,
+                            GestureDetector(
+                              onTap: () {
+                                setState(() {
+                                  selectedGender = "Female";
+                                });
+                              },
 
-                              decoration: BoxDecoration(
-                                color: const Color(0xFFF5F3EB),
-                                borderRadius: BorderRadius.circular(9),
-                                boxShadow: const [
-                                  BoxShadow(
-                                    blurRadius: 4,
-                                    offset: Offset(0, 4),
-                                    color: Colors.black26,
-                                  ),
-                                ],
-                              ),
+                              child: Container(
+                                width: 92,
+                                height: 28,
 
-                              child: Center(
-                                child: Text(AppText.getText("Female"),
-                                  style: TextStyle(
-                                    fontSize: 16,
+                                decoration: BoxDecoration(
+                                  color: selectedGender == "Female"
+                                      ? const Color(0xFFFFD329)
+                                      : const Color(0xFFF5F3EB),
+
+                                  borderRadius: BorderRadius.circular(9),
+
+                                  boxShadow: const [
+                                    BoxShadow(
+                                      blurRadius: 4,
+                                      offset: Offset(0, 4),
+                                      color: Colors.black26,
+                                    ),
+                                  ],
+                                ),
+
+                                child: Center(
+                                  child: Text(
+                                    AppText.getText("Female"),
+                                    style: TextStyle(
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.w500,
+                                      color: selectedGender == "Female"
+                                          ? Colors.black
+                                          : Colors.black54,
+                                    ),
                                   ),
                                 ),
                               ),
@@ -348,7 +454,7 @@ class _DriverDetailsScreenState
                       ),
                     ),
 
-                    const SizedBox(height: 41),
+                    const SizedBox(height: 32),
 
                     Container(
                       width: 303,
@@ -390,28 +496,43 @@ class _DriverDetailsScreenState
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
 
-                                Container(
-                                  width: 92,
-                                  height: 28,
+                                GestureDetector(
+                                  onTap: () {
+                                    setState(() {
+                                      criminalRecord = "Yes";
+                                    });
+                                  },
 
-                                  decoration: BoxDecoration(
-                                    color: const Color(0xFFF5F3EB),
-                                    borderRadius: BorderRadius.circular(9),
-                                    boxShadow: const [
-                                      BoxShadow(
-                                        blurRadius: 4,
-                                        offset: Offset(0, 4),
-                                        color: Colors.black26,
-                                      ),
-                                    ],
-                                  ),
+                                  child: Container(
+                                    width: 92,
+                                    height: 28,
 
-                                  child:  Center(
-                                    child: Text(AppText.getText("Yes"),
-                                      style: TextStyle(
-                                        fontSize: 16,
-                                        fontWeight: FontWeight.w400,
-                                        color: Colors.black54,
+                                    decoration: BoxDecoration(
+                                      color: criminalRecord == "Yes"
+                                          ? const Color(0xFFFFD329)
+                                          : const Color(0xFFF5F3EB),
+
+                                      borderRadius: BorderRadius.circular(9),
+
+                                      boxShadow: const [
+                                        BoxShadow(
+                                          blurRadius: 4,
+                                          offset: Offset(0, 4),
+                                          color: Colors.black26,
+                                        ),
+                                      ],
+                                    ),
+
+                                    child: Center(
+                                      child: Text(
+                                        AppText.getText("Yes"),
+                                        style: TextStyle(
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.w500,
+                                          color: criminalRecord == "Yes"
+                                              ? Colors.black
+                                              : Colors.black54,
+                                        ),
                                       ),
                                     ),
                                   ),
@@ -419,32 +540,47 @@ class _DriverDetailsScreenState
 
                                 const SizedBox(width: 12),
 
-                                Container(
-                                  width: 92,
-                                  height: 28,
+                GestureDetector(
+                  onTap: () {
+                    setState(() {
+                      criminalRecord = "No";
+                    });
+                  },
 
-                                  decoration: BoxDecoration(
-                                    color: const Color(0xFFF5F3EB),
-                                    borderRadius: BorderRadius.circular(9),
-                                    boxShadow: const [
-                                      BoxShadow(
-                                        blurRadius: 4,
-                                        offset: Offset(0, 4),
-                                        color: Colors.black26,
-                                      ),
-                                    ],
-                                  ),
+                  child: Container(
+                    width: 92,
+                    height: 28,
 
-                                  child: Center(
-                                    child: Text(AppText.getText("No"),
-                                      style: TextStyle(
-                                        fontSize: 16,
-                                        fontWeight: FontWeight.w400,
-                                        color: Colors.black54,
-                                      ),
-                                    ),
-                                  ),
-                                ),
+                    decoration: BoxDecoration(
+                      color: criminalRecord == "No"
+                          ? const Color(0xFFFFD329)
+                          : const Color(0xFFF5F3EB),
+
+                      borderRadius: BorderRadius.circular(9),
+
+                      boxShadow: const [
+                        BoxShadow(
+                          blurRadius: 4,
+                          offset: Offset(0, 4),
+                          color: Colors.black26,
+                        ),
+                      ],
+                    ),
+
+                    child: Center(
+                      child: Text(
+                        AppText.getText("No"),
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w500,
+                          color: criminalRecord == "No"
+                              ? Colors.black
+                              : Colors.black54,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
                               ],
                             ),
                           ],
@@ -460,13 +596,34 @@ class _DriverDetailsScreenState
 
                         const SizedBox(width: 45),
 
-                        Container(
-                          width: 20,
-                          height: 20,
-                          decoration: BoxDecoration(
-                            border: Border.all(
-                              color: Colors.black,
+                        GestureDetector(
+                          onTap: () {
+                            setState(() {
+                              isTermsAccepted = !isTermsAccepted;
+                            });
+                          },
+
+                          child: Container(
+                            width: 20,
+                            height: 20,
+
+                            decoration: BoxDecoration(
+                              color: isTermsAccepted
+                                  ? const Color(0xFFFFD329)
+                                  : Colors.white,
+
+                              border: Border.all(
+                                color: Colors.black,
+                              ),
                             ),
+
+                            child: isTermsAccepted
+                                ? const Icon(
+                              Icons.check,
+                              size: 16,
+                              color: Colors.black,
+                            )
+                                : null,
                           ),
                         ),
 
@@ -476,7 +633,7 @@ class _DriverDetailsScreenState
                           width: 250,
                           child: Text(AppText.getText("I have read and agree to the Terms & Conditions and Privacy Policy."),
                             style: TextStyle(
-                              fontSize: 14,
+                              fontSize: 10,
                               height: 1.4,
                               color: Colors.black87,
                             ),
@@ -490,18 +647,66 @@ class _DriverDetailsScreenState
               ),
             ),
 
+
+
             /// FOOTER
             GestureDetector(
-              onTap: () {
+              onTap: () async{
                 // YOUR ACTION HERE
+                //////////////////////////////////////////////////////
+                /// VALIDATE DETAILS
+                //////////////////////////////////////////////////////
 
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => AccountCreated(),
-                  ),
-                );
+                if (!validateDetails()) {
+                  return;
+                }
+
+                //////////////////////////////////////////////////////
+                /// SHOW LOADER
+                //////////////////////////////////////////////////////
+
+                setState(() {
+                  isUpdating = true;
+                });
+
+                //////////////////////////////////////////////////////
+                /// CALL API
+                //////////////////////////////////////////////////////
+
+                bool success = await updateDriverDetails();
+
+                //////////////////////////////////////////////////////
+                /// HIDE LOADER
+                //////////////////////////////////////////////////////
+
+                if (mounted) {
+
+                  setState(() {
+                    isUpdating = false;
+                  });
+
+                }
+
+                //////////////////////////////////////////////////////
+                /// NEXT SCREEN
+                //////////////////////////////////////////////////////
+
+                if (success) {
+
+                  Navigator.pushReplacement(
+
+                    context,
+
+                    MaterialPageRoute(
+                      builder: (context) =>  AccountCreated(),
+                    ),
+
+                  );
+
+                }
+
               },
+
 
               child: Container(
                 height: 99,
@@ -519,6 +724,7 @@ class _DriverDetailsScreenState
                         25.3981,
                       ),
                     ),
+
 
                     child: Center(
                       child: Text(AppText.getText("Submit"),
@@ -539,6 +745,230 @@ class _DriverDetailsScreenState
           ],
         ),
       ),
+          //////////////////////////////////////////////////////
+          /// LOADER
+          //////////////////////////////////////////////////////
+
+          if (isUpdating)
+
+            Container(
+
+              color: Colors.black.withOpacity(0.45),
+
+              child: Center(
+
+                child: Image.asset(
+
+                  "assets/loading_rickshaw.gif",
+
+                  width: 220,
+                  height: 220,
+
+                ),
+
+              ),
+
+            ),
+
+        ],
+      ),
     );
+  }
+
+  //////////////////////////////////////////////////////
+  /// VALIDATE PERSONAL DETAILS
+//////////////////////////////////////////////////////
+
+  bool validateDetails() {
+
+    if (selectedDate == null) {
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text("Please select Date of Birth."),
+        ),
+      );
+
+      return false;
+    }
+
+    if (batchNumberController.text.trim().isEmpty) {
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text("Please enter Batch Number."),
+        ),
+      );
+
+      return false;
+    }
+
+    if (vehicleTypeController.text.trim().isEmpty) {
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text("Please select Vehicle Type."),
+        ),
+      );
+
+      return false;
+    }
+
+    if (vehicleNumberController.text.trim().isEmpty) {
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text("Please enter Vehicle Number."),
+        ),
+      );
+
+      return false;
+    }
+
+    if (selectedGender == null) {
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text("Please select Gender."),
+        ),
+      );
+
+      return false;
+    }
+
+    if (criminalRecord == null) {
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text("Please select Criminal Record."),
+        ),
+      );
+
+      return false;
+    }
+
+    if (!isTermsAccepted) {
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            "Please accept Terms & Conditions.",
+          ),
+        ),
+      );
+
+      return false;
+    }
+
+    return true;
+  }
+
+  //////////////////////////////////////////////////////
+  /// UPDATE DRIVER DETAILS API
+//////////////////////////////////////////////////////
+
+  Future<bool> updateDriverDetails() async {
+
+    try {
+
+      final prefs = await SharedPreferences.getInstance();
+
+      final token = prefs.getString("jwt_token");
+
+      if (token == null) {
+
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text("Login expired. Please login again."),
+          ),
+        );
+
+        return false;
+      }
+
+      final url = Uri.parse(
+        "http://10.95.155.50:5000/api/driver/update-details",
+      );
+
+      final response = await http.post(
+
+        url,
+
+        headers: {
+
+          "Content-Type": "application/json",
+
+          "Authorization": "Bearer $token",
+
+        },
+
+        body: jsonEncode({
+
+          "date_of_birth":
+          "${selectedDate!.year}-${selectedDate!.month.toString().padLeft(2, '0')}-${selectedDate!.day.toString().padLeft(2, '0')}",
+
+          "batch_number":
+          batchNumberController.text.trim(),
+
+          "vehicle_type":
+          vehicleTypeController.text.trim(),
+
+          "vehicle_number":
+          vehicleNumberController.text.trim(),
+
+          "gender":
+          selectedGender,
+
+          "criminal_record":
+          criminalRecord,
+
+          "is_terms_accepted":
+          isTermsAccepted,
+
+        }),
+
+      );
+
+      print("STATUS : ${response.statusCode}");
+      print("BODY : ${response.body}");
+
+      if (response.statusCode == 200) {
+
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text(
+              "Personal details updated successfully.",
+            ),
+          ),
+        );
+
+        return true;
+
+      } else {
+
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              "Update Failed : ${response.body}",
+            ),
+          ),
+        );
+
+        return false;
+      }
+
+    } catch (e) {
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            "Error : $e",
+          ),
+        ),
+      );
+
+      return false;
+    }
+
   }
 }

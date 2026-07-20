@@ -6,6 +6,12 @@ import '../slidedrawer/rejectbox.dart';
 import 'ridereview_screen.dart';
 import '../../utils/app_text.dart';
 
+
+import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:flutter_polyline_points/flutter_polyline_points.dart';
+import 'package:http/http.dart' as http;
+import 'dart:convert';
+
 class DropRideScreen extends StatefulWidget {
   const DropRideScreen({super.key});
 
@@ -16,9 +22,73 @@ class DropRideScreen extends StatefulWidget {
 
 class _DropRideScreen
     extends State<DropRideScreen> {
+
+  GoogleMapController? mapController;
+
+  String googleApiKey = "AIzaSyBnFfcdwX3UJB9LPbDSZmj3KJ1XYulcrgU";
+
+  final LatLng pickupPoint =
+  const LatLng(18.5204, 73.8567);
+
+  final LatLng dropPoint =
+  const LatLng(18.5912, 73.7389);
+
+  Set<Marker> markers = {};
+
+  Set<Polyline> polylines = {};
+
+  List<LatLng> polylineCoordinates = [];
+
+
+  @override
+  void initState() {
+    super.initState();
+
+    markers = {
+
+      Marker(
+        markerId: const MarkerId("pickup"),
+        position: pickupPoint,
+        infoWindow: InfoWindow(
+          title: AppText.getText("Pickup"),
+        ),
+      ),
+
+      Marker(
+        markerId: const MarkerId("drop"),
+        position: dropPoint,
+        infoWindow: InfoWindow(
+          title: AppText.getText("Drop"),
+        ),
+      ),
+    };
+
+    polylines = {};
+
+    getDirections();
+  }
+
+
+  Future<void> getDirections() async {
+    final url =
+        "https://maps.googleapis.com/maps/api/directions/json?"
+        "origin=${pickupPoint.latitude},${pickupPoint.longitude}"
+        "&destination=${dropPoint.latitude},${dropPoint.longitude}"
+        "&key=$googleApiKey";
+
+    final response =
+    await http.get(Uri.parse(url));
+
+    print(response.body);
+  }
+
+
+
   @override
   Widget build(BuildContext context) {
-    final size = MediaQuery.of(context).size;
+    final size = MediaQuery
+        .of(context)
+        .size;
 
     return Scaffold(
       drawer: DrawerMenu(),
@@ -50,15 +120,15 @@ class _DropRideScreen
 
                         },
                         icon: Icon(
-                          size: size.width * 0.07,
                           Icons.menu,
+                          size: size.width * 0.07,
                           color: Colors.black,
                         ),
                       ),
 
-                       Expanded(
+                      Expanded(
                         child: Text(AppText.getText(
-                          "Active Ride"),
+                            "Active Ride"),
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             fontFamily: 'Geologica',
@@ -86,258 +156,265 @@ class _DropRideScreen
 
                 SizedBox(height: size.height * 0.0),
 
+
+                /// MAP CARD
                 Expanded(
-                  child: SingleChildScrollView(
-                    physics:
-                    const BouncingScrollPhysics(),
-                    child: Column(
-                      children: [
-
-                        /// MAP CARD
-                        GestureDetector(
-                          onTap: () {
-
-                          },
-                          child: Container(
-                            height: size.height * 0.45,
-                            width: double.infinity,
-                            decoration: BoxDecoration(
-                              color: Colors.white,
-                              borderRadius:
-                              BorderRadius.circular(0),
+                  child: Column(
+                    children: [
+                      Container(
+                        height: size.height * 0.45,
+                        width: double.infinity,
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius:
+                          BorderRadius.circular(0),
+                        ),
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(0),
+                          child: GoogleMap(
+                            initialCameraPosition: CameraPosition(
+                              target: pickupPoint,
+                              zoom: 13,
                             ),
-                            child: ClipRRect(
-                              borderRadius:
-                              BorderRadius.circular(0),
-                              child: Image.asset(
-                                "assets/locationmap.png",
-                                fit: BoxFit.cover,
-                              ),
-                            ),
+                            markers: markers,
+                            polylines: polylines,
+                            zoomControlsEnabled: false,
+                            myLocationButtonEnabled: false,
+                            onMapCreated: (controller) {
+                              mapController = controller;
+                            },
                           ),
                         ),
+                      ),
 
-                        SizedBox(
-                            height: size.height * 0.0),
+                      SizedBox(
+                          height: size.height * 0.0),
 
-                        /// CUSTOMER CARD
-                        Center(
-                          child: Container(
-                            width: 365,
-                            height: 230,
-                            decoration: BoxDecoration(
-                              color: const Color(0xFFD9D9D9),
-                              borderRadius: BorderRadius.circular(24),
+                      /// CUSTOMER CARD
+                  Expanded(
+                    child: SingleChildScrollView(
+                      physics: const BouncingScrollPhysics(),
+                      child: Column(
+                        children: [
+                          Center(
+                            child: Container(
+                          width: 365,
+                          height: 230,
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFD9D9D9),
+                            borderRadius: BorderRadius.circular(24),
+                          ),
+
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 16,
+                              vertical: 12,
                             ),
 
-                            child: Padding(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 16,
-                                vertical: 12,
-                              ),
+                            child: Column(
+                              children: [
 
-                              child: Column(
-                                children: [
-
-                                   Text(AppText.getText(
+                                Text(AppText.getText(
                                     "DROP OFF DETAILS"),
-                                    style: TextStyle(
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.w400,
-                                      color: Colors.black,
-                                    ),
+                                  style: TextStyle(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w400,
+                                    color: Colors.black,
                                   ),
+                                ),
 
-                                  const SizedBox(height: 25),
+                                const SizedBox(height: 25),
 
-                                  Row(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                    children: [
+                                Row(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
 
-                                      CircleAvatar(
-                                        radius: 28,
-                                        backgroundImage:
-                                        AssetImage("assets/Avatar.png"),
-                                      ),
+                                    CircleAvatar(
+                                      radius: 28,
+                                      backgroundImage:
+                                      AssetImage("assets/Avatar.png"),
+                                    ),
 
-                                      const SizedBox(width: 12),
+                                    const SizedBox(width: 12),
 
-                                      Expanded(
-                                        child: Column(
-                                          crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                          children: const [
+                                    Expanded(
+                                      child: Column(
+                                        crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                        children: const [
 
-                                            Text(
-                                              "Neha",
-                                              style: TextStyle(
-                                                fontSize: 16,
-                                                fontWeight: FontWeight.w400,
+                                          Text(
+                                            "Neha",
+                                            style: TextStyle(
+                                              fontSize: 16,
+                                              fontWeight: FontWeight.w400,
+                                            ),
+                                          ),
+
+                                          SizedBox(height: 8),
+
+                                          Row(
+                                            children: [
+
+                                              Icon(
+                                                Icons.location_on,
+                                                size: 20,
                                               ),
-                                            ),
 
-                                            SizedBox(height: 8),
+                                              SizedBox(width: 4),
 
-                                            Row(
-                                              children: [
-
-                                                Icon(
-                                                  Icons.location_on,
-                                                  size: 20,
-                                                ),
-
-                                                SizedBox(width: 4),
-
-                                                Text(
-                                                  "Hinjewadi Phase 1",
-                                                  style: TextStyle(
-                                                    fontSize: 16,
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
-
-                                            SizedBox(height: 6),
-
-                                            Padding(
-                                              padding:
-                                              EdgeInsets.only(left: 24),
-                                              child: Text(
-                                                "8.5 km",
+                                              Text(
+                                                "Hinjewadi Phase 1",
                                                 style: TextStyle(
                                                   fontSize: 16,
                                                 ),
                                               ),
+                                            ],
+                                          ),
+
+                                          SizedBox(height: 6),
+
+                                          Padding(
+                                            padding:
+                                            EdgeInsets.only(left: 24),
+                                            child: Text(
+                                              "8.5 km",
+                                              style: TextStyle(
+                                                fontSize: 16,
+                                              ),
                                             ),
-                                          ],
-                                        ),
-                                      ),
-
-                                      Column(
-                                        children: [
-
-
-
+                                          ),
                                         ],
                                       ),
-                                    ],
-                                  ),
-                                  const SizedBox(height: 25),
+                                    ),
 
-                                  Center(
-                                    child: SizedBox(
-                                      width: 300, // reduce width here
-                                      height: 50,
-                                      child: ElevatedButton(
-                                        onPressed: () {
-                                          // ARRIVED API HERE
-                                          Navigator.push(
-                                            context,
-                                            MaterialPageRoute(
-                                              builder: (context) => RateRideScreen(),
-                                            ),
-                                          );
+                                    Column(
+                                      children: [
+                                      ],
+                                    ),
+                                  ],
+                                ),
+                                const SizedBox(height: 25),
 
-                                        },
-                                        style: ElevatedButton.styleFrom(
-                                          backgroundColor: const Color(0xFF7ED321),
-                                          elevation: 0,
-                                          shape: RoundedRectangleBorder(
-                                            borderRadius: BorderRadius.circular(10),
+                                Center(
+                                  child: SizedBox(
+                                    width: 300, // reduce width here
+                                    height: 50,
+                                    child: ElevatedButton(
+                                      onPressed: () {
+                                        // ARRIVED API HERE
+                                        Navigator.push(
+                                          context,
+                                          MaterialPageRoute(
+                                            builder: (context) =>
+                                                RateRideScreen(),
                                           ),
+                                        );
+                                      },
+                                      style: ElevatedButton.styleFrom(
+                                        backgroundColor: const Color(
+                                            0xFF7ED321),
+                                        elevation: 0,
+                                        shape: RoundedRectangleBorder(
+                                          borderRadius: BorderRadius.circular(
+                                              10),
                                         ),
-                                        child: Text(AppText.getText(
+                                      ),
+                                      child: Text(AppText.getText(
                                           "Drop Off Passenger"),
-                                          style: TextStyle(
-                                            color: Colors.black,
-                                            fontSize: 16,
-                                            fontWeight: FontWeight.w600,
-                                          ),
+                                        style: TextStyle(
+                                          color: Colors.black,
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.w600,
                                         ),
                                       ),
                                     ),
                                   ),
-                                ],
-                              ),
+                                ),
+                              ],
                             ),
                           ),
                         ),
-                        /// bttom contaier BUTTON
-                        Container(
-                          width: double.infinity,
-                          height: 99,
-                          color: const Color(0xFF3C3A3A),
+                      ),
 
-                          child: Center(
-                            child: Container(
-                              width: 359,
-                              height: 59,
+                      /// bttom contaier BUTTON
+                      Container(
+                        width: double.infinity,
+                        height: 99,
+                        color: const Color(0xFF3C3A3A),
 
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 10,
-                              ),
+                        child: Center(
+                          child: Container(
+                            width: 359,
+                            height: 59,
 
-                              decoration: BoxDecoration(
-                                color: Colors.white,
-                                borderRadius: BorderRadius.circular(15),
-                              ),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 10,
+                            ),
 
-                              child: Row(
-                                children: [
+                            decoration: BoxDecoration(
+                              color: Colors.white,
+                              borderRadius: BorderRadius.circular(15),
+                            ),
 
-                                  const Icon(
-                                    Icons.error_outline,
-                                    size: 26,
-                                    color: Colors.black,
-                                  ),
+                            child: Row(
+                              children: [
 
-                                  const SizedBox(width: 8),
+                                const Icon(
+                                  Icons.error_outline,
+                                  size: 26,
+                                  color: Colors.black,
+                                ),
 
-                                  Expanded(
-                                    child: Text(
-                                      "Canceling rides more than 2 times in a single day may temporarily block your account for 24 hours. Please accept rides responsibly to maintain smooth service for customers.",
-                                      style: TextStyle(
-                                        fontSize: 11,
-                                        color: Colors.black,
-                                        fontWeight: FontWeight.w300,
-                                      ),
+                                const SizedBox(width: 8),
+
+                                Expanded(
+                                  child: Text(
+                                    "Canceling rides more than 2 times in a single day may temporarily block your account for 24 hours. Please accept rides responsibly to maintain smooth service for customers.",
+                                    style: TextStyle(
+                                      fontSize: 11,
+                                      color: Colors.black,
+                                      fontWeight: FontWeight.w300,
                                     ),
                                   ),
-                                  const SizedBox(width: 8),
+                                ),
+                                const SizedBox(width: 8),
 
-                                  GestureDetector(
-                                    onTap: () {
-                                      // CANCEL RIDE API HERE
-                                    },
-                                    child: Text(AppText.getText(
+                                GestureDetector(
+                                  onTap: () {
+                                    // CANCEL RIDE API HERE
+                                  },
+                                  child: Text(AppText.getText(
                                       "Cancel Ride"),
-                                      style: TextStyle(
-                                        color: Colors.red,
-                                        fontSize: 11,
-                                        fontWeight: FontWeight.bold,
-                                        decoration: TextDecoration.underline,
-                                      ),
+                                    style: TextStyle(
+                                      color: Colors.red,
+                                      fontSize: 11,
+                                      fontWeight: FontWeight.bold,
+                                      decoration: TextDecoration.underline,
                                     ),
                                   ),
-                                ],
-                              ),
+                                ),
+                              ],
                             ),
                           ),
                         ),
+                      ),
 
-                        SizedBox(
-                          height: size.height * 0.005,
-                        ),
-                      ],
+                      SizedBox(
+                        height: size.height * 0.005,
+                      ),
+                          ],
+                      ),
                     ),
+                  ),
+                    ],
                   ),
                 ),
               ],
             ),
           ),
-
         ],
       ),
     );
   }
-}
+  }

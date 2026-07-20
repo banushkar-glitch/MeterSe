@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 import '../utils/app_text.dart';
+import '../widgets/headerfooter_layout.dart';
+
 import 'document_upload_screen.dart';
 class OTPScreen extends StatefulWidget {
   final String verificationId;
@@ -32,268 +34,320 @@ class _OTPScreenState extends State<OTPScreen> {
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
 
-    return Scaffold(
-      backgroundColor: const Color(0xFFF5F5F5),
+    return HeaderFooter(
 
+      title: AppText.getText("Registration"),
 
+      onBack: () {
+        Navigator.pop(context);
+      },
 
-      bottomNavigationBar: Container(
-        height: 99,
+      footer: Container(
+
+        height: MediaQuery.of(context).size.height * 0.11,
+
         width: double.infinity,
+
         color: const Color(0xFF3C3A3A),
 
         child: Center(
+
           child: SizedBox(
-            width: 290,
-            height: 51,
+
+            width: MediaQuery.of(context).size.width * 0.82,
+
+            height: 55,
 
             child: ElevatedButton(
-              style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFFD9D9D9),
-                elevation: 0,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(25),
-                ),
-              ),
 
               onPressed: () async {
 
                 String otp = otpController.text;
 
                 if (otp.length != 6) {
+
                   ScaffoldMessenger.of(context).showSnackBar(
+
                     SnackBar(
+
                       content: Text(
                         AppText.getText("Enter valid 6-digit OTP"),
                       ),
+
                     ),
+
                   );
+
                   return;
                 }
 
                 if (otp == "123456") {
+
                   Navigator.push(
+
                     context,
+
                     MaterialPageRoute(
-                      builder: (context) =>
-                          DocumentUploadScreen(),
+
+                      builder: (_) => DocumentUploadScreen(),
+
                     ),
+
                   );
+
                 } else {
+
                   ScaffoldMessenger.of(context).showSnackBar(
-                     SnackBar(
+
+                    const SnackBar(
+
                       content: Text("Invalid OTP"),
+
                     ),
+
                   );
+
                 }
+
               },
 
-              child:Text(AppText.getText
-                ("Verify"),
-                style: TextStyle(
-                  color: Colors.black,
-                  fontSize: 20,
+              style: ElevatedButton.styleFrom(
+
+                backgroundColor: const Color(0xFFD9D9D9),
+
+                elevation: 0,
+
+                shape: RoundedRectangleBorder(
+
+                  borderRadius: BorderRadius.circular(25),
+
                 ),
+
               ),
+
+              child: Text(
+
+                AppText.getText("Verify"),
+
+                style: const TextStyle(
+
+                  color: Colors.black,
+
+                  fontSize: 20,
+
+                ),
+
+              ),
+
             ),
+
           ),
+
         ),
+
       ),
 
-      body: SafeArea(
+      body: Column(
 
-          child: SingleChildScrollView(
-            child: Column(
-              children: [
+        children: [
 
+          SizedBox(height: size.height * 0.05),
 
+          CircleAvatar(
 
-                /// TOP BAR
-                Container(
-                  height: 99,
-                  width: double.infinity,
-                  color: const Color(0xFFFFD329),
+            radius: size.width * 0.10,
 
-                  child: Row(
-                    children: [
+            backgroundColor: Colors.white,
 
-                      const SizedBox(width: 10),
+            child: Icon(
 
-                      IconButton(
-                        onPressed: () {
-                          Navigator.pop(context);
-                        },
-                        icon: const Icon(
-                          Icons.arrow_back,
-                          size: 35,
-                          color: Colors.black,
-                        ),
-                      ),
+              Icons.verified_user_outlined,
 
-                       Expanded(
-                        child: Text(AppText.getText
-                          ("Registration"),
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontFamily: 'Geologica',
-                            fontSize: 28,
-                            fontWeight: FontWeight.w400,
-                            color: Colors.black,
-                            letterSpacing: 0,
-                          ),
-                        ),
-                      ),
+              size: size.width * 0.10,
 
-                      IconButton(
-                        onPressed: () {},
-                        icon: const Icon(
-                          Icons.notifications_none,
-                          size: 28,
-                          color: Colors.black,
-                        ),
-                      ),
+              color: Colors.black,
 
-                    ],
-                  ),
-                ),
+            ),
 
-            Container(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 36,
+          ),
+
+          SizedBox(height: size.height * 0.02),
+
+          Text(
+
+            AppText.getText("Verify OTP"),
+
+            style: TextStyle(
+
+              fontSize: size.width * 0.055,
+
+              fontWeight: FontWeight.bold,
+
+            ),
+
+          ),
+
+          SizedBox(height: size.height * 0.03),
+
+          Text(
+
+            AppText.getText(
+              "Enter your 6 digit code sent to your registered phone number.",
+            ),
+
+            textAlign: TextAlign.center,
+
+            style: TextStyle(
+
+              fontSize: size.width * 0.04,
+
+              color: Colors.black87,
+
+            ),
+
+          ),
+
+          SizedBox(height: size.height * 0.04),
+
+          Align(
+
+            alignment: Alignment.centerLeft,
+
+            child: Text(
+
+              AppText.getText("Enter OTP"),
+
+              style: TextStyle(
+
+                fontSize: size.width * 0.05,
+
+                fontWeight: FontWeight.w500,
+
               ),
-              child: Column(
-                children: [
 
-                SizedBox(height: size.height * 0.08),
+            ),
 
-                /// OTP ICON
-                CircleAvatar(
-                  radius: size.width * 0.10,
-                  backgroundColor: Colors.white,
-                  child: Icon(
-                    Icons.verified_user_outlined,
-                    size: size.width * 0.10,
-                    color: Colors.black,
-                  ),
+          ),
+
+          SizedBox(height: size.height * 0.02),
+
+          LayoutBuilder(
+
+            builder: (context, constraints) {
+
+              final boxWidth =
+              ((constraints.maxWidth - 40) / 6).clamp(40.0, 48.0);
+
+              return PinCodeTextField(
+
+                appContext: context,
+
+                length: 6,
+
+                controller: otpController,
+
+                autoDisposeControllers: false,
+
+                autoDismissKeyboard: false,
+
+                keyboardType: TextInputType.number,
+
+                animationType: AnimationType.fade,
+
+                beforeTextPaste: (text) => true,
+
+                pinTheme: PinTheme(
+
+                  shape: PinCodeFieldShape.box,
+
+                  borderRadius: BorderRadius.circular(10),
+
+                  fieldHeight: 55,
+
+                  fieldWidth: boxWidth,
+
+                  activeColor: Colors.white,
+
+                  inactiveColor: Colors.white,
+
+                  selectedColor: Colors.white,
+
+                  activeFillColor: Colors.white,
+
+                  inactiveFillColor: Colors.white,
+
+                  selectedFillColor: Colors.white,
+
                 ),
 
-                SizedBox(height: size.height * 0.020),
+                enableActiveFill: true,
 
-                Text(AppText.getText(
-                  "Verify OTP"),
-                  style: TextStyle(
-                    fontSize: size.width * 0.055,
-                    fontWeight: FontWeight.bold,
-                  ),
+                onChanged: (value) {
+
+                  if (value.length == 6) {
+
+                    FocusScope.of(context).unfocus();
+
+                  }
+
+                },
+
+              );
+
+            },
+
+          ),
+
+          SizedBox(height: size.height * 0.03),
+
+          SizedBox(
+
+            width: 120,
+
+            height: 42,
+
+            child: OutlinedButton(
+
+              onPressed: () {},
+
+              style: OutlinedButton.styleFrom(
+
+                backgroundColor: const Color(0xFFD9D9D9),
+
+                side: const BorderSide(color: Colors.black),
+
+                shape: RoundedRectangleBorder(
+
+                  borderRadius: BorderRadius.circular(24.5),
+
                 ),
 
-                SizedBox(height: size.height * 0.03),
+              ),
 
-                Text(AppText.getText(
-                  "Enter your 6 digit code sent to your registered phone number."),
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: size.width * 0.04,
-                    color: Colors.black87,
-                  ),
+              child: Text(
+
+                AppText.getText("Resend"),
+
+                style: const TextStyle(
+
+                  color: Colors.black,
+
+                  fontSize: 18,
+
                 ),
 
-                SizedBox(height: size.height * 0.04),
+              ),
 
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: Text(AppText.getText("Enter OTP"),
-                    style: TextStyle(
-                      fontSize: size.width * 0.05,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                ),
+            ),
 
-                SizedBox(height: size.height * 0.02),
+          ),
 
-                /// OTP BOXES
-                PinCodeTextField(
-                  appContext: context,
-                  length: 6,
-                  controller: otpController,
-                  keyboardType: TextInputType.number,
-                  autoDismissKeyboard: false,
+          const SizedBox(height: 20),
 
-                  animationType: AnimationType.fade,
+        ],
 
-                  textStyle: TextStyle(
-                    fontSize: size.width * 0.06,
-                    fontWeight: FontWeight.bold,
-                  ),
+      ),
 
-                  pinTheme: PinTheme(
-                    shape: PinCodeFieldShape.box,
-                    borderRadius: BorderRadius.circular(10),
-
-                    fieldHeight: 55,
-                    fieldWidth: 48,
-
-                    activeColor: Colors.white,
-                    selectedColor: Colors.white,
-                    inactiveColor: Colors.white,
-
-                    activeFillColor: Colors.white,
-                    selectedFillColor: Colors.white,
-                    inactiveFillColor: Colors.white,
-                  ),
-
-                  enableActiveFill: true,
-
-                  onChanged: (value) {
-                    if (value.length == 6) {
-                      FocusScope.of(context).unfocus();
-                    }
-                  },
-                ),
-
-                SizedBox(height: size.height * 0.03),
-
-                  Center(
-                    child: SizedBox(
-                      width: 103,
-                      height: 35,
-                      child: OutlinedButton(
-                        onPressed: () {
-                          // TODO Resend OTP
-                        },
-                        style: OutlinedButton.styleFrom(
-                          backgroundColor: const Color(0xFFD9D9D9),
-                          side: const BorderSide(
-                            color: Colors.black,
-                            width: 1,
-                          ),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(24.5),
-                          ),
-                        ),
-                        child:Text(AppText.getText("Resend"),
-                          style: TextStyle(
-                            color: Colors.black,
-                            fontSize: 20,
-                            fontFamily: 'Inria Serif',
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-
-                SizedBox(height: size.height * 0.15),
-
-                /// VERIFY BUTTON
-
-                  ],
-                ), // inner Column
-            ), // Container
-              ], // outer Column children
-            ), // outer Column
-          ), // SingleChildScrollView
-      ), // SafeArea
     );
   }
 }
