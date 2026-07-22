@@ -109,7 +109,7 @@ class _RideStartedScreenState extends State<RideStartedScreen> {
                 // HEADER
                 //----------------------------------
                 Container(
-                  height: 99,
+                  height: 75,
                   width: double.infinity,
                   color: const Color(0xFFFFD329),
 
@@ -530,76 +530,75 @@ class _RideStartedScreenState extends State<RideStartedScreen> {
                             ),
                           ),
                         ),
-                        /// bttom contaier BUTTON
-                        Container(
-                          width: double.infinity,
-                          height: 99,
-                          color: const Color(0xFF3C3A3A),
 
-                          child: Center(
-                            child: Container(
-                              width: 359,
-                              height: 59,
-
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 10,
-                              ),
-
-                              decoration: BoxDecoration(
-                                color: Colors.white,
-                                borderRadius: BorderRadius.circular(15),
-                              ),
-
-                              child: Row(
-                                children: [
-
-                                  const Icon(
-                                    Icons.error_outline,
-                                    size: 26,
-                                    color: Colors.black,
-                                  ),
-
-                                  const SizedBox(width: 8),
-
-                                  Expanded(
-                                    child: Text(
-                                      "Canceling rides more than 2 times in a single day may temporarily block your account for 24 hours. Please accept rides responsibly to maintain smooth service for customers.",
-                                      style: TextStyle(
-                                        fontSize: 11,
-                                        color: Colors.black,
-                                        fontWeight: FontWeight.w300,
-                                      ),
-                                    ),
-                                  ),
-                                  const SizedBox(width: 8),
-
-                                  GestureDetector(
-                                    onTap: () {
-                                      // CANCEL RIDE API HERE
-                                    },
-                                    child:  Text(AppText.getText(
-                                      "Cancel Ride"),
-                                      style: TextStyle(
-                                        color: Colors.red,
-                                        fontSize: 11,
-                                        fontWeight: FontWeight.bold,
-                                        decoration: TextDecoration.underline,
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                        ),
-
-                        SizedBox(
-                          height: size.height * 0.005,
-                        ),
                       ],
                     ),
                   ),
                 ),
+
+                  /// bttom contaier BUTTON
+                  Container(
+                    width: double.infinity,
+                    height: 99,
+                    color: const Color(0xFF3C3A3A),
+
+                    child: Center(
+                      child: Container(
+                        width: 359,
+                        height: 59,
+
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                        ),
+
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(15),
+                        ),
+
+                        child: Row(
+                          children: [
+
+                            const Icon(
+                              Icons.error_outline,
+                              size: 26,
+                              color: Colors.black,
+                            ),
+
+                            const SizedBox(width: 8),
+
+                            Expanded(
+                              child: Text(
+                                "Canceling rides more than 2 times in a single day may temporarily block your account for 24 hours. Please accept rides responsibly to maintain smooth service for customers.",
+                                style: TextStyle(
+                                  fontSize: 11,
+                                  color: Colors.black,
+                                  fontWeight: FontWeight.w300,
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 8),
+
+                            GestureDetector(
+                              onTap: () {
+                                // CANCEL RIDE API HERE
+                              },
+                              child:  Text(AppText.getText(
+                                  "Cancel Ride"),
+                                style: TextStyle(
+                                  color: Colors.red,
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.bold,
+                                  decoration: TextDecoration.underline,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+
               ],
             ),
           ),

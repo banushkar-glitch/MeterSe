@@ -55,7 +55,7 @@ class _RateRideScreenState extends State<RateRideScreen> {
               /// HEADER
               Container(
                 width: double.infinity,
-                height: 99,
+                height: 75,
                 color: const Color(0xFFFFD329),
 
                 child: Row(
@@ -112,8 +112,10 @@ class _RateRideScreenState extends State<RateRideScreen> {
                   width: double.infinity,
                   color: const Color(0xFFEAEAEA),
 
-                  child: Column(
-                    children: [
+                  child: SingleChildScrollView(
+                    physics: const BouncingScrollPhysics(),
+                    child: Column(
+                      children: [
 
                       const SizedBox(height: 8),
 
@@ -309,6 +311,7 @@ class _RateRideScreenState extends State<RateRideScreen> {
                   ),
                 ),
               ),
+        ),
 
               /// FOOTER
               Container(

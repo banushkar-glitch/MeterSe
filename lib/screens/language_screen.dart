@@ -12,34 +12,43 @@ class LanguageScreen extends StatelessWidget {
       backgroundColor: const Color(0xFFFFD329),
 
       body: SafeArea(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-
-            SizedBox(height: height * 0.12),
-
-            Container(
-              width: width * 0.55,
-              height: width * 0.55,
-              child: Image.asset(
-                'assets/logo.png',
-                fit: BoxFit.contain,
-              ),
+        child: SingleChildScrollView(
+          physics: const BouncingScrollPhysics(),
+          child: ConstrainedBox(
+            constraints: BoxConstraints(
+              minHeight: MediaQuery.of(context).size.height -
+                  MediaQuery.of(context).padding.top,
             ),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
 
-            SizedBox(height: height * 0.07),
+                SizedBox(height: height * 0.12),
 
+                Container(
+                  width: width * 0.55,
+                  height: width * 0.55,
+                  child: Image.asset(
+                    'assets/logo.png',
+                    fit: BoxFit.contain,
+                  ),
+                ),
 
-            // 🔹 LANGUAGE BUTTON FUNCTION
-            _langButton(context, "ENGLISH", width, height),
-            SizedBox(height: height * 0.03),
+                SizedBox(height: height * 0.07),
 
-            _langButton(context, "हिंदी", width, height),
-            SizedBox(height: height * 0.03),
+                _langButton(context, "ENGLISH", width, height),
 
-            _langButton(context, "मराठी", width, height),
+                SizedBox(height: height * 0.03),
 
-          ],
+                _langButton(context, "हिंदी", width, height),
+
+                SizedBox(height: height * 0.03),
+
+                _langButton(context, "मराठी", width, height),
+
+              ],
+            ),
+          ),
         ),
       ),
     );

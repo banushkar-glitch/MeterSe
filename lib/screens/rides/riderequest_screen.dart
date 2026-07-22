@@ -61,7 +61,7 @@ class _NewRideRequestScreenState
     markers = {
 
       Marker(
-        markerId: const MarkerId("pickup"),
+        markerId:  MarkerId("pickup"),
         position: pickupPoint,
         infoWindow: InfoWindow(
             title: AppText.getText("Pickup"),
@@ -69,7 +69,7 @@ class _NewRideRequestScreenState
       ),
 
       Marker(
-        markerId: const MarkerId("drop"),
+        markerId:  MarkerId("drop"),
         position: dropPoint,
         infoWindow:
          InfoWindow(title: AppText.getText("Drop"),
@@ -125,7 +125,7 @@ class _NewRideRequestScreenState
         Geolocator.getPositionStream(
 
           locationSettings:
-          const LocationSettings(
+           LocationSettings(
 
             accuracy:
             LocationAccuracy.high,
@@ -183,12 +183,17 @@ class _NewRideRequestScreenState
 
     return Center(
         child: Container(
-          width: size.width * 0.88,
-          padding: EdgeInsets.all(size.width * 0.04),
+            width: size.width > 700
+                ? 500
+                : size.width * 0.85,
+          padding: EdgeInsets.symmetric(
+            horizontal: size.width * 0.04,
+            vertical: size.height * 0.02,
+          ),
           decoration: BoxDecoration(
-            color: const Color(0xFFFFD329),
+            color: const Color(0xFFFFFF8D),
             borderRadius: BorderRadius.circular(24),
-            boxShadow: const [
+            boxShadow:  [
               BoxShadow(
                 color: Colors.black26,
                 blurRadius: 10,
@@ -196,9 +201,10 @@ class _NewRideRequestScreenState
               ),
             ],
           ),
-          child: SizedBox(
-            height: size.height * 0.78,
-          child: Column(
+
+          child: SingleChildScrollView(
+            physics: const BouncingScrollPhysics(),
+              child: Column(
 
             children: [
 
@@ -206,9 +212,9 @@ class _NewRideRequestScreenState
               // HEADER
               //-----------------------------------
           Center(
-          child: Container(
-          width: 180,
-            height: 30,
+          child:  Container(
+            width: size.width * 0.65,
+            height: 35,
                 decoration: BoxDecoration(
                   color: const Color(0xFF3C3A3A),
                   borderRadius: BorderRadius.circular(20),
@@ -223,12 +229,12 @@ class _NewRideRequestScreenState
                       size: 17,
                     ),
 
-                    SizedBox(width: 8),
+                    SizedBox(width: 9),
 
                     Text(AppText.getText("New Ride Request"),
                       style: TextStyle(
                         color: Colors.white,
-                        fontSize: 20,
+                        fontSize: size.width < 600 ? 18 : 22,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -274,7 +280,7 @@ class _NewRideRequestScreenState
                 ),
               ),
 
-              SizedBox(height: size.height * 0.03),
+              SizedBox(height: size.height * 0.02),
               //-----------------------------------
               // RIDE INFO CARD
               //-----------------------------------
@@ -289,7 +295,7 @@ class _NewRideRequestScreenState
                 ),
 
                 child: Padding(
-                  padding: const EdgeInsets.all(14),
+                  padding:  EdgeInsets.all(14),
 
                   child: Column(
                     children: [
@@ -298,30 +304,31 @@ class _NewRideRequestScreenState
                       Row(
                         children: [
 
-                          const CircleAvatar(
+
+                           CircleAvatar(
                             radius: 18,
                             backgroundImage:
                             AssetImage("assets/Avatar.png"),
                           ),
 
-                          const SizedBox(width: 18),
+                           SizedBox(width: 18),
 
                            Expanded(
                             child: Text(AppText.getText("Neha"),
                               style: TextStyle(
-                                fontSize: 19,
+                                fontSize: size.width < 600 ? 18 : 21,
                                 fontWeight: FontWeight.w500,
                               ),
                             ),
                           ),
 
-                          const Icon(
+                          Icon(
                             Icons.star,
                             size: 18,
                             color: Colors.black,
                           ),
 
-                          const SizedBox(width: 3),
+                           SizedBox(width: 3),
 
                            Text(AppText.getText("4.9"),
                             style: TextStyle(
@@ -332,56 +339,56 @@ class _NewRideRequestScreenState
                         ],
                       ),
 
-                      const SizedBox(height: 10),
+                       SizedBox(height: 10),
 
-                      const Divider(
+                       Divider(
                         color: Colors.black12,
                         thickness: 1,
                       ),
 
-                      const SizedBox(height: 14),
+                       SizedBox(height: 14),
 
                       /// PICKUP
                       Row(
                         children: [
 
-                          const Icon(
+                           Icon(
                             Icons.location_on,
                             color: Colors.green,
                             size: 20,
                           ),
 
-                          const SizedBox(width: 8),
+                           SizedBox(width: 8),
 
                            Expanded(
                             child: Text(AppText.getText("Shivaji Nagar"),
                               style: TextStyle(
-                                fontSize: 15,
+                                fontSize: size.width < 600 ? 14 : 16,
                               ),
                             ),
                           ),
 
                            Text(AppText.getText("0.5 km"),
                             style: TextStyle(
-                              fontSize: 15,
+                              fontSize: size.width < 600 ? 14 : 16,
                             ),
                           ),
                         ],
                       ),
 
-                      const SizedBox(height: 14),
+                       SizedBox(height: 14),
 
                       /// DROP
                       Row(
                         children: [
 
-                          const Icon(
+                           Icon(
                             Icons.location_on,
                             color: Colors.red,
                             size: 20,
                           ),
 
-                          const SizedBox(width: 8),
+                           SizedBox(width: 8),
 
                            Expanded(
                             child: Text(AppText.getText("Hinjewadi Phase 1"),
@@ -403,7 +410,7 @@ class _NewRideRequestScreenState
                 ),
               ),
 
-              SizedBox(height: size.height * 0.03),
+              SizedBox(height: size.height * 0.02),
 
               //-----------------------------------
               // ACCEPT SLIDER BUTTON
@@ -411,7 +418,7 @@ class _NewRideRequestScreenState
 
               Container(
                 width: double.infinity,
-                height: 55,
+                height: size.height * 0.07,
                 decoration: BoxDecoration(
                   color: const Color(0xFF4B4B4B),
                   borderRadius: BorderRadius.circular(30),
@@ -483,7 +490,7 @@ class _NewRideRequestScreenState
                               width: 62,
                               decoration: BoxDecoration(
                                 color:
-                                const Color(0xFFFFD329),
+                                const Color(0xFF616161),
                                 borderRadius:
                                 BorderRadius.circular(30),
                               ),
@@ -516,13 +523,13 @@ class _NewRideRequestScreenState
 
           Center(
             child: SizedBox(
-              width: 150,
+              width: size.width * 0.45,
 
                 child: ElevatedButton.icon(
                   onPressed: () {
                     showRejectRideBottomSheet(context);
                   },
-                  icon: const Icon(
+                  icon:  Icon(
                     Icons.close,
                     color: Colors.red,
                   ),
@@ -549,8 +556,9 @@ class _NewRideRequestScreenState
           ),
               SizedBox(height: size.height * 0.01),
             ],
-          ),
-        ),
+              ),
+
+            ),
         ),
     );
   }

@@ -67,7 +67,7 @@ class _SubscriptionScreenState
 
             /// HEADER
             Container(
-              height: 99,
+              height: 75,
               width: double.infinity,
               color: const Color(0xFFFFD329),
 
@@ -109,13 +109,16 @@ class _SubscriptionScreenState
             ),
 
             /// BODY
-          Expanded(
-            child: Container(
-              width: double.infinity,
-              color: const Color(0xFFEAEAEA),
+        Expanded(
+          child: Container(
+            width: double.infinity,
+            color: const Color(0xFFEAEAEA),
 
+            child: SingleChildScrollView(
+              physics: const BouncingScrollPhysics(),
               child: Column(
                 children: [
+
 
                   const SizedBox(height: 16),
 
@@ -208,6 +211,7 @@ class _SubscriptionScreenState
               ),
             ),
           ),
+        ),
             /// FOOTER
             Container(
               height: 99,

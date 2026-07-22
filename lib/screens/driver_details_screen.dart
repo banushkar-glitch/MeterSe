@@ -5,7 +5,7 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
-
+import '../widgets/headerfooter_layout.dart';
 
 class DriverDetailsScreen extends StatefulWidget {
   const DriverDetailsScreen({super.key});
@@ -47,73 +47,81 @@ class _DriverDetailsScreenState
   @override
   Widget build(BuildContext context) {
 
-    return Scaffold(
-      resizeToAvoidBottomInset: false,
-      backgroundColor: const Color(0xFFEAEAEA),
+    return HeaderFooter(
+      title: "Personal Details",
+
+      footer: GestureDetector(
+        onTap: () async {
+
+          //////////////////////////////////////////////////////
+          /// VALIDATE DETAILS
+          //////////////////////////////////////////////////////
+
+          if (!validateDetails()) {
+            return;
+          }
+
+          setState(() {
+            isUpdating = true;
+          });
+
+          bool success = await updateDriverDetails();
+
+          if (mounted) {
+            setState(() {
+              isUpdating = false;
+            });
+          }
+
+          if (success) {
+            Navigator.pushReplacement(
+              context,
+              MaterialPageRoute(
+                builder: (_) =>  AccountCreated(),
+              ),
+            );
+          }
+        },
+
+        child: Container(
+          height: 99,
+          width: double.infinity,
+          color: const Color(0xFF3C3A3A),
+
+          child: Center(
+            child: Container(
+              width: 290,
+              height: 50.8,
+
+              decoration: BoxDecoration(
+                color: const Color(0xFFD9D9D9),
+                borderRadius: BorderRadius.circular(25.4),
+              ),
+
+              child: Center(
+                child: Text(
+                  AppText.getText("Submit"),
+                  style: const TextStyle(
+                    fontFamily: 'InriaSerif',
+                    fontSize: 20,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+
 
       body: Stack(
         children: [
 
-      SafeArea(
-        child: Column(
-          children: [
-
             /// HEADER
-            Container(
-              height: isDesktop
-                  ? 95
-                  : isTablet
-                  ? 85
-                  : 75,
-              width: double.infinity,
-              color: const Color(0xFFFFD329),
 
-              child: Row(
-                children: [
-
-                  const SizedBox(width: 10),
-
-                  IconButton(
-                    onPressed: () {
-                      Navigator.pop(context);
-                    },
-                    icon: const Icon(
-                      Icons.arrow_back,
-                      size: 35,
-                      color: Colors.black,
-                    ),
-                  ),
-
-                   Expanded(
-                    child: Text(AppText.getText("Personal Details"),
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        fontFamily: 'Geologica',
-                        fontSize: 28,
-                        fontWeight: FontWeight.w400,
-                        color: Colors.black,
-                        letterSpacing: 0,
-                      ),
-                    ),
-                  ),
-
-                  IconButton(
-                    onPressed: () {},
-                    icon: const Icon(
-                      Icons.notifications_none,
-                      size: 28,
-                      color: Colors.black,
-                    ),
-                  ),
-
-                  const SizedBox(width: 10),
-                ],
-              ),
-            ),
 
             /// BODY AREA
-            Expanded(
-              child: Container(
+
+              Container(
                 width: double.infinity,
                 color: const Color(0xFFEAEAEA),
 
@@ -645,106 +653,13 @@ class _DriverDetailsScreenState
                   ],
                 ),
               ),
-            ),
+
 
 
 
             /// FOOTER
-            GestureDetector(
-              onTap: () async{
-                // YOUR ACTION HERE
-                //////////////////////////////////////////////////////
-                /// VALIDATE DETAILS
-                //////////////////////////////////////////////////////
-
-                if (!validateDetails()) {
-                  return;
-                }
-
-                //////////////////////////////////////////////////////
-                /// SHOW LOADER
-                //////////////////////////////////////////////////////
-
-                setState(() {
-                  isUpdating = true;
-                });
-
-                //////////////////////////////////////////////////////
-                /// CALL API
-                //////////////////////////////////////////////////////
-
-                bool success = await updateDriverDetails();
-
-                //////////////////////////////////////////////////////
-                /// HIDE LOADER
-                //////////////////////////////////////////////////////
-
-                if (mounted) {
-
-                  setState(() {
-                    isUpdating = false;
-                  });
-
-                }
-
-                //////////////////////////////////////////////////////
-                /// NEXT SCREEN
-                //////////////////////////////////////////////////////
-
-                if (success) {
-
-                  Navigator.pushReplacement(
-
-                    context,
-
-                    MaterialPageRoute(
-                      builder: (context) =>  AccountCreated(),
-                    ),
-
-                  );
-
-                }
-
-              },
 
 
-              child: Container(
-                height: 99,
-                width: double.infinity,
-                color: const Color(0xFF3C3A3A),
-
-                child: Center(
-                  child: Container(
-                    width: 290,
-                    height: 50.8,
-
-                    decoration: BoxDecoration(
-                      color: const Color(0xFFD9D9D9),
-                      borderRadius: BorderRadius.circular(
-                        25.3981,
-                      ),
-                    ),
-
-
-                    child: Center(
-                      child: Text(AppText.getText("Submit"),
-                        style: TextStyle(
-                          fontFamily: 'InriaSerif',
-                          fontSize: 20,
-                          fontWeight: FontWeight.w400,
-                          height: 1.4,
-                          letterSpacing: -0.4,
-                          color: Color(0xCC000000),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
           //////////////////////////////////////////////////////
           /// LOADER
           //////////////////////////////////////////////////////

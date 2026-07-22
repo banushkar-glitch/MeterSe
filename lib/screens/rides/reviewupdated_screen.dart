@@ -69,7 +69,7 @@ class _ReviewUpdateScreen extends State<ReviewUpdateScreen> {
 
             /// HEADER
             Container(
-              height: 99,
+              height: 75,
               width: double.infinity,
               color: const Color(0xFFFFD329),
 

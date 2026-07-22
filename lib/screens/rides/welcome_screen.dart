@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../subscription_screen.dart';
+import '../../widgets/headerfooter_layout.dart';
 class WelcomeScreen extends StatefulWidget {
   const WelcomeScreen({super.key});
 
@@ -12,34 +13,59 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
   @override
   Widget build(BuildContext context) {
 
-    return Scaffold(
-      backgroundColor: Colors.white,
+    return HeaderFooter(
+      title: "Welcome To METERSAY!",
 
-      body: SafeArea(
-        child: Column(
-          children: [
+      onBack: () {
+        Navigator.pop(context);
+      },
 
-            /// HEADER
-            Container(
-              width: double.infinity,
-              height: 99,
-              color: const Color(0xFFFFD329),
-
+      footer: Container(
+        width: double.infinity,
+        height: 99,
+        color: const Color(0xFF3C3A3A),
+        child: Center(
+          child: InkWell(
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => const SubscriptionScreen(),
+                ),
+              );
+            },
+            child: Container(
+              width: 290,
+              height: 50.8,
+              decoration: BoxDecoration(
+                color: const Color(0xFFD9D9D9),
+                borderRadius: BorderRadius.circular(25.3981),
+              ),
               child: const Center(
                 child: Text(
-                  "Welcome To METERSAY!",
+                  "Continue",
                   style: TextStyle(
-                    fontSize: 24,
+                    fontSize: 20,
                     fontWeight: FontWeight.w400,
                     color: Colors.black,
                   ),
                 ),
               ),
             ),
+          ),
+        ),
+      ),
+
+
+      body: SafeArea(
+        child: Column(
+          children: [
+
+            /// HEADER
+
 
             /// BODY
-            Expanded(
-              child: Container(
+            Container(
                 width: double.infinity,
                 color: const Color(0xFFEAEAEA),
 
@@ -49,8 +75,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
 
                     const SizedBox(height: 17),
 
-                    Expanded(
-                      child: Column(
+                     Column(
                         children: [
 
                           Padding(
@@ -76,7 +101,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                             ),
                           ),
 
-                          const Spacer(),
+                          const SizedBox(height: 40),
 
                           SizedBox(
                             width: double.infinity,
@@ -87,58 +112,13 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                           ),
                         ],
                       ),
-                    ),
+
                   ],
                 ),
               ),
-            ),
-
-            /// FOOTER
-            Container(
-              width: double.infinity,
-              height: 99,
-              color: const Color(0xFF3C3A3A),
 
 
-                child: Center(
-                  child: InkWell(
-                  onTap: () {
 
-                    // NEXT SCREEN NAVIGATION
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => SubscriptionScreen(),
-                      ),
-                    );
-
-
-                  },
-                child: Container(
-                  width: 290,
-                  height: 50.8,
-
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFD9D9D9),
-                    borderRadius: BorderRadius.circular(
-                      25.3981,
-                    ),
-                  ),
-
-                  child: Center(
-                    child: Text(
-                      "Continue",
-                      style: TextStyle(
-                        fontSize: 20,
-                        color: Colors.black,
-                        fontWeight: FontWeight.w400,
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-              ),
-            ),
           ],
         ),
       ),
