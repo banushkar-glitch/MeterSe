@@ -190,18 +190,13 @@ class _SubscriptionScreenState
 
 
 
-                  Expanded(
-                    child: Align(
-                      alignment: Alignment.bottomCenter,
-
-                      child: SizedBox(
-                        width: MediaQuery.of(context).size.width,
-
-                        child: Image.asset(
-                          "assets/road1.png",
-
-                          fit: BoxFit.fitWidth,
-                        ),
+                  Align(
+                    alignment: Alignment.bottomCenter,
+                    child: SizedBox(
+                      width: double.infinity,
+                      child: Image.asset(
+                        "assets/road1.png",
+                        fit: BoxFit.fitWidth,
                       ),
                     ),
                   ),

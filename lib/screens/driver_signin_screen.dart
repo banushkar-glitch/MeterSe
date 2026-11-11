@@ -24,7 +24,7 @@ class _DriverSigninScreenState extends State<DriverSigninScreen> {
 
   // 🔥 API FUNCTION
   Future<bool> registerDriver() async {
-    final url = Uri.parse("http://10.95.155.50:5000/api/driver/register");
+    final url = Uri.parse("http://10.170.2.50:5000/api/driver/register");
 
     setState(() {
       isLoading = true;
@@ -46,7 +46,7 @@ class _DriverSigninScreenState extends State<DriverSigninScreen> {
 
       if (response.statusCode == 200 || response.statusCode == 201) {
         final loginResponse = await http.post(
-          Uri.parse("http://10.95.155.50:5000/api/driver/login"),
+          Uri.parse("http://10.170.2.50:5000/api/driver/login"),
           headers: {"Content-Type": "application/json"},
           body: jsonEncode({
             "phone": int.tryParse(phoneController.text.trim()),

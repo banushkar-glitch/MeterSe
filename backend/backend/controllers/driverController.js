@@ -197,10 +197,59 @@ const resetPassword = async (req, res) => {
 
 };
 
+// ✅ Update Driver Online / Offline Status
+const updateDriverStatus = async (req, res) => {
+  try {
+    const { is_online } = req.body;
+
+    // Get logged-in driver ID from JWT
+    const driver_id = req.user.id;
+
+    // Validate is_online
+    if (typeof is_online !== "boolean") {
+      return res.status(400).json({
+        success: false,
+        message: "is_online must be true or false",
+      });
+    }
+
+    // Update driver status using model
+    const driver = await driverModel.updateDriverStatus(
+      driver_id,
+      is_online
+    );
+
+    if (!driver) {
+      return res.status(404).json({
+        success: false,
+        message: "Driver not found",
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      message: is_online
+        ? "Driver is now online"
+        : "Driver is now offline",
+      data: driver,
+    });
+
+  } catch (error) {
+    console.error("Update Driver Status Error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Internal Server Error",
+      error: error.message,
+    });
+  }
+};
+
 
 module.exports = {
   registerDriver,
   loginDriver,
   updateDriverDetails,
   resetPassword,
+  updateDriverStatus,
 };

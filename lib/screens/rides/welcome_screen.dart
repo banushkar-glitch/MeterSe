@@ -30,7 +30,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
               Navigator.push(
                 context,
                 MaterialPageRoute(
-                  builder: (_) => const SubscriptionScreen(),
+                  builder: (_) =>  SubscriptionScreen(),
                 ),
               );
             },
@@ -41,7 +41,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                 color: const Color(0xFFD9D9D9),
                 borderRadius: BorderRadius.circular(25.3981),
               ),
-              child: const Center(
+              child:  Center(
                 child: Text(
                   "Continue",
                   style: TextStyle(
@@ -67,7 +67,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
             /// BODY
             Container(
                 width: double.infinity,
-                color: const Color(0xFFEAEAEA),
+
 
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,

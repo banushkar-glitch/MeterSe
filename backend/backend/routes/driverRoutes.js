@@ -11,7 +11,8 @@ const {
   registerDriver,
   loginDriver,
   updateDriverDetails,
-    resetPassword
+    resetPassword,
+    updateDriverStatus
 } = require("../controllers/driverController");
 
 
@@ -45,6 +46,12 @@ router.post(
 router.post(
   "/reset-password",
   resetPassword
+);
+
+router.post(
+  "/update-status",
+  auth,
+  updateDriverStatus
 );
 
 

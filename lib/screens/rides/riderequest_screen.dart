@@ -9,13 +9,23 @@ import '../../utils/app_text.dart';
 import 'package:flutter_polyline_points/flutter_polyline_points.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
+import 'package:shared_preferences/shared_preferences.dart';
 
 ///livelocation
 import 'dart:async';
 import 'package:geolocator/geolocator.dart';
 
 class NewRideRequestScreen extends StatefulWidget {
-  const NewRideRequestScreen({super.key});
+
+  final Map<String, dynamic> ride;
+
+  final VoidCallback onRideAccepted;
+
+  const NewRideRequestScreen({
+    super.key,
+    required this.ride,
+    required this.onRideAccepted,
+  });
 
   @override
   State<NewRideRequestScreen> createState() =>
@@ -39,10 +49,10 @@ class _NewRideRequestScreenState
 ///direction api
   String googleApiKey = "AIzaSyBnFfcdwX3UJB9LPbDSZmj3KJ1XYulcrgU";
 
-  final LatLng pickupPoint =
+   LatLng pickupPoint =
   const LatLng(18.5204, 73.8567);
 
-  final LatLng dropPoint =
+   LatLng dropPoint =
   const LatLng(18.5912, 73.7389);
 
   Set<Marker> markers = {};
@@ -52,9 +62,74 @@ class _NewRideRequestScreenState
    ///direction api
   List<LatLng> polylineCoordinates = [];
 
+
+  ///backend integration
+  String pickupAddress = "";
+  String dropAddress = "";
+
+  double pickupLat = 0.0;
+  double pickupLng = 0.0;
+
+  double dropLat = 0.0;
+  double dropLng = 0.0;
+
+  double distanceKm = 0.0;
+
+  double fare = 0.0;
+
+  String rideType = "";
+  String customerName = "";
+
   @override
   void initState() {
     super.initState();
+
+    ///backend integrate till initlocation
+
+    pickupAddress = widget.ride["pickup_address"] ?? "";
+
+    dropAddress = widget.ride["drop_address"] ?? "";
+
+    pickupLat =
+        (widget.ride["pickup_lat"] ?? 0).toDouble();
+
+    pickupLng =
+        (widget.ride["pickup_lng"] ?? 0).toDouble();
+
+    dropLat =
+        (widget.ride["drop_lat"] ?? 0).toDouble();
+
+    dropLng =
+        (widget.ride["drop_lng"] ?? 0).toDouble();
+
+    distanceKm = double.tryParse(
+      widget.ride["distance_km"].toString(),
+    ) ??
+        0.0;
+
+    fare = double.tryParse(
+      widget.ride["fare"].toString(),
+    ) ??
+        0.0;
+
+    rideType =
+        widget.ride["ride_type"] ?? "";
+
+    customerName = widget.ride["customer_name"] ?? "";
+
+    print("Customer Name = ${widget.ride["customer_name"]}");
+
+
+    // ADD THESE LINES
+    pickupPoint = LatLng(
+      pickupLat,
+      pickupLng,
+    );
+
+    dropPoint = LatLng(
+      dropLat,
+      dropLng,
+    );
 
     _initLocation();
 
@@ -166,6 +241,47 @@ class _NewRideRequestScreenState
 
     print("STATUS CODE = ${response.statusCode}");
     print("BODY = ${response.body}");
+  }
+
+  /// backend integration
+  Future<void> acceptRide() async {
+
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final token = prefs.getString('jwt_token');
+
+      if (token == null) {
+        print("JWT token not found");
+        return;
+      }
+
+      print("TOKEN = $token");
+      final response = await http.post(
+        Uri.parse("http://10.170.2.50:5000/api/ride/accept"),
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer $token",
+        },
+        body: jsonEncode({
+          "ride_id": widget.ride["id"],
+        }),
+      );
+
+      print("Accept Ride Response: ${response.body}");
+
+      if (response.statusCode == 200) {
+        widget.onRideAccepted();
+
+      } else {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text("Unable to accept ride"),
+          ),
+        );
+      }
+    } catch (e) {
+      print("Accept Ride Error: $e");
+    }
   }
 
   @override
@@ -314,7 +430,8 @@ class _NewRideRequestScreenState
                            SizedBox(width: 18),
 
                            Expanded(
-                            child: Text(AppText.getText("Neha"),
+                            child: Text(
+                              customerName,
                               style: TextStyle(
                                 fontSize: size.width < 600 ? 18 : 21,
                                 fontWeight: FontWeight.w500,
@@ -361,7 +478,8 @@ class _NewRideRequestScreenState
                            SizedBox(width: 8),
 
                            Expanded(
-                            child: Text(AppText.getText("Shivaji Nagar"),
+                            child: Text(
+                              pickupAddress,
                               style: TextStyle(
                                 fontSize: size.width < 600 ? 14 : 16,
                               ),
@@ -391,14 +509,16 @@ class _NewRideRequestScreenState
                            SizedBox(width: 8),
 
                            Expanded(
-                            child: Text(AppText.getText("Hinjewadi Phase 1"),
+                            child: Text(
+                              dropAddress,
                               style: TextStyle(
                                 fontSize: 15,
                               ),
                             ),
                           ),
 
-                           Text(AppText.getText("9.5 km"),
+                           Text(
+                             "${distanceKm.toStringAsFixed(1)} km",
                             style: TextStyle(
                               fontSize: 15,
                             ),
@@ -467,16 +587,11 @@ class _NewRideRequestScreenState
                               });
                             },
 
-                            onHorizontalDragEnd: (_) {
+                            onHorizontalDragEnd: (_) async {
 
                               if (sliderPosition >= maxSlide * 0.8) {
 
-                                Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder: (context) => const RideAcceptedScreen(),
-                                  ),
-                                );
+                                await acceptRide();
 
                                 return;
                               }

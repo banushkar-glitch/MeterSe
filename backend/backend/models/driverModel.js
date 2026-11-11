@@ -150,6 +150,19 @@ const resetPassword = async (
 
 };
 
+const updateDriverStatus = async (driver_id, is_online) => {
+
+  const result = await pool.query(
+    `UPDATE drivers
+     SET is_online = $1
+     WHERE id = $2
+     RETURNING id, is_online`,
+    [is_online, driver_id]
+  );
+
+  return result.rows[0];
+};
+
 module.exports = {
   createDriver,
   findDriverByPhone,
@@ -158,4 +171,5 @@ module.exports = {
   updateDriverProfile,
   changePassword,
   resetPassword,
+  updateDriverStatus,
 };

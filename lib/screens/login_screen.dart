@@ -20,7 +20,7 @@ class _LoginScreenState extends State<LoginScreen> {
   // 🔥 LOGIN API FUNCTION
   Future<void> loginDriver() async {
 
-    final url = Uri.parse("http://10.95.155.50:5000/api/driver/login");
+    final url = Uri.parse("http://10.170.2.50:5000/api/driver/login");
 
     try {
 
@@ -28,14 +28,16 @@ class _LoginScreenState extends State<LoginScreen> {
       print("PHONE SENT: ${usernameController.text.trim()}");
       print("PASSWORD SENT: ${passwordController.text.trim()}");
 
-      final response = await http.post(
+      final response = await http
+          .post(
         url,
         headers: {"Content-Type": "application/json"},
         body: jsonEncode({
           "phone": usernameController.text.trim(),
           "password": passwordController.text.trim(),
         }),
-      );
+      )
+          .timeout(const Duration(seconds: 10));
 
       // 🔍 DEBUG RESPONSE
       print("API CALLED");
@@ -63,16 +65,22 @@ class _LoginScreenState extends State<LoginScreen> {
         );
 
       } else {
+        print("STATUS: ${response.statusCode}");
+        print("BODY: ${response.body}");
+
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text("Invalid Credentials")),
+          SnackBar(
+            content: Text(response.body),
+          ),
         );
       }
 
-    } catch (e) {
-      print("ERROR: $e");
+    }  catch (e, stack) {
+      print("LOGIN ERROR: $e");
+      print(stack);
 
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text("Server Error")),
+        SnackBar(content: Text(e.toString())),
       );
     }
   }

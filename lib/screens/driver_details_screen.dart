@@ -123,7 +123,6 @@ class _DriverDetailsScreenState
 
               Container(
                 width: double.infinity,
-                color: const Color(0xFFEAEAEA),
 
                 child: Column(
                   children: [
@@ -802,7 +801,7 @@ class _DriverDetailsScreenState
       }
 
       final url = Uri.parse(
-        "http://10.95.155.50:5000/api/driver/update-details",
+        "http://10.170.2.50:5000/api/driver/update-details",
       );
 
       final response = await http.post(

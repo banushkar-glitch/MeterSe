@@ -442,7 +442,7 @@ class _DocumentUploadScreenState extends State<DocumentUploadScreen> {
         "POST",
 
         Uri.parse(
-          "http://10.95.155.50:5000/api/documents/upload",
+          "http://10.170.2.50:5000/api/documents/upload",
         ),
 
       );

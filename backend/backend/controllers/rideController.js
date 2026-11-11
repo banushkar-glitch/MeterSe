@@ -93,32 +93,36 @@ exports.acceptRide = async (req, res) => {
 
 
 
-
 exports.rejectRide = async (req, res) => {
   try {
+    const { ride_id, driver_id, rejection_reason } = req.body;
 
-    const { ride_id } = req.body;
+    if (!ride_id || !driver_id || !rejection_reason) {
+      return res.status(400).json({
+        success: false,
+        message: "Ride ID, Driver ID and rejection reason are required.",
+      });
+    }
 
     await pool.query(
-      `UPDATE rides
-       SET status = 'rejected'
-       WHERE id = $1`,
-      [ride_id]
+      `INSERT INTO ride_rejections
+      (ride_id, driver_id, rejection_reason)
+      VALUES ($1, $2, $3)`,
+      [ride_id, driver_id, rejection_reason]
     );
 
     res.json({
       success: true,
-      message: "Ride rejected",
+      message: "Ride rejection saved successfully."
     });
 
   } catch (error) {
     res.status(500).json({
+      success: false,
       error: error.message,
     });
   }
 };
-
-
 
 exports.getNewRideRequest = async (req, res) => {
   try {
@@ -135,6 +139,14 @@ exports.getNewRideRequest = async (req, res) => {
        LIMIT 1`
     );
 
+    if (result.rows.length === 0) {
+      return res.json({
+        success: true,
+        data: null,
+        message: "No ride available"
+      });
+    }
+
     res.json({
       success: true,
       data: result.rows[0],
@@ -142,6 +154,7 @@ exports.getNewRideRequest = async (req, res) => {
 
   } catch (error) {
     res.status(500).json({
+      success: false,
       error: error.message,
     });
   }

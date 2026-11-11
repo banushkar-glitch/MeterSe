@@ -29,6 +29,11 @@ class RideAcceptedScreen extends StatefulWidget {
 class _RideAcceptedScreenState
     extends State<RideAcceptedScreen> {
 
+
+  ///drawer menu
+  final GlobalKey<ScaffoldState> _scaffoldKey =
+  GlobalKey<ScaffoldState>();
+
   GoogleMapController? mapController;
 
   ///livelocation
@@ -184,7 +189,14 @@ class _RideAcceptedScreenState
         .size;
 
     return Scaffold(
-      drawer: DrawerMenu(),
+      ///drawer menu
+      key: _scaffoldKey,
+
+      drawer: SizedBox(
+        width: MediaQuery.of(context).size.width * 0.70,
+        child: DrawerMenu(),
+      ),
+      /// till here
       backgroundColor: const Color(0xFFEAEAEA),
 
       body: Stack(
@@ -210,7 +222,7 @@ class _RideAcceptedScreenState
 
                       IconButton(
                         onPressed: () {
-
+                          _scaffoldKey.currentState?.openDrawer();
                         },
                         icon: Icon(
                           Icons.menu,

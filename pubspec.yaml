@@ -87,6 +87,7 @@ flutter:
     - assets/message.png
     - assets/locationmap.png
     - assets/Avatar.png
+    - assets/transport.png
 
   fonts:
     - family: InriaSerif

@@ -1,10 +1,12 @@
 import 'dart:async';
+import 'dart:math';
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:geolocator/geolocator.dart';
 import '../slidedrawer/slidebar_screen.dart';
 import 'riderequest_screen.dart';
+import 'rideaccept_screen.dart';
 import 'lastmilerequest_screen.dart';
 import '../../utils/app_text.dart';
 
@@ -21,6 +23,9 @@ class MapScreen extends StatefulWidget {
 
 class _MapScreenState extends State<MapScreen> {
   GoogleMapController? mapController;
+  BitmapDescriptor? rickshawIcon;
+  LatLng? previousPosition;
+  Timer? animationTimer;
 
   ///drawer menu
   final GlobalKey<ScaffoldState> _scaffoldKey =
@@ -33,6 +38,12 @@ class _MapScreenState extends State<MapScreen> {
   bool isOnline = true;
   bool showRideRequest = false;
   bool isLastMileRequest = false;
+
+  ///integrating backend  2 lines
+  Map<String, dynamic>? currentRide;
+
+  bool isFetchingRide = false;
+  Timer? rideRequestTimer;
 
   // Dashboard Data
   String driverName = "";
@@ -49,22 +60,16 @@ class _MapScreenState extends State<MapScreen> {
   @override
   void initState() {
     super.initState();
-
+    loadRickshawIcon();
     _initLocation();
 
     fetchDashboard();
 
-    // TESTING ONLY
-    Future.delayed(
-      const Duration(seconds: 15),
-          () {
-        setState(() {
-          showRideRequest = true;
+    fetchNewRideRequest();
 
-          isLastMileRequest = false;
-        });
-      },
-    );
+
+
+
   }
 
   Future<void> _initLocation() async {
@@ -111,15 +116,29 @@ class _MapScreenState extends State<MapScreen> {
         distanceFilter: 10,
       ),
     ).listen((position) {
-      final newPosition =
-      LatLng(position.latitude, position.longitude);
+      final newPosition = LatLng(
+        position.latitude,
+        position.longitude,
+      );
 
-      setState(() {
-        currentPosition = newPosition;
-      });
+      if (previousPosition == null) {
+        previousPosition = newPosition;
+
+        setState(() {
+          currentPosition = newPosition;
+        });
+      } else {
+        animateMarker(previousPosition!, newPosition);
+        previousPosition = newPosition;
+      }
 
       mapController?.animateCamera(
-        CameraUpdate.newLatLng(newPosition),
+        CameraUpdate.newCameraPosition(
+          CameraPosition(
+            target: newPosition,
+            zoom: 18,
+          ),
+        ),
       );
 
       // TODO:
@@ -130,8 +149,42 @@ class _MapScreenState extends State<MapScreen> {
     });
   }
 
+  void animateMarker(LatLng start, LatLng end) {
+    animationTimer?.cancel();
+
+    const int steps = 30;
+    int currentStep = 0;
+
+    animationTimer = Timer.periodic(
+      const Duration(milliseconds: 50),
+          (timer) {
+        currentStep++;
+
+        double lat = start.latitude +
+            (end.latitude - start.latitude) *
+                (currentStep / steps);
+
+        double lng = start.longitude +
+            (end.longitude - start.longitude) *
+                (currentStep / steps);
+
+        setState(() {
+          currentPosition = LatLng(lat, lng);
+        });
+
+        mapController?.animateCamera(
+          CameraUpdate.newLatLng(currentPosition),
+        );
+
+        if (currentStep >= steps) {
+          timer.cancel();
+        }
+      },
+    );
+  }
 
   Future<void> fetchDashboard() async {
+    debugPrint("=========== fetchDashboard Called ===========");
     setState(() {
       isLoadingDashboard = true;
     });
@@ -145,7 +198,7 @@ class _MapScreenState extends State<MapScreen> {
       }
 
       final response = await http.get(
-        Uri.parse("http://10.95.155.50:5000/api/driver/dashboard"),
+        Uri.parse("http://10.170.2.50:5000/api/driver/dashboard"),
         headers: {
           "Authorization": "Bearer $token",
           "Content-Type": "application/json",
@@ -167,11 +220,22 @@ class _MapScreenState extends State<MapScreen> {
 
           totalRides = data["data"]["total_rides"] ?? 0;
 
-          todayEarnings =
-              (data["data"]["today_earnings"] ?? 0).toDouble();
+          todayEarnings = double.tryParse(
+            data["data"]["today_earnings"].toString(),
+          ) ??
+              0.0;
 
           isOnline = data["data"]["is_online"] ?? false;
         });
+
+        if (isOnline && rideRequestTimer == null) {
+          rideRequestTimer = Timer.periodic(
+            const Duration(seconds: 5),
+                (timer) {
+              fetchNewRideRequest();
+            },
+          );
+        }
 
         debugPrint("Driver Name => $driverName");
         debugPrint("Vehicle Number => $vehicleNumber");
@@ -188,9 +252,104 @@ class _MapScreenState extends State<MapScreen> {
       });
     }
   }
+
+  ///backend integration
+  Future<void> fetchNewRideRequest() async {
+    if (isFetchingRide) return;
+
+    if (!isOnline) {
+      return;
+    }
+
+    isFetchingRide = true;
+
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final token = prefs.getString("jwt_token");
+
+      if (token == null) return;
+
+      final response = await http.get(
+        Uri.parse("http://10.170.2.50:5000/api/ride/new-request"),
+        headers: {
+          "Authorization": "Bearer $token",
+          "Content-Type": "application/json",
+        },
+      );
+
+      final data = jsonDecode(response.body);
+
+      print("Ride Response : ${response.body}");
+      print("=================================");
+      print("STATUS CODE = ${response.statusCode}");
+      print("SUCCESS = ${data["success"]}");
+      print("DATA = ${data["data"]}");
+      print("=================================");
+
+
+      if (response.statusCode == 200 &&
+          data["success"] == true &&
+          data["data"] != null) {
+
+        setState(() {
+          currentRide = data["data"];
+          showRideRequest = true;
+        });
+        print("showRideRequest AFTER = $showRideRequest");
+      }
+    } catch (e) {
+      print("Ride Request Error : $e");
+    } finally {
+      isFetchingRide = false;
+    }
+  }
+
+  Future<void> loadRickshawIcon() async {
+    rickshawIcon = await BitmapDescriptor.asset(
+      const ImageConfiguration(size: Size(60, 60)),
+      "assets/transport.png",
+    );
+
+    setState(() {});
+  }
+
+
+  ///online offline new ride driver
+  Future<void> updateDriverStatus(bool status) async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final token = prefs.getString("jwt_token");
+
+      if (token == null) return;
+
+      final response = await http.post(
+        Uri.parse("http://10.170.2.50:5000/api/driver/update-status"),
+        headers: {
+          "Authorization": "Bearer $token",
+          "Content-Type": "application/json",
+        },
+        body: jsonEncode({
+          "is_online": status,
+        }),
+      );
+
+      final data = jsonDecode(response.body);
+
+      if (response.statusCode == 200 && data["success"] == true) {
+        print("Driver status updated successfully");
+      } else {
+        print("Failed to update status");
+        print(data["message"]);
+      }
+    } catch (e) {
+      print("Status Error: $e");
+    }
+  }
+
   @override
   void dispose() {
     positionStream?.cancel();
+    rideRequestTimer?.cancel();
     super.dispose();
   }
 
@@ -310,11 +469,21 @@ class _MapScreenState extends State<MapScreen> {
                               zoom: 15,
                             ),
                             myLocationEnabled:
-                            true,
+                            false,
                             myLocationButtonEnabled:
                             false,
                             zoomControlsEnabled:
                             false,
+
+                            markers: {
+                              if (rickshawIcon != null)
+                                Marker(
+                                  markerId: const MarkerId("driver"),
+                                  position: currentPosition,
+                                  icon: rickshawIcon!,
+                                  anchor: const Offset(0.5, 0.5),
+                                ),
+                            },
 
                             onMapCreated:
                                 (controller) {
@@ -477,8 +646,33 @@ class _MapScreenState extends State<MapScreen> {
                               Switch(
                                 value: isOnline,
                                 activeColor: Colors.white,
-                                activeTrackColor: Color(0xFF5EC25C),
-                                onChanged: (value) {},
+                                activeTrackColor: const Color(0xFF5EC25C),
+                                onChanged: (value) async {
+                                  setState(() {
+                                    isOnline = value;
+
+                                    if (isOnline) {
+                                      rideRequestTimer ??= Timer.periodic(
+                                        const Duration(seconds: 5),
+                                            (timer) {
+                                          fetchNewRideRequest();
+                                        },
+                                      );
+                                    } else {
+                                      rideRequestTimer?.cancel();
+                                      rideRequestTimer = null;
+
+                                      showRideRequest = false;
+                                      currentRide = null;
+                                    }
+
+
+                                  });
+
+                                  // Step 2:
+                                  // We will call updateDriverStatus(value) here.
+                                  await updateDriverStatus(value);
+                                },
                               ),
                             ],
                           ),
@@ -587,7 +781,24 @@ class _MapScreenState extends State<MapScreen> {
             Center(
               child: isLastMileRequest
                   ? const LastMileRequest()
-                  : const NewRideRequestScreen(),
+                  : NewRideRequestScreen(
+                ride: currentRide!,
+                onRideAccepted: () {
+
+                  setState(() {
+                    showRideRequest = false;
+                    currentRide = null;
+                  });
+
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => const RideAcceptedScreen(),
+                    ),
+                  );
+
+                },
+              ),
             ),
           if (isLoadingDashboard)
             Positioned.fill(
