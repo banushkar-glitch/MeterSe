@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'driver_details_screen.dart';
 import '../utils/app_text.dart';
+import '../api_serive.dart';
 
 ///upload backend APi
 
-import 'dart:io';
 import 'package:http/http.dart' as http;
 import 'package:image_picker/image_picker.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -22,16 +22,16 @@ class _DocumentUploadScreenState extends State<DocumentUploadScreen> {
 
   //===================== DOCUMENT FILES =====================//
 
-  File? licenseFront;
-  File? licenseBack;
+  XFile? licenseFront;
+  XFile? licenseBack;
 
-  File? rcFront;
-  File? vehiclePhoto;
+  XFile? rcFront;
+  XFile? vehiclePhoto;
 
-  File? aadhaarFront;
-  File? aadhaarBack;
+  XFile? aadhaarFront;
+  XFile? aadhaarBack;
 
-  File? selfiePhoto;
+  XFile? selfiePhoto;
 
   bool isLicenseUploaded = false;
   bool isVehicleRCUploaded = false;
@@ -201,30 +201,20 @@ class _DocumentUploadScreenState extends State<DocumentUploadScreen> {
   /// PICK IMAGE FROM GALLERY
 //////////////////////////////////////////////////////
 
-  Future<File?> pickImage() async {
-    final XFile? pickedFile = await picker.pickImage(
+  Future<XFile?> pickImage() async {
+    return await picker.pickImage(
       source: ImageSource.gallery,
       imageQuality: 80,
     );
-
-    if (pickedFile == null) {
-      return null;
-    }
-
-    return File(pickedFile.path);
   }
 
 
   ///selfie camera function
-  Future<File?> pickSelfieFromCamera() async {
-    final XFile? pickedFile = await picker.pickImage(
+  Future<XFile?> pickSelfieFromCamera() async {
+    return await picker.pickImage(
       source: ImageSource.camera,
       imageQuality: 80,
     );
-
-    if (pickedFile == null) return null;
-
-    return File(pickedFile.path);
   }
 
   //////////////////////////////////////////////////////
@@ -254,8 +244,8 @@ class _DocumentUploadScreenState extends State<DocumentUploadScreen> {
 
     setState(() {
 
-      licenseFront = File(images[0].path);
-      licenseBack = File(images[1].path);
+      licenseFront = images[0];
+      licenseBack = images[1];
 
       isLicenseUploaded = true;
 
@@ -297,8 +287,8 @@ class _DocumentUploadScreenState extends State<DocumentUploadScreen> {
 
     setState(() {
 
-      rcFront = File(images[0].path);
-      vehiclePhoto = File(images[1].path);
+      rcFront = images[0];
+      vehiclePhoto = images[1];
 
       isVehicleRCUploaded = true;
 
@@ -341,8 +331,8 @@ class _DocumentUploadScreenState extends State<DocumentUploadScreen> {
 
     setState(() {
 
-      aadhaarFront = File(images[0].path);
-      aadhaarBack = File(images[1].path);
+      aadhaarFront = images[0];
+      aadhaarBack = images[1];
 
       isAadhaarUploaded = true;
 
@@ -364,7 +354,7 @@ class _DocumentUploadScreenState extends State<DocumentUploadScreen> {
 
   Future<void> pickSelfiePhoto() async {
 
-    File? image = await pickSelfieFromCamera();
+    XFile? image = await pickSelfieFromCamera();
 
     if (image == null) return;
 
@@ -442,59 +432,74 @@ class _DocumentUploadScreenState extends State<DocumentUploadScreen> {
         "POST",
 
         Uri.parse(
-          "http://10.170.2.50:5000/api/documents/upload",
+          "${ApiService.baseUrl}/documents/upload",
         ),
 
       );
 
       request.headers["Authorization"] = "Bearer $token";
 
+      final licenseFrontBytes = await licenseFront!.readAsBytes();
+      final licenseBackBytes = await licenseBack!.readAsBytes();
+      final rcFrontBytes = await rcFront!.readAsBytes();
+      final vehiclePhotoBytes = await vehiclePhoto!.readAsBytes();
+      final aadhaarFrontBytes = await aadhaarFront!.readAsBytes();
+      final aadhaarBackBytes = await aadhaarBack!.readAsBytes();
+      final selfiePhotoBytes = await selfiePhoto!.readAsBytes();
+
       request.files.add(
-        await http.MultipartFile.fromPath(
+        http.MultipartFile.fromBytes(
           "license_front",
-          licenseFront!.path,
+          licenseFrontBytes,
+          filename: licenseFront!.name.isNotEmpty ? licenseFront!.name : "license_front.jpg",
         ),
       );
 
       request.files.add(
-        await http.MultipartFile.fromPath(
+        http.MultipartFile.fromBytes(
           "license_back",
-          licenseBack!.path,
+          licenseBackBytes,
+          filename: licenseBack!.name.isNotEmpty ? licenseBack!.name : "license_back.jpg",
         ),
       );
 
       request.files.add(
-        await http.MultipartFile.fromPath(
+        http.MultipartFile.fromBytes(
           "rc_front",
-          rcFront!.path,
+          rcFrontBytes,
+          filename: rcFront!.name.isNotEmpty ? rcFront!.name : "rc_front.jpg",
         ),
       );
 
       request.files.add(
-        await http.MultipartFile.fromPath(
+        http.MultipartFile.fromBytes(
           "vehicle_photo",
-          vehiclePhoto!.path,
+          vehiclePhotoBytes,
+          filename: vehiclePhoto!.name.isNotEmpty ? vehiclePhoto!.name : "vehicle_photo.jpg",
         ),
       );
 
       request.files.add(
-        await http.MultipartFile.fromPath(
+        http.MultipartFile.fromBytes(
           "aadhaar_front",
-          aadhaarFront!.path,
+          aadhaarFrontBytes,
+          filename: aadhaarFront!.name.isNotEmpty ? aadhaarFront!.name : "aadhaar_front.jpg",
         ),
       );
 
       request.files.add(
-        await http.MultipartFile.fromPath(
+        http.MultipartFile.fromBytes(
           "aadhaar_back",
-          aadhaarBack!.path,
+          aadhaarBackBytes,
+          filename: aadhaarBack!.name.isNotEmpty ? aadhaarBack!.name : "aadhaar_back.jpg",
         ),
       );
 
       request.files.add(
-        await http.MultipartFile.fromPath(
+        http.MultipartFile.fromBytes(
           "selfie_photo",
-          selfiePhoto!.path,
+          selfiePhotoBytes,
+          filename: selfiePhoto!.name.isNotEmpty ? selfiePhoto!.name : "selfie_photo.jpg",
         ),
       );
 

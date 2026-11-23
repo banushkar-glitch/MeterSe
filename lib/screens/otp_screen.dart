@@ -62,7 +62,7 @@ class _OTPScreenState extends State<OTPScreen> {
 
               onPressed: () async {
 
-                String otp = otpController.text;
+                String otp = otpController.text.trim();
 
                 if (otp.length != 6) {
 
@@ -89,7 +89,7 @@ class _OTPScreenState extends State<OTPScreen> {
 
                     MaterialPageRoute(
 
-                      builder: (_) => DocumentUploadScreen(),
+                      builder: (_) => const DocumentUploadScreen(),
 
                     ),
 

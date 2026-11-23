@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../settings_screen.dart';
-
+import '../../../../api_serive.dart';
 
 class DocumentsScreen extends StatefulWidget {
   const DocumentsScreen({super.key});
@@ -55,6 +55,31 @@ class _DocumentsScreenState extends State<DocumentsScreen> {
       verified: true,
     ),
   ];
+
+  @override
+  void initState() {
+    super.initState();
+    _loadDocuments();
+  }
+
+  Future<void> _loadDocuments() async {
+    try {
+      final res = await ApiService.getDocuments();
+      if (res["success"] == true && res["data"] != null) {
+        final doc = res["data"] as Map<String, dynamic>;
+        setState(() {
+          documents[0].verified = doc["license_front"] != null;
+          documents[1].verified = doc["rc_front"] != null;
+          documents[2].verified = doc["vehicle_front"] != null;
+          documents[3].verified = doc["aadhar_front"] != null;
+          documents[4].verified = doc["aadhar_back"] != null;
+          documents[5].verified = doc["pan_card"] != null;
+        });
+      }
+    } catch (e) {
+      debugPrint("Error loading documents status: $e");
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -474,9 +499,9 @@ class DocumentItem {
   final String title;
   final String subtitle;
   final String icon;
-  final bool verified;
+  bool verified;
 
-  const DocumentItem({
+  DocumentItem({
     required this.title,
     required this.subtitle,
     required this.icon,

@@ -3,8 +3,12 @@ import 'package:http/http.dart' as http;
 import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'forgotpassword_screen.dart';
+import 'driver_signin_screen.dart';
+import 'document_upload_screen.dart';
+import 'driver_details_screen.dart';
 import '../screens/rides/map_screen.dart';
 import '../utils/app_text.dart';
+import '../api_serive.dart';
 
 class LoginScreen extends StatefulWidget {
   @override
@@ -16,72 +20,154 @@ class _LoginScreenState extends State<LoginScreen> {
   // 🔹 CONTROLLERS
   final TextEditingController usernameController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
+  bool _isLoading = false;
 
   // 🔥 LOGIN API FUNCTION
   Future<void> loginDriver() async {
+    if (_isLoading) return;
 
-    final url = Uri.parse("http://10.170.2.50:5000/api/driver/login");
+    final phone = usernameController.text.trim();
+    final password = passwordController.text.trim();
+
+    if (phone.isEmpty || password.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text("Please enter both phone number and password"),
+          backgroundColor: Colors.black,
+        ),
+      );
+      return;
+    }
+
+    setState(() {
+      _isLoading = true;
+    });
 
     try {
+      print("PHONE SENT: $phone");
+      print("PASSWORD SENT: $password");
 
-      // ✅ PRINT BEFORE API CALL
-      print("PHONE SENT: ${usernameController.text.trim()}");
-      print("PASSWORD SENT: ${passwordController.text.trim()}");
+      // Auto-failover across candidate base URLs (localhost, 127.0.0.1, host IP)
+      final candidateUrls = ApiService.candidateBaseUrls;
+      http.Response? response;
+      String? workingBase;
+      String? lastError;
 
-      final response = await http
-          .post(
-        url,
-        headers: {"Content-Type": "application/json"},
-        body: jsonEncode({
-          "phone": usernameController.text.trim(),
-          "password": passwordController.text.trim(),
-        }),
-      )
-          .timeout(const Duration(seconds: 10));
+      for (final candidate in candidateUrls) {
+        try {
+          final url = Uri.parse("$candidate/driver/login");
+          final res = await http.post(
+            url,
+            headers: {"Content-Type": "application/json"},
+            body: jsonEncode({
+              "phone": phone,
+              "password": password,
+            }),
+          ).timeout(const Duration(seconds: 5));
 
-      // 🔍 DEBUG RESPONSE
-      print("API CALLED");
-      print("STATUS: ${response.statusCode}");
-      print("BODY: ${response.body}");
-
-      if (response.statusCode == 200) {
-
-        final responseData = jsonDecode(response.body);
-        if (responseData['token'] != null) {
-          final prefs = await SharedPreferences.getInstance();
-          await prefs.setString('jwt_token', responseData['token']);
-          await prefs.setBool('isLoggedIn', true);
-          print("TOKEN SAVED: ${responseData['token']}");
+          response = res;
+          workingBase = candidate;
+          break;
+        } catch (e) {
+          lastError = e.toString();
+          print("Candidate $candidate failed: $e");
         }
+      }
 
-        if (!mounted) return;
+      if (response != null && workingBase != null) {
+        // Lock onto working base URL for entire session
+        ApiService.setBaseUrl(workingBase);
 
-        Navigator.pushAndRemoveUntil(
-          context,
-          MaterialPageRoute(
-            builder: (context) => const MapScreen(),
-          ),
-              (route) => false,
-        );
-
-      } else {
+        print("API CALLED successfully on $workingBase");
         print("STATUS: ${response.statusCode}");
         print("BODY: ${response.body}");
 
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(response.body),
-          ),
-        );
-      }
+        if (response.statusCode == 200) {
+          final responseData = jsonDecode(response.body);
+          if (responseData['token'] != null) {
+            final prefs = await SharedPreferences.getInstance();
+            await prefs.setString('jwt_token', responseData['token']);
+            await prefs.setBool('isLoggedIn', true);
+            print("TOKEN SAVED: ${responseData['token']}");
+          }
 
-    }  catch (e, stack) {
+          if (!mounted) return;
+
+          final driverData = responseData['data'] is Map ? responseData['data'] as Map : {};
+          final bool hasDocuments = driverData['has_documents'] == true;
+          final bool isDetailsCompleted = driverData['is_details_completed'] == true;
+
+          Widget targetScreen;
+          if (!hasDocuments) {
+            targetScreen = DocumentUploadScreen();
+          } else if (!isDetailsCompleted) {
+            targetScreen = DriverDetailsScreen();
+          } else {
+            targetScreen = const MapScreen();
+          }
+
+          Navigator.pushAndRemoveUntil(
+            context,
+            MaterialPageRoute(
+              builder: (context) => targetScreen,
+            ),
+            (route) => false,
+          );
+          return;
+        } else {
+          // Parse server error message cleanly
+          String errorMessage = "Login failed. Please check your credentials.";
+          try {
+            final errJson = jsonDecode(response.body);
+            if (errJson is Map && errJson['message'] != null) {
+              errorMessage = errJson['message'].toString();
+            } else if (errJson is Map && errJson['error'] != null) {
+              errorMessage = errJson['error'].toString();
+            }
+          } catch (_) {
+            if (response.body.isNotEmpty) {
+              errorMessage = response.body;
+            }
+          }
+
+          if (mounted) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text(errorMessage),
+                backgroundColor: Colors.black,
+              ),
+            );
+          }
+        }
+      } else {
+        // No server responded on any candidate URL
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text("Unable to connect to server. Please ensure the backend server is running on port 5000."),
+              backgroundColor: Colors.black,
+            ),
+          );
+        }
+      }
+    } catch (e, stack) {
       print("LOGIN ERROR: $e");
       print(stack);
 
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(e.toString())),
-      );
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text("Connection error. Please ensure the backend server is running on port 5000."),
+            backgroundColor: Colors.black,
+          ),
+        );
+      }
+    } finally {
+      if (mounted) {
+        setState(() {
+          _isLoading = false;
+        });
+      }
     }
   }
 
@@ -166,16 +252,24 @@ class _LoginScreenState extends State<LoginScreen> {
                     borderRadius: BorderRadius.circular(30),
                   ),
                 ),
-                onPressed: () {
-
-                  // 🔥 CALL LOGIN API
-                  loginDriver();
-
-                },
-                child: Text(AppText.getText
-                  ("Login"),
-                  style: TextStyle(fontSize: width * 0.045),
-                ),
+                onPressed: _isLoading
+                    ? null
+                    : () {
+                        loginDriver();
+                      },
+                child: _isLoading
+                    ? const SizedBox(
+                        width: 24,
+                        height: 24,
+                        child: CircularProgressIndicator(
+                          color: Colors.white,
+                          strokeWidth: 2.5,
+                        ),
+                      )
+                    : Text(
+                        AppText.getText("Login"),
+                        style: TextStyle(fontSize: width * 0.045),
+                      ),
               ),
 
               SizedBox(height: height * 0.02),
@@ -201,6 +295,37 @@ class _LoginScreenState extends State<LoginScreen> {
                     color: Colors.black,
                   ),
                 ),
+              ),
+
+              SizedBox(height: height * 0.025),
+
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    "Don't have an account? ",
+                    style: TextStyle(fontSize: width * 0.038, color: Colors.black54),
+                  ),
+                  GestureDetector(
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => DriverSigninScreen(),
+                        ),
+                      );
+                    },
+                    child: Text(
+                      "Create Account",
+                      style: TextStyle(
+                        fontSize: width * 0.038,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.black,
+                        decoration: TextDecoration.underline,
+                      ),
+                    ),
+                  ),
+                ],
               ),
 
               SizedBox(height: height * 0.02),

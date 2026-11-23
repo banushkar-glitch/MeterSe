@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
-import 'login_screen.dart';
-import 'rides/map_screen.dart';
+import 'subscription_screen.dart';
 import '../utils/app_text.dart';
-import 'rides/welcome_screen.dart';
+
 class AccountCreated extends StatefulWidget {
+  const AccountCreated({super.key});
+
   @override
   State<AccountCreated> createState() => _AccountCreatedState();
 }
@@ -15,14 +16,14 @@ class _AccountCreatedState extends State<AccountCreated> {
     super.initState();
 
     Future.delayed(const Duration(seconds: 1), () {
-
-      Navigator.pushReplacement(
-        context,
-        MaterialPageRoute(
-            builder: (context) => const WelcomeScreen(),
-        ),
-      );
-
+      if (mounted) {
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(
+            builder: (context) => const SubscriptionScreen(),
+          ),
+        );
+      }
     });
   }
 
@@ -35,7 +36,7 @@ class _AccountCreatedState extends State<AccountCreated> {
       body: Center(
         child: Text(AppText.getText(
           "Account Created Successfully ✅"),
-          style: TextStyle(
+          style: const TextStyle(
             fontSize: 24,
             fontWeight: FontWeight.bold,
           ),

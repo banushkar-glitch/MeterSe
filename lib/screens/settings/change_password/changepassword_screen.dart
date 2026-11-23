@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../settings_screen.dart';
+import '../../../api_serive.dart';
 
 class ChangePasswordScreen extends StatefulWidget {
   const ChangePasswordScreen({super.key});
@@ -26,6 +27,7 @@ class _ChangePasswordScreenState
   bool currentHidden = true;
   bool newHidden = true;
   bool confirmHidden = true;
+  bool isUpdating = false;
 
   @override
   void dispose() {
@@ -405,30 +407,31 @@ class _ChangePasswordScreenState
 
                           /// UPDATE BUTTON
                           InkWell(
-                            onTap: () {
-
-                              if (_formKey.currentState!
-                                  .validate()) {
-
-                                /// CHANGE PASSWORD API HERE
-
-                                print(
-                                    currentPasswordController
-                                        .text);
-
-                                print(
-                                    newPasswordController
-                                        .text);
-
-                                ScaffoldMessenger.of(
-                                    context)
-                                    .showSnackBar(
-                                   SnackBar(
-                                    content: Text(
-                                      "Password Updated",
-                                    ),
-                                  ),
+                            onTap: isUpdating ? null : () async {
+                              if (_formKey.currentState!.validate()) {
+                                setState(() => isUpdating = true);
+                                final res = await ApiService.changePassword(
+                                  currentPasswordController.text.trim(),
+                                  newPasswordController.text.trim(),
                                 );
+                                setState(() => isUpdating = false);
+                                if (!mounted) return;
+                                if (res["success"] == true) {
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    const SnackBar(
+                                      content: Text("Password updated successfully"),
+                                      backgroundColor: Colors.green,
+                                    ),
+                                  );
+                                  Navigator.pop(context);
+                                } else {
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    SnackBar(
+                                      content: Text(res["message"] ?? "Failed to update password"),
+                                      backgroundColor: Colors.red,
+                                    ),
+                                  );
+                                }
                               }
                             },
 
@@ -444,13 +447,22 @@ class _ChangePasswordScreenState
                                     25),
                               ),
 
-                              child:  Center(
-                                child: Text(
-                                  "Update Password",
-                                  style: TextStyle(
-                                    fontSize: 13,
-                                  ),
-                                ),
+                              child: Center(
+                                child: isUpdating
+                                    ? const SizedBox(
+                                        width: 20,
+                                        height: 20,
+                                        child: CircularProgressIndicator(
+                                          strokeWidth: 2,
+                                          color: Colors.black,
+                                        ),
+                                      )
+                                    : const Text(
+                                        "Update Password",
+                                        style: TextStyle(
+                                          fontSize: 13,
+                                        ),
+                                      ),
                               ),
                             ),
                           ),

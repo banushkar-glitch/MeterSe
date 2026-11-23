@@ -218,11 +218,12 @@ class _SubscriptionScreenState
                   onTap: () {
 
                     /// API CALL LATER
-                    Navigator.push(
+                    Navigator.pushAndRemoveUntil(
                       context,
                       MaterialPageRoute(
-                        builder: (context) => MapScreen(),
+                        builder: (context) => const MapScreen(),
                       ),
+                      (route) => false,
                     );
                   },
                   child: Container(

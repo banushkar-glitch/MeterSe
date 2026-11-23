@@ -12,7 +12,11 @@ import 'screens/driver_details_screen.dart';
 import 'screens/rides/rideaccept_screen.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp();
+  try {
+    await Firebase.initializeApp();
+  } catch (e) {
+    debugPrint('Firebase init bypassed: $e');
+  }
   runApp(DriverApp());
 }
 
@@ -67,7 +71,7 @@ class DriverApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home:RideAcceptedScreen(),
+      home:AppStartScreen(),
     );
   }
 }

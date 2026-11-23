@@ -1,7 +1,65 @@
 import 'package:flutter/material.dart';
-import 'settings/settings_screen.dart';
-class ProfileScreen extends StatelessWidget {
+import '../api_serive.dart';
+import 'settings/personal_info/personalinfo_screen.dart';
+import 'settings/language_select/languagesetting_screen.dart';
+import 'settings/help_support/helpsupportsettings_screen.dart';
+import 'settings/terms_condition/termscondition_screen.dart';
+import 'settings/logout/logoutsettings_screen.dart';
+
+class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
+
+  @override
+  State<ProfileScreen> createState() => _ProfileScreenState();
+}
+
+class _ProfileScreenState extends State<ProfileScreen> {
+  String driverName = "Ramesh Kumar";
+  String rating = "4.5";
+  String dlNumber = "MH 12 0018 125625";
+  String vehicleNumber = "MH 15UF2045";
+  String phone = "+917842048166";
+  bool isLoading = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadProfile();
+  }
+
+  Future<void> _loadProfile() async {
+    try {
+      final res = await ApiService.getDriverProfile();
+      if (res["success"] == true && res["data"] != null) {
+        final data = res["data"] as Map<String, dynamic>;
+        setState(() {
+          if (data["name"] != null && data["name"].toString().trim().isNotEmpty) {
+            driverName = data["name"].toString().trim();
+          }
+          if (data["phone"] != null && data["phone"].toString().trim().isNotEmpty) {
+            phone = data["phone"].toString().trim();
+          }
+          if (data["dl_number"] != null && data["dl_number"].toString().trim().isNotEmpty) {
+            dlNumber = data["dl_number"].toString().trim();
+          } else if (data["batch_number"] != null && data["batch_number"].toString().trim().isNotEmpty) {
+            dlNumber = data["batch_number"].toString().trim();
+          }
+          if (data["vehicle_number"] != null && data["vehicle_number"].toString().trim().isNotEmpty) {
+            vehicleNumber = data["vehicle_number"].toString().trim();
+          }
+          if (data["rating"] != null) {
+            rating = data["rating"].toString();
+          }
+          isLoading = false;
+        });
+      } else {
+        setState(() => isLoading = false);
+      }
+    } catch (e) {
+      debugPrint("Error loading profile: $e");
+      setState(() => isLoading = false);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -18,12 +76,17 @@ class ProfileScreen extends StatelessWidget {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Icon(Icons.menu, size: 28),
+                    InkWell(
+                      onTap: () {
+                        Navigator.pop(context);
+                      },
+                      child: const Icon(Icons.menu, size: 28),
+                    ),
                     const Text(
                       "My Profile",
                       style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
                     ),
-                    Icon(Icons.notifications_none, size: 28),
+                    const Icon(Icons.notifications_none, size: 28),
                   ],
                 ),
               ),
@@ -44,9 +107,9 @@ class ProfileScreen extends StatelessWidget {
               const SizedBox(height: 15),
 
               // 👤 NAME (Backend replace)
-              const Text(
-                "Ramesh Kumar",
-                style: TextStyle(fontSize: 22, fontWeight: FontWeight.w600),
+              Text(
+                driverName,
+                style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w600),
               ),
 
               const SizedBox(height: 8),
@@ -54,10 +117,10 @@ class ProfileScreen extends StatelessWidget {
               // ⭐ RATING (Backend replace)
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
-                children: const [
-                  Icon(Icons.star, color: Colors.amber),
-                  SizedBox(width: 5),
-                  Text("4.5", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                children: [
+                  const Icon(Icons.star, color: Colors.amber),
+                  const SizedBox(width: 5),
+                  Text(rating, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
                 ],
               ),
 
@@ -87,7 +150,12 @@ class ProfileScreen extends StatelessWidget {
                       ),
                     ),
                     onPressed: () {
-                      // 🔴 LOGOUT LOGIC (backend)
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const LogoutScreen(),
+                        ),
+                      );
                     },
                     child: const Text(
                       "Logout",
@@ -117,14 +185,11 @@ class ProfileScreen extends StatelessWidget {
         ),
         child: Column(
           children: [
-
-            _infoRow(Icons.credit_card, "DL Number", "MH 12 0018 125625"),
+            _infoRow(Icons.credit_card, "DL Number", dlNumber),
             const Divider(),
-
-            _infoRow(Icons.directions_car, "Vehicle Number", "MH 15UF2045"),
+            _infoRow(Icons.directions_car, "Vehicle Number", vehicleNumber),
             const Divider(),
-
-            _infoRow(Icons.phone, "Phone", "+917842048166"),
+            _infoRow(Icons.phone, "Phone", phone),
           ],
         ),
       ),
@@ -142,7 +207,7 @@ class ProfileScreen extends StatelessWidget {
             child: Text(title, style: const TextStyle(fontSize: 16)),
           ),
           Text(
-            value, // 🔗 backend replace
+            value,
             style: const TextStyle(fontWeight: FontWeight.w500),
           ),
         ],
@@ -162,46 +227,62 @@ class ProfileScreen extends StatelessWidget {
         ),
         child: Column(
           children: [
-
             _settingItem(
               context,
               Icons.person_outline,
               "Edit Profile",
-              onTap: () {
-                // 👉 Navigate to Edit Profile
+              onTap: () async {
+                final updated = await Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const PersonalInfoScreen(),
+                  ),
+                );
+                if (updated == true || updated != null) {
+                  _loadProfile();
+                }
               },
             ),
-
             const Divider(),
-
             _settingItem(
               context,
               Icons.language,
               "Language",
               onTap: () {
-                // 👉 Open Language Screen
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const LanguageSettingScreen(),
+                  ),
+                );
               },
             ),
-
             const Divider(),
-
             _settingItem(
               context,
               Icons.help_outline,
               "Help",
               onTap: () {
-                // 👉 Help screen
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const HelpSupportScreen(),
+                  ),
+                );
               },
             ),
-
             const Divider(),
-
             _settingItem(
               context,
               Icons.description_outlined,
               "Terms & Conditions",
               onTap: () {
-                // 👉 Terms screen
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const TermsConditionsScreen(),
+                  ),
+                );
               },
             ),
           ],
@@ -217,7 +298,7 @@ class ProfileScreen extends StatelessWidget {
         required VoidCallback onTap,
       }) {
     return InkWell(
-      onTap: onTap, // ✅ clickable
+      onTap: onTap,
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         child: Row(

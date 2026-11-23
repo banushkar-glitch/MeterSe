@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../settings_screen.dart';
+import '../../../api_serive.dart';
 
 class PersonalInfoScreen extends StatefulWidget {
   const PersonalInfoScreen({super.key});
@@ -20,6 +21,33 @@ class _PersonalInfoScreenState
   final licenseController = TextEditingController();
   final vehicleController = TextEditingController();
   final addressController = TextEditingController();
+
+  bool isSaving = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadProfile();
+  }
+
+  Future<void> _loadProfile() async {
+    try {
+      final res = await ApiService.getDriverProfile();
+      if (res["success"] == true && res["data"] != null) {
+        final data = res["data"] as Map<String, dynamic>;
+        setState(() {
+          fullNameController.text = data["name"]?.toString() ?? "";
+          phoneController.text = data["phone"]?.toString() ?? "";
+          dobController.text = data["date_of_birth"]?.toString() ?? "";
+          licenseController.text = data["dl_number"]?.toString() ?? data["batch_number"]?.toString() ?? "";
+          vehicleController.text = data["vehicle_number"]?.toString() ?? "";
+          addressController.text = data["address"]?.toString() ?? "";
+        });
+      }
+    } catch (e) {
+      debugPrint("Error loading profile details: $e");
+    }
+  }
 
   @override
   void dispose() {
@@ -196,35 +224,37 @@ class _PersonalInfoScreenState
 
                           /// SAVE BUTTON
                           InkWell(
-                            onTap: () {
-
-                              if (_formKey.currentState!
-                                  .validate()) {
-
-                                /// SAVE API HERE
-
-                                print(
-                                    fullNameController
-                                        .text);
-
-                                print(
-                                    phoneController
-                                        .text);
-
-                                print(
-                                    dobController.text);
-
-                                print(
-                                    licenseController
-                                        .text);
-
-                                print(
-                                    vehicleController
-                                        .text);
-
-                                print(
-                                    addressController
-                                        .text);
+                            onTap: isSaving ? null : () async {
+                              if (_formKey.currentState!.validate()) {
+                                setState(() => isSaving = true);
+                                final body = {
+                                  "name": fullNameController.text.trim(),
+                                  "phone": phoneController.text.trim(),
+                                  "date_of_birth": dobController.text.trim(),
+                                  "batch_number": licenseController.text.trim(),
+                                  "license_number": licenseController.text.trim(),
+                                  "vehicle_number": vehicleController.text.trim(),
+                                  "address": addressController.text.trim(),
+                                };
+                                final res = await ApiService.updateDriverProfile(body);
+                                setState(() => isSaving = false);
+                                if (!mounted) return;
+                                if (res["success"] == true) {
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    const SnackBar(
+                                      content: Text("Profile updated successfully"),
+                                      backgroundColor: Colors.green,
+                                    ),
+                                  );
+                                  Navigator.pop(context, true);
+                                } else {
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    SnackBar(
+                                      content: Text(res["message"] ?? "Failed to update profile"),
+                                      backgroundColor: Colors.red,
+                                    ),
+                                  );
+                                }
                               }
                             },
 
@@ -241,13 +271,22 @@ class _PersonalInfoScreenState
                                     25),
                               ),
 
-                              child: const Center(
-                                child: Text(
-                                  "Save",
-                                  style: TextStyle(
-                                    fontSize: 14,
-                                  ),
-                                ),
+                              child: Center(
+                                child: isSaving
+                                    ? const SizedBox(
+                                        width: 20,
+                                        height: 20,
+                                        child: CircularProgressIndicator(
+                                          strokeWidth: 2,
+                                          color: Colors.black,
+                                        ),
+                                      )
+                                    : const Text(
+                                        "Save",
+                                        style: TextStyle(
+                                          fontSize: 14,
+                                        ),
+                                      ),
                               ),
                             ),
                           ),

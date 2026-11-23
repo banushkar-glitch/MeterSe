@@ -4,6 +4,7 @@ import '../slidedrawer/reject_slider.dart';
 import '../slidedrawer/slidebar_screen.dart';
 import '../slidedrawer/rejectbox.dart';
 import '../../utils/app_text.dart';
+import '../../api_serive.dart';
 
 
 
@@ -31,7 +32,7 @@ class _RideStartedScreenState extends State<RideStartedScreen> {
 
   GoogleMapController? mapController;
 
-  String googleApiKey = "AIzaSyBnFfcdwX3UJB9LPbDSZmj3KJ1XYulcrgU";
+  String get googleApiKey => ApiService.googleMapsApiKey;
 
   final LatLng pickupPoint =
   const LatLng(18.5204, 73.8567);
@@ -86,6 +87,45 @@ class _RideStartedScreenState extends State<RideStartedScreen> {
     await http.get(Uri.parse(url));
 
     print(response.body);
+    try {
+      final data = jsonDecode(response.body);
+      if (data["status"] == "OK" && data["routes"] != null && (data["routes"] as List).isNotEmpty) {
+        final points = data["routes"][0]["overview_polyline"]["points"];
+        PolylinePoints polylinePoints = PolylinePoints();
+        List<PointLatLng> result = polylinePoints.decodePolyline(points);
+        polylineCoordinates.clear();
+        for (var point in result) {
+          polylineCoordinates.add(LatLng(point.latitude, point.longitude));
+        }
+      } else {
+        polylineCoordinates = [pickupPoint, dropPoint];
+      }
+      if (mounted) {
+        setState(() {
+          polylines = {
+            Polyline(
+              polylineId: const PolylineId("route"),
+              color: const Color(0xFF6FBF3A),
+              width: 5,
+              points: polylineCoordinates,
+            ),
+          };
+        });
+      }
+    } catch (e) {
+      if (mounted) {
+        setState(() {
+          polylines = {
+            Polyline(
+              polylineId: const PolylineId("route"),
+              color: const Color(0xFF6FBF3A),
+              width: 5,
+              points: [pickupPoint, dropPoint],
+            ),
+          };
+        });
+      }
+    }
   }
 
   @override

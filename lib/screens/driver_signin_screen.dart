@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import '../widget/meter_loader.dart';
 import '../utils/app_text.dart';
+import '../api_serive.dart';
 
 class DriverSigninScreen extends StatefulWidget {
   @override
@@ -21,13 +22,15 @@ class _DriverSigninScreenState extends State<DriverSigninScreen> {
 
   bool isLoading = false;
   bool _isPasswordVisible = false;
+  String errorMessage = "";
 
   // 🔥 API FUNCTION
   Future<bool> registerDriver() async {
-    final url = Uri.parse("http://10.170.2.50:5000/api/driver/register");
+    final url = Uri.parse("${ApiService.baseUrl}/driver/register");
 
     setState(() {
       isLoading = true;
+      errorMessage = "";
     });
 
     try {
@@ -35,9 +38,9 @@ class _DriverSigninScreenState extends State<DriverSigninScreen> {
         url,
         headers: {"Content-Type": "application/json"},
         body: jsonEncode({
-          "name": nameController.text,
-          "phone": phoneController.text,
-          "password": passwordController.text,
+          "name": nameController.text.trim(),
+          "phone": phoneController.text.trim(),
+          "password": passwordController.text.trim(),
         }),
       );
 
@@ -46,10 +49,10 @@ class _DriverSigninScreenState extends State<DriverSigninScreen> {
 
       if (response.statusCode == 200 || response.statusCode == 201) {
         final loginResponse = await http.post(
-          Uri.parse("http://10.170.2.50:5000/api/driver/login"),
+          Uri.parse("${ApiService.baseUrl}/driver/login"),
           headers: {"Content-Type": "application/json"},
           body: jsonEncode({
-            "phone": int.tryParse(phoneController.text.trim()),
+            "phone": phoneController.text.trim(),
             "password": passwordController.text.trim(),
           }),
         );
@@ -76,13 +79,19 @@ class _DriverSigninScreenState extends State<DriverSigninScreen> {
         return true;
 
       } else {
+        try {
+          final errData = jsonDecode(response.body);
+          errorMessage = errData["message"] ?? errData["error"] ?? "Registration failed";
+        } catch (_) {
+          errorMessage = "Registration failed (${response.statusCode})";
+        }
         setState(() {
           isLoading = false;
         });
         return false;
       }
     } catch (e) {
-
+      errorMessage = "Connection error: $e";
       setState(() {
         isLoading = false;
       });
@@ -181,6 +190,17 @@ class _DriverSigninScreenState extends State<DriverSigninScreen> {
                 ),
               ),
               onPressed: () async {
+                if (nameController.text.trim().isEmpty ||
+                    phoneController.text.trim().isEmpty ||
+                    passwordController.text.trim().isEmpty) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                      content: Text("Please fill all fields"),
+                    ),
+                  );
+                  return;
+                }
+
                 bool success = await registerDriver();
 
                 if (success) {
@@ -190,6 +210,16 @@ class _DriverSigninScreenState extends State<DriverSigninScreen> {
                       builder: (context) => OTPScreen(
                         verificationId: "",
                         phone: phoneController.text.trim(),
+                      ),
+                    ),
+                  );
+                } else {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text(
+                        errorMessage.isNotEmpty
+                            ? errorMessage
+                            : "Registration failed. Please try again.",
                       ),
                     ),
                   );

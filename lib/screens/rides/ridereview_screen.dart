@@ -3,8 +3,10 @@ import 'map_screen.dart';
 import 'reviewupdated_screen.dart';
 import '../slidedrawer/slidebar_screen.dart';
 import '../../utils/app_text.dart';
+import '../../api_serive.dart';
 class RateRideScreen extends StatefulWidget {
-  const RateRideScreen({super.key});
+  final int? rideId;
+  const RateRideScreen({super.key, this.rideId});
 
   @override
   State<RateRideScreen> createState() => _RateRideScreenState();
@@ -281,19 +283,26 @@ class _RateRideScreenState extends State<RateRideScreen> {
                         ),
 
                         child: InkWell(
-                          onTap: () {
+                          onTap: () async {
+                            if (widget.rideId != null && selectedRating > 0) {
+                              try {
+                                await ApiService.submitRating(
+                                  widget.rideId!,
+                                  selectedRating,
+                                  reviewController.text.trim(),
+                                );
+                              } catch (e) {
+                                debugPrint("Submit rating error: $e");
+                              }
+                            }
 
-                            /// API CALL LATER
+                            if (!mounted) return;
                             Navigator.push(
                               context,
                               MaterialPageRoute(
-                                builder: (context) => ReviewUpdateScreen(),
+                                builder: (context) => const ReviewUpdateScreen(),
                               ),
                             );
-
-                            print(selectedRating);
-                            print(reviewController.text);
-
                           },
 
                           child: Center(

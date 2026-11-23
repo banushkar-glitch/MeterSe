@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'accountcreated_screen.dart';
 import '../utils/app_text.dart';
+import '../api_serive.dart';
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
@@ -801,7 +802,7 @@ class _DriverDetailsScreenState
       }
 
       final url = Uri.parse(
-        "http://10.170.2.50:5000/api/driver/update-details",
+        "${ApiService.baseUrl}/driver/update-details",
       );
 
       final response = await http.post(

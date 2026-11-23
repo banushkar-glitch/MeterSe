@@ -10,6 +10,7 @@ import 'package:flutter_polyline_points/flutter_polyline_points.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../../api_serive.dart';
 
 ///livelocation
 import 'dart:async';
@@ -47,7 +48,7 @@ class _NewRideRequestScreenState
 
 
 ///direction api
-  String googleApiKey = "AIzaSyBnFfcdwX3UJB9LPbDSZmj3KJ1XYulcrgU";
+  String get googleApiKey => ApiService.googleMapsApiKey;
 
    LatLng pickupPoint =
   const LatLng(18.5204, 73.8567);
@@ -241,6 +242,45 @@ class _NewRideRequestScreenState
 
     print("STATUS CODE = ${response.statusCode}");
     print("BODY = ${response.body}");
+    try {
+      final data = jsonDecode(response.body);
+      if (data["status"] == "OK" && data["routes"] != null && (data["routes"] as List).isNotEmpty) {
+        final points = data["routes"][0]["overview_polyline"]["points"];
+        PolylinePoints polylinePoints = PolylinePoints();
+        List<PointLatLng> result = polylinePoints.decodePolyline(points);
+        polylineCoordinates.clear();
+        for (var point in result) {
+          polylineCoordinates.add(LatLng(point.latitude, point.longitude));
+        }
+      } else {
+        polylineCoordinates = [pickupPoint, dropPoint];
+      }
+      if (mounted) {
+        setState(() {
+          polylines = {
+            Polyline(
+              polylineId: const PolylineId("route"),
+              color: const Color(0xFF6FBF3A),
+              width: 5,
+              points: polylineCoordinates,
+            ),
+          };
+        });
+      }
+    } catch (e) {
+      if (mounted) {
+        setState(() {
+          polylines = {
+            Polyline(
+              polylineId: const PolylineId("route"),
+              color: const Color(0xFF6FBF3A),
+              width: 5,
+              points: [pickupPoint, dropPoint],
+            ),
+          };
+        });
+      }
+    }
   }
 
   /// backend integration
@@ -257,7 +297,7 @@ class _NewRideRequestScreenState
 
       print("TOKEN = $token");
       final response = await http.post(
-        Uri.parse("http://10.170.2.50:5000/api/ride/accept"),
+        Uri.parse("${ApiService.baseUrl}/ride/accept"),
         headers: {
           "Content-Type": "application/json",
           "Authorization": "Bearer $token",

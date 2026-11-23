@@ -10,6 +10,8 @@ import 'help_support/helpsupportsettings_screen.dart';
 import 'about_us/aboutussettings_screen.dart';
 import 'logout/logoutsettings_screen.dart';
 import '../../utils/app_text.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
 
@@ -19,7 +21,26 @@ class SettingsScreen extends StatefulWidget {
 
 class _SettingsScreenState extends State<SettingsScreen> {
   bool isDarkMode = false;
-  bool isSoundOn = false;
+  bool isSoundOn = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadPreferences();
+  }
+
+  Future<void> _loadPreferences() async {
+    final prefs = await SharedPreferences.getInstance();
+    setState(() {
+      isSoundOn = prefs.getBool('pref_sound_on') ?? true;
+    });
+  }
+
+  Future<void> _setSound(bool val) async {
+    setState(() => isSoundOn = val);
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool('pref_sound_on', val);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -155,7 +176,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   title: "Sound",
                   value: isSoundOn,
                   onChanged: (val) {
-                    setState(() => isSoundOn = val);
+                    _setSound(val);
                   },
                 ),
               ]),

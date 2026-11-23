@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../settings_screen.dart';
 
 import 'package:shared_preferences/shared_preferences.dart';
+import '../../../api_serive.dart';
 import '../../home_screen.dart';
 import '../../../widgets/headerfooter_layout.dart';
 class LogoutScreen extends StatelessWidget {
@@ -81,6 +82,10 @@ class LogoutScreen extends StatelessWidget {
             width: 300,
             child: ElevatedButton(
               onPressed: () async {
+                try {
+                  await ApiService.logoutDriver();
+                } catch (_) {}
+
                 final prefs =
                 await SharedPreferences.getInstance();
 

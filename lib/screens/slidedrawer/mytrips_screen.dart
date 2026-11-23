@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../api_serive.dart';
 
 class RideHistoryModel {
   final String pickup;
@@ -32,62 +33,71 @@ class _RidesCompletedScreenState
   //////////////////////////////
 
   String selectedFilter = "Today";
+  bool isLoading = true;
 
   //////////////////////////////
   /// BACKEND DATA
   //////////////////////////////
 
-  List<RideHistoryModel> rideList = [
-
-    RideHistoryModel(
-      pickup: "Kothrud",
-      drop: "Wakad",
-      date: "27 April",
-      time: "10:15 AM",
-      status: "Completed",
-    ),
-
-    RideHistoryModel(
-      pickup: "Shivaji Nagar",
-      drop: "Kothrud",
-      date: "27 April",
-      time: "09:20 AM",
-      status: "Completed",
-    ),
-
-    RideHistoryModel(
-      pickup: "Aundh",
-      drop: "Wakad",
-      date: "27 April",
-      time: "08:30 AM",
-      status: "Completed",
-    ),
-
-    RideHistoryModel(
-      pickup: "FC Road",
-      drop: "Wakad",
-      date: "27 April",
-      time: "07:15 AM",
-      status: "Completed",
-    ),
-
-    RideHistoryModel(
-      pickup: "Pune Station",
-      drop: "Kharadi",
-      date: "27 April",
-      time: "06:40 AM",
-      status: "Completed",
-    ),
-
-  ];
+  List<RideHistoryModel> rideList = [];
 
   //////////////////////////////////////////
-  /// FOOTER DATA (API LATER)
+  /// FOOTER DATA
   //////////////////////////////////////////
 
-  int totalTrips = 12;
+  int totalTrips = 0;
+  String totalDistance = "0 Km";
 
-  String totalDistance = "56 Km";
+  @override
+  void initState() {
+    super.initState();
+    _loadTrips(selectedFilter);
+  }
+
+  Future<void> _loadTrips(String filter) async {
+    setState(() => isLoading = true);
+    try {
+      final res = await ApiService.getDriverTrips(filter.toLowerCase());
+      if (res["success"] == true) {
+        final List tripsRaw = res["trips"] as List? ?? [];
+        final Map<String, dynamic> summary =
+            res["summary"] != null ? Map<String, dynamic>.from(res["summary"]) : {};
+
+        final List<RideHistoryModel> parsed = tripsRaw.map((t) {
+          final m = Map<String, dynamic>.from(t);
+          return RideHistoryModel(
+            pickup: m["pickup_address"]?.toString() ?? "Pickup",
+            drop: m["drop_address"]?.toString() ?? "Drop",
+            date: m["date"]?.toString() ?? "Today",
+            time: m["time"]?.toString() ?? "",
+            status: m["status"]?.toString() ?? "Completed",
+          );
+        }).toList();
+
+        final tripsCount = summary["total_trips"] != null
+            ? int.tryParse(summary["total_trips"].toString()) ?? parsed.length
+            : parsed.length;
+
+        final rawDist = summary["total_distance"];
+        double distKm = 0.0;
+        if (rawDist != null) {
+          distKm = double.tryParse(rawDist.toString()) ?? 0.0;
+        }
+
+        setState(() {
+          rideList = parsed;
+          totalTrips = tripsCount;
+          totalDistance = distKm > 0 ? "${distKm.toStringAsFixed(1)} Km" : "0 Km";
+          isLoading = false;
+        });
+      } else {
+        setState(() => isLoading = false);
+      }
+    } catch (e) {
+      debugPrint("Error loading trips: $e");
+      setState(() => isLoading = false);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -232,21 +242,32 @@ class _RidesCompletedScreenState
                     //////////////////////////////////////
 
                     Expanded(
-
-                      child: ListView.builder(
-
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 23,
-                        ),
-
-                        itemCount: rideList.length,
-
-                        itemBuilder: (context, index) {
-                          return rideCard(rideList[index]);
-                        },
-
-                      ),
-
+                      child: isLoading
+                          ? const Center(
+                              child: CircularProgressIndicator(
+                                color: Colors.black,
+                              ),
+                            )
+                          : rideList.isEmpty
+                              ? Center(
+                                  child: Text(
+                                    "No rides completed for $selectedFilter",
+                                    style: TextStyle(
+                                      fontSize: 15,
+                                      color: Colors.grey.shade600,
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                                  ),
+                                )
+                              : ListView.builder(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 23,
+                                  ),
+                                  itemCount: rideList.length,
+                                  itemBuilder: (context, index) {
+                                    return rideCard(rideList[index]);
+                                  },
+                                ),
                     ),
 
                   ],
@@ -428,31 +449,12 @@ class _RidesCompletedScreenState
       child: GestureDetector(
 
         onTap: () {
-
-          setState(() {
-
-            selectedFilter = title;
-
-            //////////////////////////////////////
-            /// BACKEND API
-            //////////////////////////////////////
-
-            if (title == "Today") {
-
-              /// getTodayRides();
-
-            } else if (title == "Weekly") {
-
-              /// getWeeklyRides();
-
-            } else {
-
-              /// getMonthlyRides();
-
-            }
-
-          });
-
+          if (selectedFilter != title) {
+            setState(() {
+              selectedFilter = title;
+            });
+            _loadTrips(title);
+          }
         },
 
         child: Container(
