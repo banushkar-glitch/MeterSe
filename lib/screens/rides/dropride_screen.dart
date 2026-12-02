@@ -430,7 +430,7 @@ class _DropRideScreen
 
                 Expanded(
                   child: Text(
-                    "Canceling rides more than 2 times in a single day may temporarily block your account for 24 hours. Please accept rides responsibly to maintain smooth service for customers.",
+                    AppText.getText("Canceling rides more than 2 times in a single day may temporarily block your account for 24 hours. Please accept rides responsibly to maintain smooth service for customers."),
                     style: TextStyle(
                       fontSize: 11,
                       color: Colors.black,

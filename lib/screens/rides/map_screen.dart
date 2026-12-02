@@ -310,10 +310,10 @@ class _MapScreenState extends State<MapScreen> {
         anchor: const Offset(0.5, 0.5),
         zIndex: 5,
         infoWindow: InfoWindow(
-          title: "🛺 ${driverName.isNotEmpty ? driverName : 'My Auto'}",
+          title: "🛺 ${driverName.isNotEmpty ? driverName : AppText.getText('My Auto')}",
           snippet: vehicleNumber.isNotEmpty
-              ? "Vehicle: $vehicleNumber"
-              : "Live Location",
+              ? "${AppText.getText('Vehicle')}: $vehicleNumber"
+              : AppText.getText("Live Location"),
         ),
       ),
     );
@@ -328,7 +328,7 @@ class _MapScreenState extends State<MapScreen> {
           position: pickupLatLng!,
           icon: BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueGreen),
           infoWindow: InfoWindow(
-            title: "🟢 Pickup: $customerName",
+            title: "🟢 ${AppText.getText('Pickup')}: $customerName",
             snippet: pickupAddress,
           ),
         ),
@@ -345,7 +345,7 @@ class _MapScreenState extends State<MapScreen> {
           position: dropLatLng!,
           icon: BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueRed),
           infoWindow: InfoWindow(
-            title: "🔴 Destination (Drop)",
+            title: "🔴 ${AppText.getText('Destination (Drop)')}",
             snippet: dropAddress,
           ),
         ),
@@ -422,6 +422,12 @@ class _MapScreenState extends State<MapScreen> {
 
       final data = jsonDecode(response.body);
       if (response.statusCode == 200 && data["success"] == true) {
+        final backendLang = data["data"]?["language"]?.toString();
+        if (backendLang != null &&
+            backendLang.trim().isNotEmpty &&
+            AppText.normalizeLanguage(backendLang) != AppText.selectedLanguage) {
+          await AppText.setLanguage(backendLang, syncBackend: false);
+        }
         if (mounted) {
           setState(() {
             driverName = data["data"]["name"] ?? "";
@@ -498,9 +504,9 @@ class _MapScreenState extends State<MapScreen> {
 
           String formattedPickupDist = "";
           if (distMeters < 1000) {
-            formattedPickupDist = "${distMeters.round()} m to pickup";
+            formattedPickupDist = "${distMeters.round()} ${AppText.getText("m to pickup")}";
           } else {
-            formattedPickupDist = "${(distMeters / 1000).toStringAsFixed(1)} km to pickup";
+            formattedPickupDist = "${(distMeters / 1000).toStringAsFixed(1)} ${AppText.getText("km to pickup")}";
           }
 
           setState(() {
@@ -510,7 +516,7 @@ class _MapScreenState extends State<MapScreen> {
             dropLatLng = LatLng(dLat, dLng);
             pickupAddress = ride["pickup_address"] ?? "";
             dropAddress = ride["drop_address"] ?? "";
-            customerName = ride["customer_name"] ?? "Customer";
+            customerName = ride["customer_name"] ?? AppText.getText("Customer");
             pickupDistanceText = formattedPickupDist;
             tripFare = double.tryParse(ride["fare"].toString()) ?? 0.0;
             _updateMarkers();
@@ -560,17 +566,17 @@ class _MapScreenState extends State<MapScreen> {
           }
 
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text("Ride Accepted! Navigating to Pickup..."),
-              backgroundColor: Color(0xFF6FBF3A),
+            SnackBar(
+              content: Text(AppText.getText("Ride Accepted! Navigating to Pickup...")),
+              backgroundColor: const Color(0xFF6FBF3A),
             ),
           );
         }
       } else {
-        _showErrorSnackBar(res["message"] ?? "Failed to accept ride");
+        _showErrorSnackBar(res["message"] ?? AppText.getText("Failed to accept ride"));
       }
     } catch (e) {
-      _showErrorSnackBar("Error accepting ride: $e");
+      _showErrorSnackBar("${AppText.getText("Error accepting ride")}: $e");
     } finally {
       if (mounted) setState(() => isProcessingAction = false);
     }
@@ -586,10 +592,10 @@ class _MapScreenState extends State<MapScreen> {
       await ApiService.rejectRide(rideId, driverId, "Driver declined");
       _resetTripToIdle();
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text("Ride Request Declined")),
+        SnackBar(content: Text(AppText.getText("Ride Request Declined"))),
       );
     } catch (e) {
-      _showErrorSnackBar("Error rejecting ride: $e");
+      _showErrorSnackBar("${AppText.getText("Error rejecting ride")}: $e");
     } finally {
       if (mounted) setState(() => isProcessingAction = false);
     }
@@ -612,17 +618,17 @@ class _MapScreenState extends State<MapScreen> {
           });
 
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text("You have arrived at the pickup location!"),
-              backgroundColor: Color(0xFF6FBF3A),
+            SnackBar(
+              content: Text(AppText.getText("You have arrived at the pickup location!")),
+              backgroundColor: const Color(0xFF6FBF3A),
             ),
           );
         }
       } else {
-        _showErrorSnackBar(res["message"] ?? "Failed to update arrival");
+        _showErrorSnackBar(res["message"] ?? AppText.getText("Failed to update arrival"));
       }
     } catch (e) {
-      _showErrorSnackBar("Arrival error: $e");
+      _showErrorSnackBar("${AppText.getText("Arrival error")}: $e");
     } finally {
       if (mounted) setState(() => isProcessingAction = false);
     }
@@ -631,7 +637,7 @@ class _MapScreenState extends State<MapScreen> {
   Future<void> _handleVerifyOtpAndStart() async {
     final otp = otpController.text.trim();
     if (otp.length != 4) {
-      _showErrorSnackBar("Please enter the 4-digit OTP provided by customer");
+      _showErrorSnackBar(AppText.getText("Please enter the 4-digit OTP provided by customer"));
       return;
     }
 
@@ -655,18 +661,18 @@ class _MapScreenState extends State<MapScreen> {
           }
 
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text("OTP Verified! Heading to destination..."),
-              backgroundColor: Color(0xFF6FBF3A),
+            SnackBar(
+              content: Text(AppText.getText("OTP Verified! Heading to destination...")),
+              backgroundColor: const Color(0xFF6FBF3A),
             ),
           );
         }
       } else {
         _showErrorSnackBar(
-            res["message"] ?? "Invalid OTP. Please check customer OTP.");
+            res["message"] ?? AppText.getText("Invalid OTP. Please check customer OTP."));
       }
     } catch (e) {
-      _showErrorSnackBar("OTP verification error: $e");
+      _showErrorSnackBar("${AppText.getText("OTP verification error")}: $e");
     } finally {
       if (mounted) setState(() => isProcessingAction = false);
     }
@@ -689,10 +695,10 @@ class _MapScreenState extends State<MapScreen> {
           _showTripCompletionDialog(earnedFare);
         }
       } else {
-        _showErrorSnackBar(res["message"] ?? "Failed to complete ride");
+        _showErrorSnackBar(res["message"] ?? AppText.getText("Failed to complete ride"));
       }
     } catch (e) {
-      _showErrorSnackBar("Complete ride error: $e");
+      _showErrorSnackBar("${AppText.getText("Complete ride error")}: $e");
     } finally {
       if (mounted) setState(() => isProcessingAction = false);
     }
@@ -741,14 +747,14 @@ class _MapScreenState extends State<MapScreen> {
           children: [
             const Icon(Icons.check_circle, color: Color(0xFF6FBF3A), size: 68),
             const SizedBox(height: 12),
-            const Text(
-              "Trip Completed!",
-              style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+            Text(
+              AppText.getText("Trip Completed!"),
+              style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 8),
-            const Text(
-              "Collect fare as per auto meter",
-              style: TextStyle(
+            Text(
+              AppText.getText("Collect fare as per auto meter"),
+              style: const TextStyle(
                 fontSize: 16,
                 color: Colors.black87,
                 fontWeight: FontWeight.w600,
@@ -765,9 +771,9 @@ class _MapScreenState extends State<MapScreen> {
                 ),
               ),
               onPressed: () => Navigator.pop(ctx),
-              child: const Text(
-                "Back to Dashboard",
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+              child: Text(
+                AppText.getText("Back to Dashboard"),
+                style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
               ),
             ),
           ],
@@ -945,15 +951,15 @@ class _MapScreenState extends State<MapScreen> {
   String _getTripStatusTitle() {
     switch (tripState) {
       case DriverTripState.requestReceived:
-        return "New Request";
+        return AppText.getText("New Request");
       case DriverTripState.headingToPickup:
-        return "Heading to Pickup";
+        return AppText.getText("Heading to Pickup");
       case DriverTripState.arrivedAtPickup:
-        return "At Pickup Point";
+        return AppText.getText("At Pickup Point");
       case DriverTripState.inTransitToDrop:
-        return "Trip in Progress";
+        return AppText.getText("Trip in Progress");
       case DriverTripState.idle:
-        return "Dashboard";
+        return AppText.getText("Dashboard");
     }
   }
 
@@ -1022,7 +1028,7 @@ class _MapScreenState extends State<MapScreen> {
             const SizedBox(height: 10),
             Text(
               tripEtaText.isNotEmpty
-                  ? "📍 $pickupDistanceText • ⏱ $tripEtaText away"
+                  ? "📍 $pickupDistanceText • ⏱ $tripEtaText ${AppText.getText('away')}"
                   : "📍 $pickupDistanceText",
               style: const TextStyle(
                 fontSize: 13,
@@ -1033,7 +1039,7 @@ class _MapScreenState extends State<MapScreen> {
           ] else if (tripDistanceText.isNotEmpty) ...[
             const SizedBox(height: 10),
             Text(
-              "📍 $tripDistanceText • ⏱ $tripEtaText away",
+              "📍 $tripDistanceText • ⏱ $tripEtaText ${AppText.getText('away')}",
               style: const TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
@@ -1055,7 +1061,7 @@ class _MapScreenState extends State<MapScreen> {
                     ),
                   ),
                   onPressed: isProcessingAction ? null : _handleRejectRide,
-                  child: const Text("Decline"),
+                  child: Text(AppText.getText("Decline")),
                 ),
               ),
               const SizedBox(width: 12),
@@ -1080,9 +1086,9 @@ class _MapScreenState extends State<MapScreen> {
                             strokeWidth: 2,
                           ),
                         )
-                      : const Text(
-                          "Accept Ride",
-                          style: TextStyle(
+                      : Text(
+                          AppText.getText("Accept Ride"),
+                          style: const TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.bold,
                           ),
@@ -1145,7 +1151,7 @@ class _MapScreenState extends State<MapScreen> {
           if (tripDistanceText.isNotEmpty) ...[
             const SizedBox(height: 8),
             Text(
-              "📍 $tripDistanceText to pickup • ⏱ $tripEtaText",
+              "📍 $tripDistanceText ${AppText.getText('to pickup')} • ⏱ $tripEtaText",
               style: const TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
@@ -1171,9 +1177,9 @@ class _MapScreenState extends State<MapScreen> {
                     child: CircularProgressIndicator(
                         color: Colors.white, strokeWidth: 2),
                   )
-                : const Text(
-                    "I Have Arrived",
-                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                : Text(
+                    AppText.getText("I Have Arrived"),
+                    style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                   ),
           ),
         ],
@@ -1195,14 +1201,14 @@ class _MapScreenState extends State<MapScreen> {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Text(
-            "Enter Customer 4-Digit OTP",
-            style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+          Text(
+            AppText.getText("Enter Customer 4-Digit OTP"),
+            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 4),
-          const Text(
-            "Ask customer for the OTP to start the ride",
-            style: TextStyle(fontSize: 12, color: Colors.black54),
+          Text(
+            AppText.getText("Ask customer for the OTP to start the ride"),
+            style: const TextStyle(fontSize: 12, color: Colors.black54),
           ),
           const SizedBox(height: 12),
           SizedBox(
@@ -1244,9 +1250,9 @@ class _MapScreenState extends State<MapScreen> {
                     child: CircularProgressIndicator(
                         color: Colors.white, strokeWidth: 2),
                   )
-                : const Text(
-                    "Verify OTP & Start Trip",
-                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                : Text(
+                    AppText.getText("Verify OTP & Start Trip"),
+                    style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                   ),
           ),
         ],
@@ -1275,9 +1281,9 @@ class _MapScreenState extends State<MapScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
-                      "Destination (Drop)",
-                      style: TextStyle(
+                    Text(
+                      AppText.getText("Destination (Drop)"),
+                      style: const TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.w600,
                           color: Colors.red),
@@ -1297,7 +1303,7 @@ class _MapScreenState extends State<MapScreen> {
           if (tripDistanceText.isNotEmpty) ...[
             const SizedBox(height: 8),
             Text(
-              "📍 $tripDistanceText remaining • ⏱ $tripEtaText",
+              "📍 $tripDistanceText ${AppText.getText('remaining')} • ⏱ $tripEtaText",
               style: const TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
@@ -1323,9 +1329,9 @@ class _MapScreenState extends State<MapScreen> {
                     child: CircularProgressIndicator(
                         color: Colors.white, strokeWidth: 2),
                   )
-                : const Text(
-                    "Complete Ride",
-                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                : Text(
+                    AppText.getText("Complete Ride"),
+                    style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                   ),
           ),
         ],
@@ -1388,13 +1394,13 @@ class _MapScreenState extends State<MapScreen> {
                   ),
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.end,
-                    children: const [
+                    children: [
                       Text(
-                        "💎 Diamond",
-                        style: TextStyle(fontSize: 16),
+                        "💎 ${AppText.getText('Diamond')}",
+                        style: const TextStyle(fontSize: 16),
                       ),
-                      SizedBox(height: 6),
-                      Row(
+                      const SizedBox(height: 6),
+                      const Row(
                         children: [
                           Icon(Icons.star, color: Colors.black, size: 20),
                           SizedBox(width: 4),
@@ -1433,14 +1439,14 @@ class _MapScreenState extends State<MapScreen> {
                         ),
                         const SizedBox(height: 2),
                         Text(
-                          "Vehicle: $vehicleNumber",
+                          "${AppText.getText('Vehicle')}: $vehicleNumber",
                           style: const TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
                           ),
                         ),
                         Text(
-                          "Unique Id: $driverId",
+                          "${AppText.getText('Unique Id')}: $driverId",
                           style: const TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w600,

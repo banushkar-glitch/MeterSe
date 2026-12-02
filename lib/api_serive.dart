@@ -317,6 +317,34 @@ class ApiService {
     }
   }
 
+  static Future<Map<String, dynamic>> getDriverLanguage() async {
+    try {
+      final response = await http.get(
+        Uri.parse("$baseUrl/driver/language"),
+        headers: await _headers(),
+      ).timeout(const Duration(seconds: 5));
+      return jsonDecode(response.body);
+    } catch (e) {
+      debugPrint("getDriverLanguage error: $e");
+      return {"success": false, "message": e.toString()};
+    }
+  }
+
+  static Future<Map<String, dynamic>> updateDriverLanguage(
+      String language) async {
+    try {
+      final response = await http.post(
+        Uri.parse("$baseUrl/driver/language"),
+        headers: await _headers(),
+        body: jsonEncode({"language": language}),
+      ).timeout(const Duration(seconds: 5));
+      return jsonDecode(response.body);
+    } catch (e) {
+      debugPrint("updateDriverLanguage error: $e");
+      return {"success": false, "message": e.toString()};
+    }
+  }
+
   static Future<Map<String, dynamic>> logoutDriver() async {
     try {
       final response = await http.post(

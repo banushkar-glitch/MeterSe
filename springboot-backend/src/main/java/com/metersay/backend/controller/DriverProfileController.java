@@ -31,6 +31,36 @@ public class DriverProfileController {
     @Autowired
     private RideRepository rideRepository;
 
+    private String normalizeLanguage(String raw) {
+        if (raw == null || raw.trim().isEmpty()) return "ENGLISH";
+        String val = raw.trim();
+        String lower = val.toLowerCase();
+        if ("hi".equals(lower) || "hindi".equals(lower) || "हिंदी".equals(val) || "हिन्दी".equals(val)) {
+            return "हिंदी";
+        }
+        if ("mr".equals(lower) || "marathi".equals(lower) || "मराठी".equals(val)) {
+            return "मराठी";
+        }
+        return "ENGLISH";
+    }
+
+    private String toLanguageCode(String normalized) {
+        if ("हिंदी".equals(normalized)) return "hi";
+        if ("मराठी".equals(normalized)) return "mr";
+        return "en";
+    }
+
+    private Driver resolveDriver(Long driverId) {
+        if (driverId == null) return null;
+        Optional<Driver> driverOpt = driverRepository.findById(driverId);
+        if (driverOpt.isPresent()) return driverOpt.get();
+        Optional<User> uOpt = userRepository.findById(driverId);
+        if (uOpt.isPresent()) {
+            return driverRepository.findByPhone(uOpt.get().getPhoneNumber()).orElse(null);
+        }
+        return null;
+    }
+
     private LocalDate parseFlexibleDate(String str) {
         if (str == null || str.trim().isEmpty()) return null;
         str = str.trim();
@@ -104,6 +134,7 @@ public class DriverProfileController {
             data.put("total_distance", totalDistObj != null ? totalDistObj : 0);
             data.put("is_online", driver.getIsOnline() != null ? driver.getIsOnline() : false);
             data.put("today_earnings", driver.getTodayEarnings() != null ? driver.getTodayEarnings() : 0);
+            data.put("language", normalizeLanguage(driver.getLanguage()));
 
             return ResponseEntity.ok(Map.of(
                     "success", true,
@@ -165,6 +196,9 @@ public class DriverProfileController {
             if (req.getGender() != null) driver.setGender(req.getGender().trim());
             if (req.getCriminalRecord() != null) driver.setCriminalRecord(req.getCriminalRecord());
             if (req.getIsTermsAccepted() != null) driver.setIsTermsAccepted(req.getIsTermsAccepted());
+            if (req.getLanguage() != null && !req.getLanguage().trim().isEmpty()) {
+                driver.setLanguage(normalizeLanguage(req.getLanguage()));
+            }
 
             Driver updated = driverRepository.save(driver);
 
@@ -186,6 +220,7 @@ public class DriverProfileController {
             respData.put("vehicle_number", updated.getVehicleNumber());
             respData.put("vehicle_type", updated.getVehicleType());
             respData.put("rating", 4.8);
+            respData.put("language", normalizeLanguage(updated.getLanguage()));
 
             return ResponseEntity.ok(Map.of(
                     "success", true,
@@ -195,6 +230,83 @@ public class DriverProfileController {
         } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                     .body(Map.of("error", e.getMessage()));
+        }
+    }
+
+    // ✅ Get Driver Language
+    @GetMapping("/language")
+    public ResponseEntity<?> getLanguage(HttpServletRequest request) {
+        try {
+            Long driverId = (Long) request.getAttribute("userId");
+            if (driverId == null) {
+                return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                        .body(Map.of("success", false, "message", "Invalid token"));
+            }
+
+            Driver driver = resolveDriver(driverId);
+            if (driver == null) {
+                return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                        .body(Map.of("success", false, "message", "Driver not found"));
+            }
+
+            String lang = normalizeLanguage(driver.getLanguage());
+            Map<String, Object> data = new HashMap<>();
+            data.put("id", driver.getId());
+            data.put("language", lang);
+            data.put("language_code", toLanguageCode(lang));
+
+            return ResponseEntity.ok(Map.of(
+                    "success", true,
+                    "data", data
+            ));
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(Map.of("success", false, "error", e.getMessage()));
+        }
+    }
+
+    // ✅ Update Driver Language (strictly drivers table; never alters customer preferences)
+    @RequestMapping(value = "/language", method = {RequestMethod.POST, RequestMethod.PUT})
+    public ResponseEntity<?> updateLanguage(HttpServletRequest request,
+                                            @RequestBody Map<String, Object> body) {
+        try {
+            Long driverId = (Long) request.getAttribute("userId");
+            if (driverId == null) {
+                return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                        .body(Map.of("success", false, "message", "Invalid token"));
+            }
+
+            Driver driver = resolveDriver(driverId);
+            if (driver == null) {
+                return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                        .body(Map.of("success", false, "message", "Driver not found"));
+            }
+
+            Object rawLang = body.get("language");
+            if (rawLang == null) rawLang = body.get("preferred_language");
+            if (rawLang == null) rawLang = body.get("lang");
+            if (rawLang == null || rawLang.toString().trim().isEmpty()) {
+                return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                        .body(Map.of("success", false, "message", "Language is required"));
+            }
+
+            String normalized = normalizeLanguage(rawLang.toString());
+            driver.setLanguage(normalized);
+            driverRepository.save(driver);
+
+            Map<String, Object> data = new HashMap<>();
+            data.put("id", driver.getId());
+            data.put("language", normalized);
+            data.put("language_code", toLanguageCode(normalized));
+
+            return ResponseEntity.ok(Map.of(
+                    "success", true,
+                    "message", "Language updated successfully",
+                    "data", data
+            ));
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(Map.of("success", false, "error", e.getMessage()));
         }
     }
 

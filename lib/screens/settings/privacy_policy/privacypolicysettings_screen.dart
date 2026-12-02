@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../utils/app_text.dart';
 
 class PrivacyPolicyScreen extends StatefulWidget {
   const PrivacyPolicyScreen({super.key});
@@ -93,15 +94,15 @@ class _PrivacyPolicyScreenState extends State<PrivacyPolicyScreen> {
 
                   ),
 
-                  const Expanded(
+                  Expanded(
 
                     child: Text(
 
-                      "Privacy Policy",
+                      AppText.getText("Privacy Policy"),
 
                       textAlign: TextAlign.center,
 
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontSize: 20,
                         fontWeight: FontWeight.w400,
                         color: Colors.black,
@@ -159,11 +160,11 @@ class _PrivacyPolicyScreenState extends State<PrivacyPolicyScreen> {
 
                     children: [
 
-                      const Text(
+                      Text(
 
-                        "Last Updated : 05 May 2026",
+                        AppText.getText("Last Updated : 05 May 2026"),
 
-                        style: TextStyle(
+                        style: const TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.w500,
                         ),
@@ -278,7 +279,7 @@ class _PrivacyPolicyScreenState extends State<PrivacyPolicyScreen> {
 
           Text(
 
-            title,
+            AppText.getText(title),
 
             style: const TextStyle(
               fontSize: 12,
@@ -292,7 +293,7 @@ class _PrivacyPolicyScreenState extends State<PrivacyPolicyScreen> {
 
           Text(
 
-            description,
+            AppText.getText(description),
 
             style: const TextStyle(
               fontSize: 12,
@@ -352,7 +353,7 @@ class _PrivacyPolicyScreenState extends State<PrivacyPolicyScreen> {
           /// TEXT
           //////////////////////////////////////////////////////
 
-          const Expanded(
+          Expanded(
 
             child: Column(
 
@@ -363,22 +364,22 @@ class _PrivacyPolicyScreenState extends State<PrivacyPolicyScreen> {
 
                 Text(
 
-                  "Questions or Concerns?",
+                  AppText.getText("Questions or Concerns?"),
 
-                  style: TextStyle(
+                  style: const TextStyle(
                     fontSize: 10,
                     fontWeight: FontWeight.w500,
                   ),
 
                 ),
 
-                SizedBox(height: 2),
+                const SizedBox(height: 2),
 
                 Text(
 
-                  "Contact our support team at\nsupport@metersay.com",
+                  AppText.getText("Contact our support team at\nsupport@metersay.com"),
 
-                  style: TextStyle(
+                  style: const TextStyle(
                     fontSize: 9,
                     color: Colors.black54,
                     height: 1.2,
@@ -428,9 +429,9 @@ class _PrivacyPolicyScreenState extends State<PrivacyPolicyScreen> {
 
               ),
 
-              child: const Text(
+              child: Text(
 
-                "Contact Us",
+                AppText.getText("Contact Us"),
 
                 style: TextStyle(
                   fontSize: 9,

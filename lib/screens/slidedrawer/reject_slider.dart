@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../rides/map_screen.dart';
 import 'rejectbox.dart';
+import '../../utils/app_text.dart';
 void showRejectRideBottomSheet(BuildContext context) {
   String? selectedReason;
 
@@ -48,7 +49,7 @@ void showRejectRideBottomSheet(BuildContext context) {
                   SizedBox(height: height * 0.025),
 
                   Text(
-                    "Why are you rejecting this ride?",
+                    AppText.getText("Why are you rejecting this ride?"),
                     style: TextStyle(
                       fontSize: width * 0.055,
                       fontWeight: FontWeight.bold,
@@ -158,8 +159,8 @@ void showRejectRideBottomSheet(BuildContext context) {
 
                         if (selectedReason == null) {
                           ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                              content: Text("Please select a reason"),
+                            SnackBar(
+                              content: Text(AppText.getText("Please select a reason")),
                             ),
                           );
                           return;
@@ -179,7 +180,7 @@ void showRejectRideBottomSheet(BuildContext context) {
                       },
 
                       child: Text(
-                        "Submit",
+                        AppText.getText("Submit"),
                         style: TextStyle(
                           fontSize: width * 0.045,
                           color: Colors.white,
@@ -208,7 +209,7 @@ Widget buildReasonTile({
     child: RadioListTile<String>(
       value: title,
       groupValue: selectedReason,
-      title: Text(title),
+      title: Text(AppText.getText(title)),
       onChanged: (_) => onTap(),
     ),
   );
@@ -264,7 +265,7 @@ void  showRejectRideBottomSheetWithWarning(BuildContext context) {
                   SizedBox(height: height * 0.025),
 
                   Text(
-                    "Why are you rejecting this ride?",
+                    AppText.getText("Why are you rejecting this ride?"),
                     style: TextStyle(
                       fontSize: width * 0.055,
                       fontWeight: FontWeight.bold,
@@ -381,8 +382,8 @@ void  showRejectRideBottomSheetWithWarning(BuildContext context) {
 
                         if (selectedReason == null) {
                           ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                              content: Text("Please select a reason"),
+                            SnackBar(
+                              content: Text(AppText.getText("Please select a reason")),
                             ),
                           );
                           return;
@@ -402,7 +403,7 @@ void  showRejectRideBottomSheetWithWarning(BuildContext context) {
                       },
 
                       child: Text(
-                        "Submit",
+                        AppText.getText("Submit"),
                         style: TextStyle(
                           fontSize: width * 0.045,
                           color: Colors.white,

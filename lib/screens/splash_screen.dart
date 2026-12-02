@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'dart:async';
 import 'login_screen.dart';
+import '../utils/app_text.dart';
 class SplashScreen extends StatefulWidget {
   @override
   _SplashScreenState createState() => _SplashScreenState();
@@ -55,7 +56,7 @@ class _SplashScreenState extends State<SplashScreen> {
             child: Padding(
               padding: EdgeInsets.symmetric(horizontal: width * 0.1),
               child: Text(
-                  "APNA METER,\nAPNI KAMAI!",
+                  AppText.getText("APNA METER,\nAPNI KAMAI!"),
                   textAlign: TextAlign.center,
                   style: const TextStyle(
                     fontFamily: 'InriaSerif',

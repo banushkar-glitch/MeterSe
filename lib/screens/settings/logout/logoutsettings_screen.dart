@@ -3,6 +3,7 @@ import '../settings_screen.dart';
 
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../../api_serive.dart';
+import '../../../utils/app_text.dart';
 import '../../home_screen.dart';
 import '../../../widgets/headerfooter_layout.dart';
 class LogoutScreen extends StatelessWidget {
@@ -14,7 +15,7 @@ class LogoutScreen extends StatelessWidget {
     final size = MediaQuery.of(context).size;
 
     return HeaderFooter(
-      title: "Account & Profile",
+      title: AppText.getText("Account & Profile"),
 
       onBack: () {
         Navigator.pop(context);
@@ -50,7 +51,7 @@ class LogoutScreen extends StatelessWidget {
 
           /// TITLE
           Text(
-            "Log Out",
+            AppText.getText("Log Out"),
             style: TextStyle(
               fontSize: size.width * 0.08,
               fontWeight: FontWeight.w700,
@@ -65,7 +66,7 @@ class LogoutScreen extends StatelessWidget {
               horizontal: size.width * 0.08,
             ),
             child: Text(
-              "Are you sure you want to log out?\nYou'll need to log in again to access your account.",
+              AppText.getText("Are you sure you want to log out?\nYou'll need to log in again to access your account."),
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: size.width * 0.05,
@@ -110,7 +111,7 @@ class LogoutScreen extends StatelessWidget {
                 ),
               ),
               child: Text(
-                "Yes, Log Out",
+                AppText.getText("Yes, Log Out"),
                 style: TextStyle(
                   fontSize: size.width * 0.06,
                   color: Colors.white,
@@ -140,7 +141,7 @@ class LogoutScreen extends StatelessWidget {
                 ),
               ),
               child: Text(
-                "Cancel",
+                AppText.getText("Cancel"),
                 style: TextStyle(
                   fontSize: size.width * 0.06,
                   color: Colors.black,

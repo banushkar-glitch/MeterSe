@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../utils/app_text.dart';
 
 void showCancellationWarningPopup(BuildContext context) {
   showDialog(
@@ -18,10 +19,10 @@ void showCancellationWarningPopup(BuildContext context) {
           10,
         ),
 
-        content: const Text(
-          "Frequent ride cancellations may lead to a temporary account block.\n\nAfter 2 cancellations, your account may be blocked for 12 hours.\n\nUnblocking charges may apply.",
+        content: Text(
+          AppText.getText("Frequent ride cancellations may lead to a temporary account block.\n\nAfter 2 cancellations, your account may be blocked for 12 hours.\n\nUnblocking charges may apply."),
           textAlign: TextAlign.center,
-          style: TextStyle(
+          style: const TextStyle(
             fontSize: 15,
             color: Colors.black,
           ),
@@ -48,9 +49,9 @@ void showCancellationWarningPopup(BuildContext context) {
                         right: BorderSide(color: Colors.grey),
                       ),
                     ),
-                    child: const Text(
-                      "Cancel",
-                      style: TextStyle(
+                    child: Text(
+                      AppText.getText("Cancel"),
+                      style: const TextStyle(
                         fontSize: 16,
                         color: Colors.black,
                       ),
@@ -72,9 +73,9 @@ void showCancellationWarningPopup(BuildContext context) {
                         top: BorderSide(color: Colors.grey),
                       ),
                     ),
-                    child: const Text(
-                      "OK",
-                      style: TextStyle(
+                    child: Text(
+                      AppText.getText("OK"),
+                      style: const TextStyle(
                         fontSize: 16,
                         color: Colors.black,
                         fontWeight: FontWeight.w600,

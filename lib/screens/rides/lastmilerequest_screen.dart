@@ -3,6 +3,7 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import '../slidedrawer/slidebar_screen.dart';
 import 'rideaccept_screen.dart';
 import '../slidedrawer/reject_slider.dart';
+import '../../utils/app_text.dart';
 class LastMileRequest extends StatefulWidget {
   const LastMileRequest({super.key});
 
@@ -38,14 +39,14 @@ class _LastMileRequestState
         markerId: const MarkerId("pickup"),
         position: pickupPoint,
         infoWindow:
-        const InfoWindow(title: "Pickup"),
+        InfoWindow(title: AppText.getText("Pickup")),
       ),
 
       Marker(
         markerId: const MarkerId("drop"),
         position: dropPoint,
         infoWindow:
-        const InfoWindow(title: "Drop"),
+        InfoWindow(title: AppText.getText("Drop")),
       ),
     };
 
@@ -107,7 +108,7 @@ class _LastMileRequestState
                     ),
                     const SizedBox(width: 25),
                     Text(
-                      "Last Mile Ride Request",
+                      AppText.getText("Last Mile Ride Request"),
                       style: TextStyle(
                         fontSize: size.width * 0.055,
                         fontWeight: FontWeight.w600,
@@ -202,7 +203,7 @@ class _LastMileRequestState
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Text(
-                            "Meter Based",
+                            AppText.getText("Meter Based"),
                             style: TextStyle(
                               fontSize: size.width * 0.024,
                               fontWeight: FontWeight.w600,
@@ -283,7 +284,7 @@ class _LastMileRequestState
                                 ),
                               ),
                               Text(
-                                "Customer",
+                                AppText.getText("Customer"),
                                 style: TextStyle(
                                   color: Colors.black54,
                                   fontSize:
@@ -302,7 +303,7 @@ class _LastMileRequestState
                           CrossAxisAlignment.start,
                           children: [
                             Text(
-                              "Distance",
+                              AppText.getText("Distance"),
                               style: TextStyle(
                                 color: Colors.black45,
                                 fontSize:
@@ -349,7 +350,7 @@ class _LastMileRequestState
 
                         Center(
                           child: Text(
-                            "Swipe to Accept",
+                            AppText.getText("Swipe to Accept"),
                             style: TextStyle(
                               color: Colors.white,
                               fontSize: size.width * 0.050,
@@ -391,9 +392,9 @@ class _LastMileRequestState
                                 ScaffoldMessenger.of(
                                   context,
                                 ).showSnackBar(
-                                  const SnackBar(
+                                  SnackBar(
                                     content:
-                                    Text("Ride Accepted"),
+                                    Text(AppText.getText("Ride Accepted")),
                                   ),
                                 );
 
@@ -467,7 +468,7 @@ class _LastMileRequestState
                     color: Colors.red,
                   ),
                   label: Text(
-                    "Reject",
+                    AppText.getText("Reject"),
                     style: TextStyle(
                       color: Colors.red,
                       fontSize: size.width * 0.045,

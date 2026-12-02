@@ -4,6 +4,7 @@ import 'riderelatedissuehelpsupport_screen.dart';
 import 'accountprofile_screen.dart';
 import 'paymentissuehelpsupport_screen.dart';
 import 'chatus_screen.dart';
+import '../../../utils/app_text.dart';
 
 class HelpSupportScreen extends StatefulWidget {
   const HelpSupportScreen({super.key});
@@ -125,15 +126,15 @@ class _HelpSupportScreenState
 
                   ),
 
-                  const Expanded(
+                  Expanded(
 
                     child: Text(
 
-                      "Help & Support",
+                      AppText.getText("Help & Support"),
 
                       textAlign: TextAlign.center,
 
-                      style: TextStyle(
+                      style: const TextStyle(
 
                         fontSize: 20,
 
@@ -197,11 +198,11 @@ class _HelpSupportScreenState
 
                   const SizedBox(height: 12),
 
-                  const Text(
+                  Text(
 
-                    "We're here to help you!",
+                    AppText.getText("We're here to help you!"),
 
-                    style: TextStyle(
+                    style: const TextStyle(
 
                       fontSize: 20,
 
@@ -213,11 +214,11 @@ class _HelpSupportScreenState
 
                   const SizedBox(height: 4),
 
-                  const Text(
+                  Text(
 
-                    "Get support for your queries and concerns.",
+                    AppText.getText("Get support for your queries and concerns."),
 
-                    style: TextStyle(
+                    style: const TextStyle(
 
                       fontSize: 13,
 
@@ -227,9 +228,9 @@ class _HelpSupportScreenState
 
                   const SizedBox(height: 18),
 
-                  const Padding(
+                  Padding(
 
-                    padding: EdgeInsets.symmetric(horizontal: 15),
+                    padding: const EdgeInsets.symmetric(horizontal: 15),
 
                     child: Align(
 
@@ -237,9 +238,9 @@ class _HelpSupportScreenState
 
                       child: Text(
 
-                        "Quick Help",
+                        AppText.getText("Quick Help"),
 
-                        style: TextStyle(
+                        style: const TextStyle(
 
                           fontSize: 20,
 
@@ -376,7 +377,7 @@ class _HelpSupportScreenState
 
                                   Text(
 
-                                    quickHelp[index]["title"]!,
+                                    AppText.getText(quickHelp[index]["title"]!),
 
                                     style: const TextStyle(
 
@@ -411,10 +412,10 @@ class _HelpSupportScreenState
                   /// POPULAR TOPICS TITLE
                   //////////////////////////////////////////////////////
 
-                  const Padding(
+                  Padding(
 
                     padding:
-                    EdgeInsets.symmetric(horizontal: 15),
+                    const EdgeInsets.symmetric(horizontal: 15),
 
                     child: Align(
 
@@ -422,9 +423,9 @@ class _HelpSupportScreenState
 
                       child: Text(
 
-                        "Popular Topics",
+                        AppText.getText("Popular Topics"),
 
-                        style: TextStyle(
+                        style: const TextStyle(
 
                           fontSize: 20,
 
@@ -545,7 +546,7 @@ class _HelpSupportScreenState
 
                                         Text(
 
-                                          topics[index]["title"]!,
+                                          AppText.getText(topics[index]["title"]!),
 
                                           style: const TextStyle(
 
@@ -562,7 +563,7 @@ class _HelpSupportScreenState
 
                                         Text(
 
-                                          topics[index]["subtitle"]!,
+                                          AppText.getText(topics[index]["subtitle"]!),
 
                                           style: const TextStyle(
 
@@ -662,7 +663,7 @@ class _HelpSupportScreenState
                             /// TEXT
                             //////////////////////////////////////////////////////
 
-                            const Expanded(
+                            Expanded(
 
                               child: Column(
 
@@ -676,9 +677,9 @@ class _HelpSupportScreenState
 
                                   Text(
 
-                                    "Still need help?",
+                                    AppText.getText("Still need help?"),
 
-                                    style: TextStyle(
+                                    style: const TextStyle(
 
                                       fontSize: 12,
 
@@ -689,13 +690,13 @@ class _HelpSupportScreenState
 
                                   ),
 
-                                  SizedBox(height: 2),
+                                  const SizedBox(height: 2),
 
                                   Text(
 
-                                    "Support@metersay.com",
+                                    AppText.getText("Support@metersay.com"),
 
-                                    style: TextStyle(
+                                    style: const TextStyle(
 
                                       fontSize: 8,
 
@@ -705,13 +706,13 @@ class _HelpSupportScreenState
 
                                   ),
 
-                                  SizedBox(height: 5),
+                                  const SizedBox(height: 5),
 
                                   Text(
 
-                                    "Email us",
+                                    AppText.getText("Email us"),
 
-                                    style: TextStyle(
+                                    style: const TextStyle(
 
                                       fontSize: 10,
 
@@ -772,9 +773,9 @@ class _HelpSupportScreenState
 
                                 ),
 
-                                child: const Text(
+                                child: Text(
 
-                                  "Chat with Us",
+                                  AppText.getText("Chat with Us"),
 
                                   style: TextStyle(
 

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../settings_screen.dart';
 import '../../../api_serive.dart';
+import '../../../utils/app_text.dart';
 
 class ChangePasswordScreen extends StatefulWidget {
   const ChangePasswordScreen({super.key});
@@ -76,9 +77,9 @@ class _ChangePasswordScreenState
 
                      Expanded(
                       child: Text(
-                        "Change Password",
+                        AppText.getText("Change Password"),
                         textAlign: TextAlign.center,
-                        style: TextStyle(
+                        style: const TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.w400,
                         ),
@@ -126,8 +127,8 @@ class _ChangePasswordScreenState
                           const SizedBox(height: 10),
 
                            Text(
-                            "Change Your Password",
-                            style: TextStyle(
+                            AppText.getText("Change Your Password"),
+                            style: const TextStyle(
                               fontSize: 20,
                               fontWeight: FontWeight.w400,
                             ),
@@ -146,8 +147,8 @@ class _ChangePasswordScreenState
                               children: [
 
                                  Text(
-                                  "Current Password",
-                                  style: TextStyle(
+                                  AppText.getText("Current Password"),
+                                  style: const TextStyle(
                                     fontSize: 13,
                                   ),
                                 ),
@@ -164,7 +165,7 @@ class _ChangePasswordScreenState
                                   validator: (value) {
                                     if (value == null ||
                                         value.isEmpty) {
-                                      return "Required";
+                                      return AppText.getText("Required");
                                     }
                                     return null;
                                   },
@@ -172,7 +173,7 @@ class _ChangePasswordScreenState
                                   decoration:
                                   InputDecoration(
                                     hintText:
-                                    "Enter current password",
+                                    AppText.getText("Enter current password"),
 
                                     border:
                                     OutlineInputBorder(
@@ -215,8 +216,8 @@ class _ChangePasswordScreenState
                               children: [
 
                                  Text(
-                                  "Enter New Password",
-                                  style: TextStyle(
+                                  AppText.getText("Enter New Password"),
+                                  style: const TextStyle(
                                     fontSize: 13,
                                   ),
                                 ),
@@ -233,11 +234,11 @@ class _ChangePasswordScreenState
 
                                     if (value == null ||
                                         value.isEmpty) {
-                                      return "Required";
+                                      return AppText.getText("Required");
                                     }
 
                                     if (value.length < 8) {
-                                      return "Minimum 8 characters";
+                                      return AppText.getText("Minimum 8 characters");
                                     }
 
                                     return null;
@@ -246,7 +247,7 @@ class _ChangePasswordScreenState
                                   decoration:
                                   InputDecoration(
                                     hintText:
-                                    "Enter new password",
+                                    AppText.getText("Enter new password"),
 
                                     border:
                                     OutlineInputBorder(
@@ -289,8 +290,8 @@ class _ChangePasswordScreenState
                               children: [
 
                                  Text(
-                                  "Re-Enter New Password",
-                                  style: TextStyle(
+                                  AppText.getText("Re-Enter New Password"),
+                                  style: const TextStyle(
                                     fontSize: 13,
                                   ),
                                 ),
@@ -308,13 +309,13 @@ class _ChangePasswordScreenState
 
                                     if (value == null ||
                                         value.isEmpty) {
-                                      return "Required";
+                                      return AppText.getText("Required");
                                     }
 
                                     if (value !=
                                         newPasswordController
                                             .text) {
-                                      return "Passwords do not match";
+                                      return AppText.getText("Passwords do not match");
                                     }
 
                                     return null;
@@ -323,7 +324,7 @@ class _ChangePasswordScreenState
                                   decoration:
                                   InputDecoration(
                                     hintText:
-                                    "Re-Enter new password",
+                                    AppText.getText("Re-Enter new password"),
 
                                     border:
                                     OutlineInputBorder(
@@ -374,31 +375,31 @@ class _ChangePasswordScreenState
                               ),
                             ),
 
-                            child: const Column(
+                            child: Column(
                               crossAxisAlignment:
                               CrossAxisAlignment.start,
                               children: [
 
                                 Text(
-                                  "Password must contain:",
-                                  style: TextStyle(
+                                  AppText.getText("Password must contain:"),
+                                  style: const TextStyle(
                                     fontSize: 13,
                                   ),
                                 ),
 
-                                SizedBox(height: 8),
+                                const SizedBox(height: 8),
 
                                 Text(
-                                    "✔ At least 8 characters"),
+                                    AppText.getText("✔ At least 8 characters")),
 
                                 Text(
-                                    "✔ One uppercase letter"),
+                                    AppText.getText("✔ One uppercase letter")),
 
                                 Text(
-                                    "✔ One lowercase letter"),
+                                    AppText.getText("✔ One lowercase letter")),
 
                                 Text(
-                                    "✔ One number or special character"),
+                                    AppText.getText("✔ One number or special character")),
                               ],
                             ),
                           ),
@@ -418,8 +419,8 @@ class _ChangePasswordScreenState
                                 if (!mounted) return;
                                 if (res["success"] == true) {
                                   ScaffoldMessenger.of(context).showSnackBar(
-                                    const SnackBar(
-                                      content: Text("Password updated successfully"),
+                                    SnackBar(
+                                      content: Text(AppText.getText("Password updated successfully")),
                                       backgroundColor: Colors.green,
                                     ),
                                   );
@@ -427,7 +428,7 @@ class _ChangePasswordScreenState
                                 } else {
                                   ScaffoldMessenger.of(context).showSnackBar(
                                     SnackBar(
-                                      content: Text(res["message"] ?? "Failed to update password"),
+                                      content: Text(res["message"] ?? AppText.getText("Failed to update password")),
                                       backgroundColor: Colors.red,
                                     ),
                                   );
@@ -457,9 +458,9 @@ class _ChangePasswordScreenState
                                           color: Colors.black,
                                         ),
                                       )
-                                    : const Text(
-                                        "Update Password",
-                                        style: TextStyle(
+                                    : Text(
+                                        AppText.getText("Update Password"),
+                                        style: const TextStyle(
                                           fontSize: 13,
                                         ),
                                       ),

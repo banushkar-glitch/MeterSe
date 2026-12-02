@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../utils/app_text.dart';
 
 class AccountProfileHelpScreen extends StatefulWidget {
   const AccountProfileHelpScreen({super.key});
@@ -94,15 +95,15 @@ class _AccountProfileHelpScreenState
 
                 ),
 
-                const Expanded(
+                Expanded(
 
                   child: Text(
 
-                    "Account & Profile",
+                    AppText.getText("Account & Profile"),
 
                     textAlign: TextAlign.center,
 
-                    style: TextStyle(
+                    style: const TextStyle(
 
                       fontSize: 20,
 
@@ -156,11 +157,11 @@ class _AccountProfileHelpScreenState
 
               children: [
 
-                const Text(
+                Text(
 
-                  "Account & Profile Help",
+                  AppText.getText("Account & Profile Help"),
 
-                  style: TextStyle(
+                  style: const TextStyle(
 
                     fontSize: 20,
 
@@ -172,17 +173,17 @@ class _AccountProfileHelpScreenState
 
                 const SizedBox(height: 8),
 
-                const SizedBox(
+                SizedBox(
 
                   width: 300,
 
                   child: Text(
 
-                    "Find solutions for issues related to your account and profile.",
+                    AppText.getText("Find solutions for issues related to your account and profile."),
 
                     textAlign: TextAlign.center,
 
-                    style: TextStyle(
+                    style: const TextStyle(
                       fontSize: 12,
                     ),
 
@@ -213,7 +214,7 @@ class _AccountProfileHelpScreenState
                     decoration: InputDecoration(
 
                       hintText:
-                      "Search account and profile issues.....",
+                      AppText.getText("Search account and profile issues....."),
 
                       hintStyle: const TextStyle(
                         fontSize: 11,
@@ -300,11 +301,11 @@ class _AccountProfileHelpScreenState
 
                     const SizedBox(height: 8),
 
-                const Text(
+                Text(
 
-                  "Common Account Issues",
+                  AppText.getText("Common Account Issues"),
 
-                  style: TextStyle(
+                  style: const TextStyle(
 
                     fontSize: 13,
 
@@ -374,7 +375,7 @@ class _AccountProfileHelpScreenState
 
           Text(
 
-          issues[index]["title"]!,
+          AppText.getText(issues[index]["title"]!),
 
           style: const TextStyle(
 
@@ -391,7 +392,7 @@ class _AccountProfileHelpScreenState
 
           Text(
 
-          issues[index]["subtitle"]!,
+          AppText.getText(issues[index]["subtitle"]!),
 
           style: const TextStyle(
 
@@ -497,7 +498,7 @@ class _AccountProfileHelpScreenState
 
                                     const SizedBox(width: 12),
 
-                                    const Expanded(
+                                    Expanded(
 
                                       child: Column(
 
@@ -511,9 +512,9 @@ class _AccountProfileHelpScreenState
 
                                           Text(
 
-                                            "Still need help?",
+                                            AppText.getText("Still need help?"),
 
-                                            style: TextStyle(
+                                            style: const TextStyle(
 
                                               fontSize: 12,
 
@@ -563,9 +564,9 @@ class _AccountProfileHelpScreenState
 
                                         ),
 
-                                        child: const Text(
+                                        child: Text(
 
-                                          "Chat with Us",
+                                          AppText.getText("Chat with Us"),
 
                                           style: TextStyle(
 
@@ -633,7 +634,7 @@ class _AccountProfileHelpScreenState
 
                                     const SizedBox(width: 12),
 
-                                    const Column(
+                                    Column(
 
                                       crossAxisAlignment:
                                       CrossAxisAlignment.start,
@@ -642,9 +643,9 @@ class _AccountProfileHelpScreenState
 
                                         Text(
 
-                                          "Email us",
+                                          AppText.getText("Email us"),
 
-                                          style: TextStyle(
+                                          style: const TextStyle(
 
                                             fontSize: 10,
 
@@ -655,11 +656,11 @@ class _AccountProfileHelpScreenState
 
                                         ),
 
-                                        SizedBox(height: 2),
+                                        const SizedBox(height: 2),
 
                                         Text(
 
-                                          "Support@metersay.com",
+                                          AppText.getText("Support@metersay.com"),
 
                                           style: TextStyle(
 

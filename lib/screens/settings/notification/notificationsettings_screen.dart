@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../utils/app_text.dart';
 
 class NotificationScreen extends StatefulWidget {
   const NotificationScreen({super.key});
@@ -118,15 +119,15 @@ class _NotificationScreenState extends State<NotificationScreen> {
 
                   ),
 
-                  const Expanded(
+                  Expanded(
 
                     child: Text(
 
-                      "Notifications",
+                      AppText.getText("Notifications"),
 
                       textAlign: TextAlign.center,
 
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontSize: 20,
                         fontWeight: FontWeight.w400,
                         color: Colors.black,
@@ -193,11 +194,11 @@ class _NotificationScreenState extends State<NotificationScreen> {
 
                             onTap: markAllRead,
 
-                            child: const Text(
+                            child: Text(
 
-                              "Mark all as read",
+                              AppText.getText("Mark all as read"),
 
-                              style: TextStyle(
+                              style: const TextStyle(
                                 fontSize: 12,
                                 color: Color(0xFFF2D564),
                                 fontWeight: FontWeight.w500,
@@ -316,7 +317,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
 
                       Text(
 
-                        item.title,
+                        AppText.getText(item.title),
 
                         style: const TextStyle(
                           fontSize: 12,
@@ -330,7 +331,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
 
                       Text(
 
-                        item.message,
+                        AppText.getText(item.message),
 
                         style: const TextStyle(
                           fontSize: 12,
@@ -354,7 +355,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
 
                     Text(
 
-                      item.time,
+                      AppText.getText(item.time),
 
                       style: const TextStyle(
                         fontSize: 12,
@@ -454,7 +455,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
           /// TEXT
           //////////////////////////////////////////////////
 
-          const Expanded(
+          Expanded(
 
             child: Column(
 
@@ -465,22 +466,22 @@ class _NotificationScreenState extends State<NotificationScreen> {
 
                 Text(
 
-                  "Enable Push Notifications",
+                  AppText.getText("Enable Push Notifications"),
 
-                  style: TextStyle(
+                  style: const TextStyle(
                     fontSize: 10,
                     fontWeight: FontWeight.w500,
                   ),
 
                 ),
 
-                SizedBox(height: 2),
+                const SizedBox(height: 2),
 
                 Text(
 
-                  "Get real-time updates and never\nmiss important alerts",
+                  AppText.getText("Get real-time updates and never\nmiss important alerts"),
 
-                  style: TextStyle(
+                  style: const TextStyle(
                     fontSize: 9,
                     color: Colors.black54,
                     height: 1.2,
@@ -529,9 +530,9 @@ class _NotificationScreenState extends State<NotificationScreen> {
 
               ),
 
-              child: const Text(
+              child: Text(
 
-                "Update Now",
+                AppText.getText("Update Now"),
 
                 style: TextStyle(
                   fontSize: 9,

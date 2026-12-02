@@ -38,6 +38,19 @@ public class DriverAuthController {
     @Autowired
     private JwtUtils jwtUtils;
 
+    private String normalizeLanguage(String raw) {
+        if (raw == null || raw.trim().isEmpty()) return "ENGLISH";
+        String val = raw.trim();
+        String lower = val.toLowerCase();
+        if ("hi".equals(lower) || "hindi".equals(lower) || "हिंदी".equals(val) || "हिन्दी".equals(val)) {
+            return "हिंदी";
+        }
+        if ("mr".equals(lower) || "marathi".equals(lower) || "मराठी".equals(val)) {
+            return "मराठी";
+        }
+        return "ENGLISH";
+    }
+
     // ✅ Register Driver
     @PostMapping("/register")
     public ResponseEntity<?> registerDriver(@RequestBody DriverRegisterRequest req) {
@@ -54,11 +67,15 @@ public class DriverAuthController {
                 driver = existingDriverOpt.get();
                 driver.setName(req.getName().trim());
                 driver.setPassword(passwordEncoder.encode(req.getPassword()));
+                if (req.getLanguage() != null && !req.getLanguage().trim().isEmpty()) {
+                    driver.setLanguage(normalizeLanguage(req.getLanguage()));
+                }
             } else {
                 driver = new Driver();
                 driver.setName(req.getName().trim());
                 driver.setPhone(phone);
                 driver.setPassword(passwordEncoder.encode(req.getPassword()));
+                driver.setLanguage(normalizeLanguage(req.getLanguage()));
             }
 
             Driver saved = driverRepository.save(driver);
@@ -151,11 +168,13 @@ public class DriverAuthController {
             driverData.put("phone", driver.getPhone());
             driverData.put("has_documents", hasDocuments);
             driverData.put("is_details_completed", isDetailsCompleted);
+            driverData.put("language", normalizeLanguage(driver.getLanguage()));
 
             Map<String, Object> response = new HashMap<>();
             response.put("success", true);
             response.put("message", "Login successful");
             response.put("token", token);
+            response.put("language", normalizeLanguage(driver.getLanguage()));
             response.put("data", driverData);
 
             return ResponseEntity.ok(response);

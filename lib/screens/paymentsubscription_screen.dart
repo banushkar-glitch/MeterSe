@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'subscription_screen.dart';
+import '../utils/app_text.dart';
 class PaymentsScreen extends StatelessWidget {
   const PaymentsScreen({super.key});
 
@@ -49,7 +50,7 @@ class PaymentsScreen extends StatelessWidget {
                     ),
 
                     Text(
-                      "Payments",
+                      AppText.getText("Payments"),
 
                       style: TextStyle(
                         fontSize: size.width * 0.05,
@@ -88,7 +89,7 @@ class PaymentsScreen extends StatelessWidget {
 
                 /// 🔹 TITLE
                 Text(
-                  "Manage Your Payments",
+                  AppText.getText("Manage Your Payments"),
 
                   textAlign: TextAlign.center,
 
@@ -102,7 +103,7 @@ class PaymentsScreen extends StatelessWidget {
 
                 /// 🔹 SUBTITLE
                 Text(
-                  "View payment methods and transaction history.",
+                  AppText.getText("View payment methods and transaction history."),
 
                   textAlign: TextAlign.center,
 
@@ -119,7 +120,7 @@ class PaymentsScreen extends StatelessWidget {
                   alignment: Alignment.centerLeft,
 
                   child: Text(
-                    "Payment Methods",
+                    AppText.getText("Payment Methods"),
 
                     style: TextStyle(
                       fontSize: size.width * 0.028,
@@ -180,7 +181,7 @@ class PaymentsScreen extends StatelessWidget {
                   alignment: Alignment.centerLeft,
 
                   child: Text(
-                    "Recent Transactions",
+                    AppText.getText("Recent Transactions"),
 
                     style: TextStyle(
                       fontSize: size.width * 0.028,
@@ -272,7 +273,7 @@ class PaymentsScreen extends StatelessWidget {
                           children: [
 
                             Text(
-                              "Secure Payments",
+                              AppText.getText("Secure Payments"),
 
                               style: TextStyle(
                                 fontSize:
@@ -287,7 +288,7 @@ class PaymentsScreen extends StatelessWidget {
                                 size.height * 0.002),
 
                             Text(
-                              "Your payments are encrypted and secured with top-level security.",
+                              AppText.getText("Your payments are encrypted and secured with top-level security."),
 
                               style: TextStyle(
                                 fontSize:
@@ -326,7 +327,7 @@ class PaymentsScreen extends StatelessWidget {
                         ),
 
                         child: Text(
-                          "Learn More",
+                          AppText.getText("Learn More"),
 
                           style: TextStyle(
                             fontSize:
@@ -391,7 +392,7 @@ class PaymentMethodTile extends StatelessWidget {
 
                 Expanded(
                   child: Text(
-                    title,
+                    AppText.getText(title),
 
                     style: TextStyle(
                       fontSize: size.width * 0.028,
@@ -448,7 +449,7 @@ class TransactionTile extends StatelessWidget {
             children: [
 
               Text(
-                title,
+                AppText.getText(title),
 
                 style: TextStyle(
                   fontSize: size.width * 0.026,
@@ -459,7 +460,7 @@ class TransactionTile extends StatelessWidget {
               SizedBox(height: size.height * 0.003),
 
               Text(
-                time,
+                AppText.getText(time),
 
                 style: TextStyle(
                   fontSize: size.width * 0.022,

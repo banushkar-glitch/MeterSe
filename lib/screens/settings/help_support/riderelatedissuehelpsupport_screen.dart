@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../utils/app_text.dart';
 
 class RideIssuesScreen extends StatefulWidget {
   const RideIssuesScreen({super.key});
@@ -100,15 +101,15 @@ class _RideIssuesScreenState
 
                   ),
 
-                  const Expanded(
+                  Expanded(
 
                     child: Text(
 
-                      "Ride Related Issues",
+                      AppText.getText("Ride Related Issues"),
 
                       textAlign: TextAlign.center,
 
-                      style: TextStyle(
+                      style: const TextStyle(
 
                         fontSize: 20,
 
@@ -162,11 +163,11 @@ class _RideIssuesScreenState
 
                 children: [
 
-                  const Text(
+                  Text(
 
-                    "Facing issue with a trip?",
+                    AppText.getText("Facing issue with a trip?"),
 
-                    style: TextStyle(
+                    style: const TextStyle(
 
                       fontSize: 20,
 
@@ -178,17 +179,17 @@ class _RideIssuesScreenState
 
                   const SizedBox(height: 8),
 
-                  const SizedBox(
+                  SizedBox(
 
                     width: 300,
 
                     child: Text(
 
-                      "We're here to help you with any ride related issues.",
+                      AppText.getText("We're here to help you with any ride related issues."),
 
                       textAlign: TextAlign.center,
 
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontSize: 12,
                       ),
 
@@ -219,7 +220,7 @@ class _RideIssuesScreenState
                       decoration: InputDecoration(
 
                         hintText:
-                        "Search payment issues....",
+                        AppText.getText("Search payment issues...."),
 
                         hintStyle: const TextStyle(
                           fontSize: 11,
@@ -306,11 +307,11 @@ class _RideIssuesScreenState
 
                     const SizedBox(height: 8),
 
-                    const Text(
+                    Text(
 
-                      "Common Ride Issues",
+                      AppText.getText("Common Ride Issues"),
 
-                      style: TextStyle(
+                      style: const TextStyle(
 
                         fontSize: 13,
 
@@ -380,7 +381,7 @@ class _RideIssuesScreenState
 
                                       Text(
 
-                                        issues[index]["title"]!,
+                                        AppText.getText(issues[index]["title"]!),
 
                                         style: const TextStyle(
 
@@ -397,7 +398,7 @@ class _RideIssuesScreenState
 
                                       Text(
 
-                                        issues[index]["subtitle"]!,
+                                        AppText.getText(issues[index]["subtitle"]!),
 
                                         style: const TextStyle(
 
@@ -503,7 +504,7 @@ class _RideIssuesScreenState
 
                                   const SizedBox(width: 12),
 
-                                  const Expanded(
+                                  Expanded(
 
                                     child: Column(
 
@@ -517,9 +518,9 @@ class _RideIssuesScreenState
 
                                         Text(
 
-                                          "Still need help?",
+                                          AppText.getText("Still need help?"),
 
-                                          style: TextStyle(
+                                          style: const TextStyle(
 
                                             fontSize: 12,
 
@@ -569,9 +570,9 @@ class _RideIssuesScreenState
 
                                       ),
 
-                                      child: const Text(
+                                      child: Text(
 
-                                        "Chat with Us",
+                                        AppText.getText("Chat with Us"),
 
                                         style: TextStyle(
 
@@ -639,7 +640,7 @@ class _RideIssuesScreenState
 
                                   const SizedBox(width: 12),
 
-                                  const Column(
+                                  Column(
 
                                     crossAxisAlignment:
                                     CrossAxisAlignment.start,
@@ -648,9 +649,9 @@ class _RideIssuesScreenState
 
                                       Text(
 
-                                        "Email us",
+                                        AppText.getText("Email us"),
 
-                                        style: TextStyle(
+                                        style: const TextStyle(
 
                                           fontSize: 10,
 
@@ -661,11 +662,11 @@ class _RideIssuesScreenState
 
                                       ),
 
-                                      SizedBox(height: 2),
+                                      const SizedBox(height: 2),
 
                                       Text(
 
-                                        "Support@metersay.com",
+                                        AppText.getText("Support@metersay.com"),
 
                                         style: TextStyle(
 

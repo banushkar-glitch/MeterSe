@@ -44,7 +44,7 @@ class _SubscriptionScreenState
 
         child: Center(
           child: Text(
-            title,
+            AppText.getText(title),
             style: const TextStyle(
               fontSize: 16,
               color: Color(0xFF1E1E1E),

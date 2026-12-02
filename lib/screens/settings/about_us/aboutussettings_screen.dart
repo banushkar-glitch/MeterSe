@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../utils/app_text.dart';
 
 class AboutUsScreen extends StatefulWidget {
   const AboutUsScreen({super.key});
@@ -60,7 +61,7 @@ class _AboutUsScreenState extends State<AboutUsScreen> {
 
                    Expanded(
 
-                    child: Text("About us!",
+                    child: Text(AppText.getText("About us!"),
 
                       textAlign: TextAlign.center,
 
@@ -127,7 +128,7 @@ class _AboutUsScreenState extends State<AboutUsScreen> {
             /// POWERED TEXT (FIXED)
             //////////////////////////////////////////////////////
 
-             Text("Driven by Trust. Powered by Technology.",
+             Text(AppText.getText("Driven by Trust. Powered by Technology."),
 
               style: TextStyle(
                 fontSize: 18,
@@ -287,7 +288,7 @@ class _AboutUsScreenState extends State<AboutUsScreen> {
 
           Text(
 
-            title,
+            AppText.getText(title),
 
             style: const TextStyle(
 
@@ -305,7 +306,7 @@ class _AboutUsScreenState extends State<AboutUsScreen> {
 
           Text(
 
-            description,
+            AppText.getText(description),
 
             style: const TextStyle(
 

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../subscription_screen.dart';
 import '../../widgets/headerfooter_layout.dart';
+import '../../utils/app_text.dart';
 class WelcomeScreen extends StatefulWidget {
   const WelcomeScreen({super.key});
 
@@ -14,7 +15,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
   Widget build(BuildContext context) {
 
     return HeaderFooter(
-      title: "Welcome To METERSAY!",
+      title: AppText.getText("Welcome To METERSAY!"),
 
       onBack: () {
         Navigator.pop(context);
@@ -43,7 +44,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
               ),
               child:  Center(
                 child: Text(
-                  "Continue",
+                  AppText.getText("Continue"),
                   style: TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.w400,
@@ -84,14 +85,16 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                               right: 16,
                             ),
                             child: Text(
-                              "Namaste and Welcome! 🙏\n"
-                                  "Thank you for joining us. You are\n"
-                                  "the heartbeat of the city's daily\n"
-                                  "commute. With your profile\n"
-                                  "now active, finding local\n"
-                                  "passengers just got easier. Start\n"
-                                  "driving, keep the meter running,\n"
-                                  "and let's grow together!",
+                              AppText.getText(
+                                "Namaste and Welcome! 🙏\n"
+                                    "Thank you for joining us. You are\n"
+                                    "the heartbeat of the city's daily\n"
+                                    "commute. With your profile\n"
+                                    "now active, finding local\n"
+                                    "passengers just got easier. Start\n"
+                                    "driving, keep the meter running,\n"
+                                    "and let's grow together!",
+                              ),
                               style: TextStyle(
                                 fontFamily: 'Geologica',
                                 fontSize: 28,

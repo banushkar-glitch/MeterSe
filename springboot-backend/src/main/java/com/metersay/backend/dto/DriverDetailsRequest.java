@@ -39,6 +39,8 @@ public class DriverDetailsRequest {
     @JsonProperty("is_terms_accepted")
     private Boolean isTermsAccepted = false;
 
+    private String language;
+
     public DriverDetailsRequest() {}
 
     public String getDateOfBirth() {
@@ -119,4 +121,7 @@ public class DriverDetailsRequest {
             this.isTermsAccepted = false;
         }
     }
+
+    public String getLanguage() { return language; }
+    public void setLanguage(String language) { this.language = language; }
 }

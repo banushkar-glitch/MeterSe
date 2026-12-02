@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'resetforgotpass_screen.dart';
 import 'login_screen.dart';
+import '../utils/app_text.dart';
 class ForgotPasswordScreen extends StatefulWidget {
   const ForgotPasswordScreen({super.key});
 
@@ -69,7 +70,7 @@ class _ForgotPasswordScreenState
                     ),
                   ),
                   Text(
-                    "Forgot Password",
+                    AppText.getText("Forgot Password"),
                     style: TextStyle(
                       fontSize: 20,
                       fontWeight: FontWeight.w600,
@@ -87,9 +88,9 @@ class _ForgotPasswordScreenState
 
               /// 🔹 TOP ICON
               Column(
-                children: const [
+                children: [
 
-                  CircleAvatar(
+                  const CircleAvatar(
                     radius: 42,
                     backgroundColor: Colors.white,
                     child: Icon(
@@ -99,21 +100,21 @@ class _ForgotPasswordScreenState
                     ),
                   ),
 
-                  SizedBox(height: 10),
+                  const SizedBox(height: 10),
 
                   Text(
-                    "Forgot your password?",
-                    style: TextStyle(
+                    AppText.getText("Forgot your password?"),
+                    style: const TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
 
-                  SizedBox(height: 5),
+                  const SizedBox(height: 5),
 
                   Text(
-                    "Enter your register phone number",
-                    style: TextStyle(
+                    AppText.getText("Enter your register phone number"),
+                    style: const TextStyle(
                       fontSize: 13,
                     ),
                   ),
@@ -144,9 +145,9 @@ class _ForgotPasswordScreenState
                     children: [
 
                       /// RESET VIA
-                      const Text(
-                        "Reset via",
-                        style: TextStyle(
+                      Text(
+                        AppText.getText("Reset via"),
+                        style: const TextStyle(
                           fontSize: 15,
                         ),
                       ),
@@ -157,9 +158,9 @@ class _ForgotPasswordScreenState
 
                       /// PHONE OPTION
                       Row(
-                        children: const [
+                        children: [
 
-                          CircleAvatar(
+                          const CircleAvatar(
                             radius: 28,
                             backgroundColor:
                             Colors.white,
@@ -170,11 +171,11 @@ class _ForgotPasswordScreenState
                             ),
                           ),
 
-                          SizedBox(width: 20),
+                          const SizedBox(width: 20),
 
                           Text(
-                            "Phone Number",
-                            style: TextStyle(
+                            AppText.getText("Phone Number"),
+                            style: const TextStyle(
                               fontSize: 20,
                               fontWeight:
                               FontWeight.w500,
@@ -196,9 +197,9 @@ class _ForgotPasswordScreenState
                       ),
 
                       /// PHONE LABEL
-                      const Text(
-                        "Phone Number",
-                        style: TextStyle(
+                      Text(
+                        AppText.getText("Phone Number"),
+                        style: const TextStyle(
                           fontSize: 16,
                           fontWeight:
                           FontWeight.w500,
@@ -273,13 +274,13 @@ class _ForgotPasswordScreenState
                                 TextInputType.phone,
 
                                 decoration:
-                                const InputDecoration(
+                                InputDecoration(
                                   hintText:
-                                  "Enter phone number",
+                                  AppText.getText("Enter phone number"),
                                   border:
                                   InputBorder.none,
                                   contentPadding:
-                                  EdgeInsets.symmetric(
+                                  const EdgeInsets.symmetric(
                                     horizontal: 15,
                                   ),
                                 ),
@@ -301,9 +302,9 @@ class _ForgotPasswordScreenState
 
                         children: [
 
-                          const Text(
-                            "Enter OTP",
-                            style: TextStyle(
+                          Text(
+                            AppText.getText("Enter OTP"),
+                            style: const TextStyle(
                               fontSize: 16,
                               fontWeight:
                               FontWeight.w500,
@@ -317,9 +318,9 @@ class _ForgotPasswordScreenState
 
                             },
 
-                            child: const Text(
-                              "Send OTP",
-                              style: TextStyle(
+                            child: Text(
+                              AppText.getText("Send OTP"),
+                              style: const TextStyle(
                                 fontSize: 16,
                                 fontWeight:
                                 FontWeight.w600,
@@ -424,9 +425,9 @@ class _ForgotPasswordScreenState
                     ),
                   ),
 
-                  child: const Text(
-                    "Verify OTP",
-                    style: TextStyle(
+                  child: Text(
+                    AppText.getText("Verify OTP"),
+                    style: const TextStyle(
                       fontSize: 18,
                       color: Colors.white,
                     ),
