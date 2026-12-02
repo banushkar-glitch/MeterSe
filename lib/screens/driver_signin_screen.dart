@@ -41,6 +41,7 @@ class _DriverSigninScreenState extends State<DriverSigninScreen> {
           "name": nameController.text.trim(),
           "phone": phoneController.text.trim(),
           "password": passwordController.text.trim(),
+          "language": AppText.selectedLanguage,
         }),
       );
 
@@ -81,9 +82,9 @@ class _DriverSigninScreenState extends State<DriverSigninScreen> {
       } else {
         try {
           final errData = jsonDecode(response.body);
-          errorMessage = errData["message"] ?? errData["error"] ?? "Registration failed";
+          errorMessage = errData["message"] ?? errData["error"] ?? AppText.getText("Registration failed");
         } catch (_) {
-          errorMessage = "Registration failed (${response.statusCode})";
+          errorMessage = "${AppText.getText("Registration failed")} (${response.statusCode})";
         }
         setState(() {
           isLoading = false;
@@ -194,8 +195,8 @@ class _DriverSigninScreenState extends State<DriverSigninScreen> {
                     phoneController.text.trim().isEmpty ||
                     passwordController.text.trim().isEmpty) {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text("Please fill all fields"),
+                    SnackBar(
+                      content: Text(AppText.getText("Please fill all fields")),
                     ),
                   );
                   return;
@@ -219,7 +220,7 @@ class _DriverSigninScreenState extends State<DriverSigninScreen> {
                       content: Text(
                         errorMessage.isNotEmpty
                             ? errorMessage
-                            : "Registration failed. Please try again.",
+                            : AppText.getText("Registration failed. Please try again."),
                       ),
                     ),
                   );

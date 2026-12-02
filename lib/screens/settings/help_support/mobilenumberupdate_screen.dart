@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../utils/app_text.dart';
 
 class NumberUpdate extends StatefulWidget {
   const NumberUpdate({super.key});
@@ -94,15 +95,15 @@ class _NumberUpdateState
 
                   ),
 
-                  const Expanded(
+                  Expanded(
 
                     child: Text(
 
-                      "Mobile Number Update",
+                      AppText.getText("Mobile Number Update"),
 
                       textAlign: TextAlign.center,
 
-                      style: TextStyle(
+                      style: const TextStyle(
 
                         fontSize: 20,
 
@@ -156,11 +157,11 @@ class _NumberUpdateState
 
                 children: [
 
-                  const Text(
+                  Text(
 
-                    "Need to update your mobile number?",
+                    AppText.getText("Need to update your mobile number?"),
 
-                    style: TextStyle(
+                    style: const TextStyle(
 
                       fontSize: 20,
 
@@ -172,17 +173,17 @@ class _NumberUpdateState
 
                   const SizedBox(height: 8),
 
-                  const SizedBox(
+                  SizedBox(
 
                     width: 300,
 
                     child: Text(
 
-                      "Follow the steps below to update your registered mobile number.",
+                      AppText.getText("Follow the steps below to update your registered mobile number."),
 
                       textAlign: TextAlign.center,
 
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontSize: 12,
                       ),
 
@@ -213,7 +214,7 @@ class _NumberUpdateState
                       decoration: InputDecoration(
 
                         hintText:
-                        "Search mobile number update...",
+                        AppText.getText("Search mobile number update..."),
 
                         hintStyle: const TextStyle(
                           fontSize: 11,
@@ -300,11 +301,11 @@ class _NumberUpdateState
 
                     const SizedBox(height: 8),
 
-                    const Text(
+                    Text(
 
-                      "How to Update Your Mobile Number",
+                      AppText.getText("How to Update Your Mobile Number"),
 
-                      style: TextStyle(
+                      style: const TextStyle(
 
                         fontSize: 13,
 
@@ -374,7 +375,7 @@ class _NumberUpdateState
 
                                       Text(
 
-                                        issues[index]["title"]!,
+                                        AppText.getText(issues[index]["title"]!),
 
                                         style: const TextStyle(
 
@@ -391,7 +392,7 @@ class _NumberUpdateState
 
                                       Text(
 
-                                        issues[index]["subtitle"]!,
+                                        AppText.getText(issues[index]["subtitle"]!),
 
                                         style: const TextStyle(
 
@@ -497,7 +498,7 @@ class _NumberUpdateState
 
                                   const SizedBox(width: 12),
 
-                                  const Expanded(
+                                  Expanded(
 
                                     child: Column(
 
@@ -511,9 +512,9 @@ class _NumberUpdateState
 
                                         Text(
 
-                                          "Still need help?",
+                                          AppText.getText("Still need help?"),
 
-                                          style: TextStyle(
+                                          style: const TextStyle(
 
                                             fontSize: 12,
 
@@ -563,9 +564,9 @@ class _NumberUpdateState
 
                                       ),
 
-                                      child: const Text(
+                                      child: Text(
 
-                                        "Chat with Us",
+                                        AppText.getText("Chat with Us"),
 
                                         style: TextStyle(
 
@@ -633,7 +634,7 @@ class _NumberUpdateState
 
                                   const SizedBox(width: 12),
 
-                                  const Column(
+                                  Column(
 
                                     crossAxisAlignment:
                                     CrossAxisAlignment.start,
@@ -642,9 +643,9 @@ class _NumberUpdateState
 
                                       Text(
 
-                                        "Email us",
+                                        AppText.getText("Email us"),
 
-                                        style: TextStyle(
+                                        style: const TextStyle(
 
                                           fontSize: 10,
 
@@ -655,11 +656,11 @@ class _NumberUpdateState
 
                                       ),
 
-                                      SizedBox(height: 2),
+                                      const SizedBox(height: 2),
 
                                       Text(
 
-                                        "Support@metersay.com",
+                                        AppText.getText("Support@metersay.com"),
 
                                         style: TextStyle(
 

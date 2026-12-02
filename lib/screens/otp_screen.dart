@@ -99,9 +99,9 @@ class _OTPScreenState extends State<OTPScreen> {
 
                   ScaffoldMessenger.of(context).showSnackBar(
 
-                    const SnackBar(
+                    SnackBar(
 
-                      content: Text("Invalid OTP"),
+                      content: Text(AppText.getText("Invalid OTP")),
 
                     ),
 

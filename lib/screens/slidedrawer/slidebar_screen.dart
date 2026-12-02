@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../api_serive.dart';
+import '../../utils/app_text.dart';
 import '../profile_screen.dart';
 import '../settings/settings_screen.dart';
 import '../settings/logout/logoutsettings_screen.dart';
@@ -52,11 +53,11 @@ class _DrawerMenuState extends State<DrawerMenu> {
               color: Color(0xFFE3C65A),
             ),
             accountName: Text(
-              driverName,
+              driverName == "Driver" ? AppText.getText("Driver") : driverName,
               style: const TextStyle(fontWeight: FontWeight.bold),
             ),
             accountEmail: Text(
-              driverPhone.isNotEmpty ? driverPhone : "MeterSay Driver",
+              driverPhone.isNotEmpty ? driverPhone : AppText.getText("MeterSay Driver"),
             ),
             currentAccountPicture: const CircleAvatar(
               backgroundColor: Colors.white,
@@ -65,7 +66,7 @@ class _DrawerMenuState extends State<DrawerMenu> {
           ),
           ListTile(
             leading: const Icon(Icons.person),
-            title: const Text("My Profile"),
+            title: Text(AppText.getText("My Profile")),
             onTap: () {
               Navigator.pop(context);
               Navigator.push(
@@ -78,7 +79,7 @@ class _DrawerMenuState extends State<DrawerMenu> {
           ),
           ListTile(
             leading: const Icon(Icons.history),
-            title: const Text("My Trips"),
+            title: Text(AppText.getText("My Trips")),
             onTap: () {
               Navigator.pop(context);
               Navigator.push(
@@ -91,14 +92,14 @@ class _DrawerMenuState extends State<DrawerMenu> {
           ),
           ListTile(
             leading: const Icon(Icons.dashboard),
-            title: const Text("Driver Dashboard"),
+            title: Text(AppText.getText("Driver Dashboard")),
             onTap: () {
               Navigator.pop(context);
             },
           ),
           ListTile(
             leading: const Icon(Icons.settings),
-            title: const Text("Settings"),
+            title: Text(AppText.getText("Settings")),
             onTap: () {
               Navigator.pop(context);
               Navigator.push(
@@ -115,9 +116,9 @@ class _DrawerMenuState extends State<DrawerMenu> {
               Icons.logout,
               color: Colors.red,
             ),
-            title: const Text(
-              "Logout",
-              style: TextStyle(color: Colors.red),
+            title: Text(
+              AppText.getText("Logout"),
+              style: const TextStyle(color: Colors.red),
             ),
             onTap: () {
               Navigator.pop(context);

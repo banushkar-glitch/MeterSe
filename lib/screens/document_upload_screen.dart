@@ -232,9 +232,9 @@ class _DocumentUploadScreenState extends State<DocumentUploadScreen> {
     if (images.length != 2) {
 
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
+        SnackBar(
           content: Text(
-            "Please select exactly 2 images (Front & Back).",
+            AppText.getText("Please select exactly 2 images (Front & Back)."),
           ),
         ),
       );
@@ -252,9 +252,9 @@ class _DocumentUploadScreenState extends State<DocumentUploadScreen> {
     });
 
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
+      SnackBar(
         content: Text(
-          "Driving License uploaded successfully.",
+          AppText.getText("Driving License uploaded successfully."),
         ),
       ),
     );
@@ -275,9 +275,9 @@ class _DocumentUploadScreenState extends State<DocumentUploadScreen> {
     if (images.length != 2) {
 
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
+        SnackBar(
           content: Text(
-            "Please select exactly 2 images (RC & Vehicle Photo).",
+            AppText.getText("Please select exactly 2 images (RC & Vehicle Photo)."),
           ),
         ),
       );
@@ -295,9 +295,9 @@ class _DocumentUploadScreenState extends State<DocumentUploadScreen> {
     });
 
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
+      SnackBar(
         content: Text(
-          "Vehicle RC uploaded successfully.",
+          AppText.getText("Vehicle RC uploaded successfully."),
         ),
       ),
     );
@@ -319,9 +319,9 @@ class _DocumentUploadScreenState extends State<DocumentUploadScreen> {
     if (images.length != 2) {
 
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
+        SnackBar(
           content: Text(
-            "Please select exactly 2 images (Aadhaar Front & Back).",
+            AppText.getText("Please select exactly 2 images (Aadhaar Front & Back)."),
           ),
         ),
       );
@@ -339,9 +339,9 @@ class _DocumentUploadScreenState extends State<DocumentUploadScreen> {
     });
 
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
+      SnackBar(
         content: Text(
-          "Aadhaar Card uploaded successfully.",
+          AppText.getText("Aadhaar Card uploaded successfully."),
         ),
       ),
     );
@@ -367,9 +367,9 @@ class _DocumentUploadScreenState extends State<DocumentUploadScreen> {
     });
 
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
+      SnackBar(
         content: Text(
-          "Profile Photo uploaded successfully.",
+          AppText.getText("Profile Photo uploaded successfully."),
         ),
       ),
     );
@@ -391,9 +391,9 @@ class _DocumentUploadScreenState extends State<DocumentUploadScreen> {
         selfiePhoto == null) {
 
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
+        SnackBar(
           content: Text(
-            "Please upload all required documents.",
+            AppText.getText("Please upload all required documents."),
           ),
         ),
       );
@@ -419,8 +419,8 @@ class _DocumentUploadScreenState extends State<DocumentUploadScreen> {
       if (token == null) {
 
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text("Login expired. Please login again."),
+          SnackBar(
+            content: Text(AppText.getText("Login expired. Please login again.")),
           ),
         );
 
@@ -509,9 +509,9 @@ class _DocumentUploadScreenState extends State<DocumentUploadScreen> {
           response.statusCode == 201) {
 
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
+          SnackBar(
             content: Text(
-              "Documents uploaded successfully.",
+              AppText.getText("Documents uploaded successfully."),
             ),
           ),
         );
@@ -523,7 +523,7 @@ class _DocumentUploadScreenState extends State<DocumentUploadScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-              "Upload Failed : ${response.statusCode}",
+              "${AppText.getText("Upload Failed")} : ${response.statusCode}",
             ),
           ),
         );

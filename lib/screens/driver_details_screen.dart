@@ -49,7 +49,7 @@ class _DriverDetailsScreenState
   Widget build(BuildContext context) {
 
     return HeaderFooter(
-      title: "Personal Details",
+      title: AppText.getText("Personal Details"),
 
       footer: GestureDetector(
         onTap: () async {
@@ -276,7 +276,7 @@ class _DriverDetailsScreenState
 
                                 value: type,
 
-                                child: Text(type),
+                                child: Text(AppText.getText(type)),
 
                               );
 
@@ -699,8 +699,8 @@ class _DriverDetailsScreenState
     if (selectedDate == null) {
 
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text("Please select Date of Birth."),
+        SnackBar(
+          content: Text(AppText.getText("Please select Date of Birth.")),
         ),
       );
 
@@ -710,8 +710,8 @@ class _DriverDetailsScreenState
     if (batchNumberController.text.trim().isEmpty) {
 
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text("Please enter Batch Number."),
+        SnackBar(
+          content: Text(AppText.getText("Please enter Batch Number.")),
         ),
       );
 
@@ -721,8 +721,8 @@ class _DriverDetailsScreenState
     if (vehicleTypeController.text.trim().isEmpty) {
 
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text("Please select Vehicle Type."),
+        SnackBar(
+          content: Text(AppText.getText("Please select Vehicle Type.")),
         ),
       );
 
@@ -732,8 +732,8 @@ class _DriverDetailsScreenState
     if (vehicleNumberController.text.trim().isEmpty) {
 
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text("Please enter Vehicle Number."),
+        SnackBar(
+          content: Text(AppText.getText("Please enter Vehicle Number.")),
         ),
       );
 
@@ -743,8 +743,8 @@ class _DriverDetailsScreenState
     if (selectedGender == null) {
 
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text("Please select Gender."),
+        SnackBar(
+          content: Text(AppText.getText("Please select Gender.")),
         ),
       );
 
@@ -754,8 +754,8 @@ class _DriverDetailsScreenState
     if (criminalRecord == null) {
 
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text("Please select Criminal Record."),
+        SnackBar(
+          content: Text(AppText.getText("Please select Criminal Record.")),
         ),
       );
 
@@ -765,9 +765,9 @@ class _DriverDetailsScreenState
     if (!isTermsAccepted) {
 
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
+        SnackBar(
           content: Text(
-            "Please accept Terms & Conditions.",
+            AppText.getText("Please accept Terms & Conditions."),
           ),
         ),
       );
@@ -793,8 +793,8 @@ class _DriverDetailsScreenState
       if (token == null) {
 
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text("Login expired. Please login again."),
+          SnackBar(
+            content: Text(AppText.getText("Login expired. Please login again.")),
           ),
         );
 
@@ -850,9 +850,9 @@ class _DriverDetailsScreenState
       if (response.statusCode == 200) {
 
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
+          SnackBar(
             content: Text(
-              "Personal details updated successfully.",
+              AppText.getText("Personal details updated successfully."),
             ),
           ),
         );
@@ -864,7 +864,7 @@ class _DriverDetailsScreenState
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-              "Update Failed : ${response.body}",
+              "${AppText.getText("Update Failed")} : ${response.body}",
             ),
           ),
         );

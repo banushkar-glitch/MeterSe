@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../utils/app_text.dart';
 
 class ChatSupportScreen extends StatefulWidget {
   const ChatSupportScreen({super.key});
@@ -27,9 +28,9 @@ class _ChatSupportScreenState extends State<ChatSupportScreen> {
         backgroundColor: const Color(0xFFE8CC5A),
         elevation: 0,
         centerTitle: true,
-        title: const Text(
-          "Support Chat",
-          style: TextStyle(
+        title: Text(
+          AppText.getText("Support Chat"),
+          style: const TextStyle(
             color: Colors.black,
             fontWeight: FontWeight.w600,
           ),
@@ -69,9 +70,9 @@ class _ChatSupportScreenState extends State<ChatSupportScreen> {
 
           const SizedBox(height: 15),
 
-          const Text(
-            "Welcome to Metersay Support",
-            style: TextStyle(
+          Text(
+            AppText.getText("Welcome to Metersay Support"),
+            style: const TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.bold,
             ),
@@ -79,9 +80,9 @@ class _ChatSupportScreenState extends State<ChatSupportScreen> {
 
           const SizedBox(height: 8),
 
-          const Text(
-            "How can we help you today?",
-            style: TextStyle(
+          Text(
+            AppText.getText("How can we help you today?"),
+            style: const TextStyle(
               fontSize: 14,
               color: Colors.black54,
             ),
@@ -109,7 +110,7 @@ class _ChatSupportScreenState extends State<ChatSupportScreen> {
                         borderRadius: BorderRadius.circular(20),
                       ),
                     ),
-                    child: Text(quickOptions[index]),
+                    child: Text(AppText.getText(quickOptions[index])),
                   ),
                 );
               },
@@ -127,27 +128,27 @@ class _ChatSupportScreenState extends State<ChatSupportScreen> {
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(18),
                 ),
-                child: const Center(
+                child: Center(
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(
+                      const Icon(
                         Icons.chat_bubble_outline,
                         size: 50,
                         color: Colors.grey,
                       ),
-                      SizedBox(height: 15),
+                      const SizedBox(height: 15),
                       Text(
-                        "Start a conversation",
-                        style: TextStyle(
+                        AppText.getText("Start a conversation"),
+                        style: const TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
-                      SizedBox(height: 8),
+                      const SizedBox(height: 8),
                       Text(
-                        "Our support team is available 24/7",
-                        style: TextStyle(
+                        AppText.getText("Our support team is available 24/7"),
+                        style: const TextStyle(
                           color: Colors.grey,
                         ),
                       ),
@@ -180,7 +181,7 @@ class _ChatSupportScreenState extends State<ChatSupportScreen> {
                       controller: _messageController,
                       textInputAction: TextInputAction.send,
                       decoration: InputDecoration(
-                        hintText: "Type your message...",
+                        hintText: AppText.getText("Type your message..."),
                         filled: true,
                         fillColor: const Color(0xFFF2DE86),
                         contentPadding: const EdgeInsets.symmetric(

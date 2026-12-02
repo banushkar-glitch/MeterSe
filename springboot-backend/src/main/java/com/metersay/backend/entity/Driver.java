@@ -64,6 +64,9 @@ public class Driver {
     @Column(name = "rating_count")
     private Integer ratingCount = 0;
 
+    @Column(name = "language", length = 30)
+    private String language = "ENGLISH";
+
     @Column(name = "created_at")
     private LocalDateTime createdAt = LocalDateTime.now();
 
@@ -74,6 +77,9 @@ public class Driver {
 
     public Integer getRatingCount() { return ratingCount != null ? ratingCount : 0; }
     public void setRatingCount(Integer ratingCount) { this.ratingCount = ratingCount; }
+
+    public String getLanguage() { return (language != null && !language.trim().isEmpty()) ? language : "ENGLISH"; }
+    public void setLanguage(String language) { this.language = language; }
 
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }

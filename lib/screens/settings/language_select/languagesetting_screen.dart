@@ -14,6 +14,13 @@ class _LanguageSettingScreenState
     extends State<LanguageSettingScreen> {
 
   String selectedLanguage = AppText.selectedLanguage;
+  bool _isSaving = false;
+
+  @override
+  void initState() {
+    super.initState();
+    selectedLanguage = AppText.selectedLanguage;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -59,8 +66,8 @@ class _LanguageSettingScreenState
                       ),
                     ),
                       Text(
-                      "Language",
-                      style: TextStyle(
+                      AppText.getText("Language"),
+                      style: const TextStyle(
                         fontSize: 22,
                         fontWeight:
                         FontWeight.w600,
@@ -95,12 +102,12 @@ class _LanguageSettingScreenState
                 ),
 
                 /// 🔹 TITLE
-                const Text(
-                  "Select Your Preferred Language",
+                Text(
+                  AppText.getText("Select Your Preferred Language"),
 
                   textAlign: TextAlign.center,
 
-                  style: TextStyle(
+                  style: const TextStyle(
                     fontSize: 22,
                     fontWeight:
                     FontWeight.w700,
@@ -111,12 +118,12 @@ class _LanguageSettingScreenState
                   height: size.height * 0.01,
                 ),
 
-                const Text(
-                  "Choose the language you want to use in the app.",
+                Text(
+                  AppText.getText("Choose the language you want to use in the app."),
 
                   textAlign: TextAlign.center,
 
-                  style: TextStyle(
+                  style: const TextStyle(
                     fontSize: 15,
                   ),
                 ),
@@ -129,7 +136,7 @@ class _LanguageSettingScreenState
                 languageCard(
 
                   title: "English",
-                  subtitle: "English",
+                  subtitle: AppText.getText("English"),
                   value: "ENGLISH",
                 ),
 
@@ -141,7 +148,7 @@ class _LanguageSettingScreenState
                 languageCard(
 
                   title: "मराठी",
-                  subtitle: "Marathi",
+                  subtitle: AppText.getText("Marathi"),
                   value: "मराठी",
                 ),
 
@@ -153,7 +160,7 @@ class _LanguageSettingScreenState
                 languageCard(
 
                   title: "हिंदी",
-                  subtitle: "Hindi",
+                  subtitle: AppText.getText("Hindi"),
                   value: "हिंदी",
                 ),
 
@@ -166,18 +173,26 @@ class _LanguageSettingScreenState
                   width: double.infinity,
 
                   child: ElevatedButton(
-                    onPressed: () {
-                      AppText.selectedLanguage = selectedLanguage;
+                    onPressed: _isSaving
+                        ? null
+                        : () async {
+                            setState(() => _isSaving = true);
+                            await AppText.setLanguage(
+                              selectedLanguage,
+                              syncBackend: true,
+                            );
+                            if (!mounted) return;
+                            setState(() => _isSaving = false);
 
-                      print("SAVED LANGUAGE = ${AppText.selectedLanguage}");
+                            print("SAVED LANGUAGE = ${AppText.selectedLanguage}");
 
-                      Navigator.pushReplacement(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => SettingsScreen(),
-                        ),
-                      );
-                    },
+                            Navigator.pushReplacement(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => SettingsScreen(),
+                              ),
+                            );
+                          },
 
                     style:
                     ElevatedButton.styleFrom(
@@ -200,10 +215,10 @@ class _LanguageSettingScreenState
                       ),
                     ),
 
-                    child: const Text(
-                      "Save & Continue",
+                    child: Text(
+                      AppText.getText("Save & Continue"),
 
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontSize: 18,
                         color: Colors.white,
                         fontWeight:

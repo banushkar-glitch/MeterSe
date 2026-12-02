@@ -17,6 +17,7 @@ CREATE TABLE IF NOT EXISTS drivers (
     is_online BOOLEAN DEFAULT FALSE,
     today_earnings NUMERIC DEFAULT 0,
     total_rides INT DEFAULT 0,
+    language VARCHAR(30) DEFAULT 'ENGLISH',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../settings/settings_screen.dart';
+import '../../../utils/app_text.dart';
 class TermsConditionsScreen extends StatefulWidget {
   const TermsConditionsScreen({super.key});
 
@@ -109,15 +110,15 @@ class _TermsConditionsScreenState
 
                   ),
 
-                  const Expanded(
+                  Expanded(
 
                     child: Text(
 
-                      "Terms & Conditions",
+                      AppText.getText("Terms & Conditions"),
 
                       textAlign: TextAlign.center,
 
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontSize: 20,
                         fontWeight: FontWeight.w400,
                         color: Colors.black,
@@ -242,13 +243,13 @@ class _TermsConditionsScreenState
 
                                   ),
 
-                                  const Expanded(
+                                  Expanded(
 
                                     child: Text(
 
-                                      "I agree to the Terms & Conditions",
+                                      AppText.getText("I agree to the Terms & Conditions"),
 
-                                      style: TextStyle(
+                                      style: const TextStyle(
                                         fontSize: 14,
                                         fontWeight: FontWeight.w400,
                                       ),
@@ -310,9 +311,9 @@ class _TermsConditionsScreenState
 
                                   ),
 
-                                  child: const Text(
+                                  child: Text(
 
-                                    "Accept & Continue",
+                                    AppText.getText("Accept & Continue"),
 
                                     style: TextStyle(
 
@@ -368,7 +369,7 @@ class _TermsConditionsScreenState
         children: [
 
           Text(
-            title,
+            AppText.getText(title),
             style: const TextStyle(
               fontSize: 17,
               fontWeight: FontWeight.w600,
@@ -379,7 +380,7 @@ class _TermsConditionsScreenState
           const SizedBox(height: 6),
 
           Text(
-            description,
+            AppText.getText(description),
             style: const TextStyle(
               fontSize: 13,
               height: 1.4,

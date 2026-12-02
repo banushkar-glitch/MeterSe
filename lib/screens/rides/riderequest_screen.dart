@@ -314,8 +314,8 @@ class _NewRideRequestScreenState
 
       } else {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text("Unable to accept ride"),
+          SnackBar(
+            content: Text(AppText.getText("Unable to accept ride")),
           ),
         );
       }

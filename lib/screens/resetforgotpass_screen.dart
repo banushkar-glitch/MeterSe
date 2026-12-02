@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'forgotpassword_screen.dart';
+import '../utils/app_text.dart';
 class ResetForgotPassScreen extends StatefulWidget {
   const ResetForgotPassScreen({super.key});
 
@@ -70,8 +71,8 @@ class _ResetForgotPassScreenState
                     ),
                   ),
                   Text(
-                    "Reset Password",
-                    style: TextStyle(
+                    AppText.getText("Reset Password"),
+                    style: const TextStyle(
                       fontSize: 20,
                       fontWeight: FontWeight.w600,
                     ),
@@ -108,31 +109,31 @@ class _ResetForgotPassScreenState
 
                       /// 🔹 TOP ICON + TEXT
                       Column(
-                        children: const [
+                        children: [
 
-                          Icon(
+                          const Icon(
                             Icons.lock_reset,
                             size: 60,
                           ),
 
-                          SizedBox(height: 10),
+                          const SizedBox(height: 10),
 
                           Text(
-                            "Reset Your Password",
-                            style: TextStyle(
+                            AppText.getText("Reset Your Password"),
+                            style: const TextStyle(
                               fontSize: 18,
                               fontWeight:
                               FontWeight.w600,
                             ),
                           ),
 
-                          SizedBox(height: 5),
+                          const SizedBox(height: 5),
 
                           Text(
-                            "Enter your new password below",
+                            AppText.getText("Enter your new password below"),
                             textAlign: TextAlign.center,
 
-                            style: TextStyle(
+                            style: const TextStyle(
                               fontSize: 13,
                             ),
                           ),
@@ -199,37 +200,37 @@ class _ResetForgotPassScreenState
                                     CrossAxisAlignment
                                         .start,
 
-                                    children: const [
+                                    children: [
 
                                       Text(
-                                        "Password must contain:",
-                                        style: TextStyle(
+                                        AppText.getText("Password must contain:"),
+                                        style: const TextStyle(
                                           fontWeight:
                                           FontWeight
                                               .w600,
                                         ),
                                       ),
 
-                                      SizedBox(height: 6),
+                                      const SizedBox(height: 6),
 
                                       RuleItem(
                                         text:
-                                        "At least 8 characters",
+                                        AppText.getText("At least 8 characters"),
                                       ),
 
                                       RuleItem(
                                         text:
-                                        "One uppercase letter",
+                                        AppText.getText("One uppercase letter"),
                                       ),
 
                                       RuleItem(
                                         text:
-                                        "One lowercase letter",
+                                        AppText.getText("One lowercase letter"),
                                       ),
 
                                       RuleItem(
                                         text:
-                                        "One number or special character",
+                                        AppText.getText("One number or special character"),
                                       ),
                                     ],
                                   ),
@@ -261,9 +262,9 @@ class _ResetForgotPassScreenState
                                 ScaffoldMessenger.of(
                                     context)
                                     .showSnackBar(
-                                  const SnackBar(
+                                  SnackBar(
                                     content: Text(
-                                      "Passwords do not match",
+                                      AppText.getText("Passwords do not match"),
                                     ),
                                   ),
                                 );
@@ -296,10 +297,10 @@ class _ResetForgotPassScreenState
                             ),
                           ),
 
-                          child: const Text(
-                            "Update Password",
+                          child: Text(
+                            AppText.getText("Update Password"),
 
-                            style: TextStyle(
+                            style: const TextStyle(
                               fontSize: 16,
                               color: Colors.white,
                             ),
@@ -353,7 +354,7 @@ class PasswordField extends StatelessWidget {
         children: [
 
           Text(
-            label,
+            AppText.getText(label),
 
             style: const TextStyle(
               fontSize: 14,
@@ -382,7 +383,7 @@ class PasswordField extends StatelessWidget {
                 onPressed: toggle,
               ),
 
-              hintText: "Enter password",
+              hintText: AppText.getText("Enter password"),
 
               border: OutlineInputBorder(
                 borderRadius:
@@ -400,11 +401,11 @@ class PasswordField extends StatelessWidget {
 
               if (val == null ||
                   val.isEmpty) {
-                return "Required";
+                return AppText.getText("Required");
               }
 
               if (val.length < 8) {
-                return "Min 8 characters";
+                return AppText.getText("Min 8 characters");
               }
 
               return null;

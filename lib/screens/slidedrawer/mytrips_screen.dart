@@ -25,26 +25,15 @@ class RidesCompletedScreen extends StatefulWidget {
       _RidesCompletedScreenState();
 }
 
-class _RidesCompletedScreenState
-    extends State<RidesCompletedScreen> {
-
-  //////////////////////////////
-  /// FILTER
-  //////////////////////////////
-
+class _RidesCompletedScreenState extends State<RidesCompletedScreen> {
+  // FILTER
   String selectedFilter = "Today";
   bool isLoading = true;
 
-  //////////////////////////////
-  /// BACKEND DATA
-  //////////////////////////////
-
+  // BACKEND DATA
   List<RideHistoryModel> rideList = [];
 
-  //////////////////////////////////////////
-  /// FOOTER DATA
-  //////////////////////////////////////////
-
+  // FOOTER DATA
   int totalTrips = 0;
   String totalDistance = "0 Km";
 
@@ -54,17 +43,27 @@ class _RidesCompletedScreenState
     _loadTrips(selectedFilter);
   }
 
+  // =========================================================
+  // BACKEND - KEEPING YOUR ORIGINAL API AND RESPONSE LOGIC
+  // =========================================================
+
   Future<void> _loadTrips(String filter) async {
     setState(() => isLoading = true);
+
     try {
       final res = await ApiService.getDriverTrips(filter.toLowerCase());
+
       if (res["success"] == true) {
         final List tripsRaw = res["trips"] as List? ?? [];
+
         final Map<String, dynamic> summary =
-            res["summary"] != null ? Map<String, dynamic>.from(res["summary"]) : {};
+        res["summary"] != null
+            ? Map<String, dynamic>.from(res["summary"])
+            : {};
 
         final List<RideHistoryModel> parsed = tripsRaw.map((t) {
           final m = Map<String, dynamic>.from(t);
+
           return RideHistoryModel(
             pickup: m["pickup_address"]?.toString() ?? "Pickup",
             drop: m["drop_address"]?.toString() ?? "Drop",
@@ -75,613 +74,618 @@ class _RidesCompletedScreenState
         }).toList();
 
         final tripsCount = summary["total_trips"] != null
-            ? int.tryParse(summary["total_trips"].toString()) ?? parsed.length
+            ? int.tryParse(summary["total_trips"].toString()) ??
+            parsed.length
             : parsed.length;
 
         final rawDist = summary["total_distance"];
         double distKm = 0.0;
+
         if (rawDist != null) {
           distKm = double.tryParse(rawDist.toString()) ?? 0.0;
         }
 
+        if (!mounted) return;
+
         setState(() {
           rideList = parsed;
           totalTrips = tripsCount;
-          totalDistance = distKm > 0 ? "${distKm.toStringAsFixed(1)} Km" : "0 Km";
+          totalDistance =
+          distKm > 0 ? "${distKm.toStringAsFixed(1)} Km" : "0 Km";
           isLoading = false;
         });
       } else {
+        if (!mounted) return;
         setState(() => isLoading = false);
       }
     } catch (e) {
       debugPrint("Error loading trips: $e");
+
+      if (!mounted) return;
       setState(() => isLoading = false);
     }
   }
 
+  // =========================================================
+  // MAIN SCREEN
+  // =========================================================
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-
       resizeToAvoidBottomInset: false,
-
+      backgroundColor: const Color(0xFFEAEAEA),
       body: SafeArea(
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final screenWidth = constraints.maxWidth;
+            final screenHeight = constraints.maxHeight;
 
-        child: Column(
+            // Responsive header and footer heights
+            final headerHeight =
+            (screenHeight * 0.12).clamp(66.0, 99.0);
 
-          children: [
+            final footerHeight =
+            (screenHeight * 0.12).clamp(70.0, 99.0);
 
-            //////////////////////////////////////
-            /// HEADER
-            //////////////////////////////////////
+            final horizontalPadding =
+            screenWidth < 400 ? 12.0 : 20.0;
 
-            Container(
+            return Column(
+              children: [
+                // =================================================
+                // FIXED HEADER
+                // =================================================
 
-              width: double.infinity,
-              height: 99,
-
-              color: const Color(0xFFFFD329),
-
-              child: Row(
-
-                children: [
-
-                  const SizedBox(width: 10),
-
-                  IconButton(
-
-                    onPressed: () {
-                      Navigator.pop(context);
-                    },
-
-                    icon: const Icon(
-                      Icons.arrow_back,
-                      size: 38,
-                      color: Colors.black,
-                    ),
-
+                Container(
+                  width: double.infinity,
+                  height: headerHeight,
+                  color: const Color(0xFFFFD329),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: screenWidth < 350 ? 5 : 10,
                   ),
-
-                  const Expanded(
-
-                    child: Text(
-
-                      "Rides Completed",
-
-                      textAlign: TextAlign.center,
-
-                      style: TextStyle(
-
-                        fontSize: 20,
-                        fontWeight: FontWeight.w400,
-                        color: Colors.black,
-
+                  child: Row(
+                    children: [
+                      IconButton(
+                        onPressed: () {
+                          Navigator.pop(context);
+                        },
+                        padding: EdgeInsets.zero,
+                        constraints: const BoxConstraints(
+                          minWidth: 42,
+                          minHeight: 42,
+                        ),
+                        icon: Icon(
+                          Icons.arrow_back,
+                          size: screenWidth < 350 ? 28 : 34,
+                          color: Colors.black,
+                        ),
                       ),
 
-                    ),
+                      const Expanded(
+                        child: Text(
+                          "Rides Completed",
+                          textAlign: TextAlign.center,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.w500,
+                            color: Colors.black,
+                          ),
+                        ),
+                      ),
 
+                      IconButton(
+                        onPressed: () {
+                          // Notification API
+                        },
+                        padding: EdgeInsets.zero,
+                        constraints: const BoxConstraints(
+                          minWidth: 42,
+                          minHeight: 42,
+                        ),
+                        icon: Icon(
+                          Icons.notifications_none,
+                          size: screenWidth < 350 ? 28 : 34,
+                          color: Colors.black,
+                        ),
+                      ),
+                    ],
                   ),
-
-                  IconButton(
-
-                    onPressed: () {
-
-                      /// Notification API
-
-                    },
-
-                    icon: const Icon(
-                      Icons.notifications_none,
-                      size: 38,
-                      color: Colors.black,
-                    ),
-
-                  ),
-
-                  const SizedBox(width: 10),
-
-                ],
-
-              ),
-
-            ),
-
-            //////////////////////////////////////
-            /// BODY
-            //////////////////////////////////////
-
-            Expanded(
-
-              child: Container(
-
-                color: const Color(0xFFEAEAEA),
-
-                child: Column(
-
-                  children: [
-
-                    const SizedBox(height: 10),
-
-                    //////////////////////////////////////
-                    /// TODAY WEEKLY MONTHLY
-                    //////////////////////////////////////
-
-                    Container(
-
-                      margin: const EdgeInsets.symmetric(
-                        horizontal: 23,
-                      ),
-
-                      height: 46,
-
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(30),
-                      ),
-
-                      child: Row(
-
-                        children: [
-
-                          filterButton("Today"),
-
-                          filterButton("Weekly"),
-
-                          filterButton("Monthly"),
-
-                        ],
-
-                      ),
-
-                    ),
-
-                    const SizedBox(height: 15),
-
-                    //////////////////////////////////////
-                    /// RIDE LIST
-                    //////////////////////////////////////
-
-                    Expanded(
-                      child: isLoading
-                          ? const Center(
-                              child: CircularProgressIndicator(
-                                color: Colors.black,
-                              ),
-                            )
-                          : rideList.isEmpty
-                              ? Center(
-                                  child: Text(
-                                    "No rides completed for $selectedFilter",
-                                    style: TextStyle(
-                                      fontSize: 15,
-                                      color: Colors.grey.shade600,
-                                      fontWeight: FontWeight.w500,
-                                    ),
-                                  ),
-                                )
-                              : ListView.builder(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 23,
-                                  ),
-                                  itemCount: rideList.length,
-                                  itemBuilder: (context, index) {
-                                    return rideCard(rideList[index]);
-                                  },
-                                ),
-                    ),
-
-                  ],
-
                 ),
 
-              ),
+                // =================================================
+                // MIDDLE SECTION - ONLY THIS SECTION SCROLLS
+                // =================================================
 
-            ),
-
-            //////////////////////////////////////
-            /// FOOTER
-            //////////////////////////////////////
-
-            Container(
-
-              width: double.infinity,
-              height: 99,
-              color: const Color(0xFF3C3A3A),
-
-              child: Row(
-
-                children: [
-
-                  Expanded(
-
-                    child: Row(
-
-                      mainAxisAlignment:
-                      MainAxisAlignment.center,
-
+                Expanded(
+                  child: Container(
+                    width: double.infinity,
+                    color: const Color(0xFFEAEAEA),
+                    child: Column(
                       children: [
+                        const SizedBox(height: 10),
 
-                        Image.asset(
-                          "assets/autodocument.png",
-                          width: 38,
-                          height: 38,
+                        // CENTERED RESPONSIVE CONTENT
+                        Center(
+                          child: ConstrainedBox(
+                            constraints: const BoxConstraints(
+                              maxWidth: 900,
+                            ),
+                            child: Padding(
+                              padding: EdgeInsets.symmetric(
+                                horizontal: horizontalPadding,
+                              ),
+                              child: Column(
+                                children: [
+                                  // =============================
+                                  // FILTER BUTTONS
+                                  // =============================
+
+                                  Container(
+                                    height: 42,
+                                    width: double.infinity,
+                                    decoration: BoxDecoration(
+                                      color: Colors.white,
+                                      borderRadius:
+                                      BorderRadius.circular(30),
+                                    ),
+                                    child: Row(
+                                      children: [
+                                        filterButton("Today"),
+                                        filterButton("Weekly"),
+                                        filterButton("Monthly"),
+                                      ],
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
                         ),
 
-                        const SizedBox(width: 8),
+                        const SizedBox(height: 10),
 
-                        Column(
+                        // =============================
+                        // SCROLLABLE RIDE LIST
+                        // =============================
 
-                          mainAxisAlignment:
-                          MainAxisAlignment.center,
-
-                          crossAxisAlignment:
-                          CrossAxisAlignment.start,
-
-                          children: [
-
-                            const Text(
-
-                              "Total Trips",
-
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 13,
+                        Expanded(
+                          child: Center(
+                            child: ConstrainedBox(
+                              constraints: const BoxConstraints(
+                                maxWidth: 900,
                               ),
-
-                            ),
-
-                            Text(
-
-                              "$totalTrips",
-
-                              style: const TextStyle(
-
-                                color: Colors.white,
-                                fontWeight: FontWeight.bold,
-                                fontSize: 24,
-
+                              child: SizedBox(
+                                width: double.infinity,
+                                child: Padding(
+                                  padding: EdgeInsets.symmetric(
+                                    horizontal: horizontalPadding,
+                                  ),
+                                  child: isLoading
+                                      ? const Center(
+                                    child: CircularProgressIndicator(
+                                      color: Colors.black,
+                                    ),
+                                  )
+                                      : rideList.isEmpty
+                                      ? Center(
+                                    child: Padding(
+                                      padding:
+                                      const EdgeInsets.all(16),
+                                      child: Text(
+                                        "No rides completed for $selectedFilter",
+                                        textAlign: TextAlign.center,
+                                        style: TextStyle(
+                                          fontSize: 14,
+                                          color: Colors
+                                              .grey.shade600,
+                                          fontWeight:
+                                          FontWeight.w500,
+                                        ),
+                                      ),
+                                    ),
+                                  )
+                                      : ScrollConfiguration(
+                                    behavior:
+                                    ScrollConfiguration.of(
+                                      context,
+                                    ).copyWith(
+                                      scrollbars: false,
+                                    ),
+                                    child: ListView.builder(
+                                      physics:
+                                      const BouncingScrollPhysics(),
+                                      padding:
+                                      const EdgeInsets.only(
+                                        top: 2,
+                                        bottom: 10,
+                                      ),
+                                      itemCount: rideList.length,
+                                      itemBuilder:
+                                          (context, index) {
+                                        return rideCard(
+                                          rideList[index],
+                                          screenWidth,
+                                        );
+                                      },
+                                    ),
+                                  ),
+                                ),
                               ),
-
                             ),
-
-                          ],
-
+                          ),
                         ),
-
                       ],
-
                     ),
-
                   ),
+                ),
 
-                  Container(
-                    width: 1,
-                    height: 50,
-                    color: Colors.white,
-                  ),
+                // =================================================
+                // FIXED FOOTER
+                // =================================================
 
-                  Expanded(
-
-                    child: Row(
-
-                      mainAxisAlignment:
-                      MainAxisAlignment.center,
-
-                      children: [
-
-                        const Icon(
-                          Icons.route,
-                          color: Colors.white,
-                          size: 36,
-                        ),
-
-                        const SizedBox(width: 8),
-
-                        Column(
-
-                          mainAxisAlignment:
-                          MainAxisAlignment.center,
-
-                          crossAxisAlignment:
-                          CrossAxisAlignment.start,
-
-                          children: [
-
-                            const Text(
-
-                              "Total Distance",
-
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 13,
+                Container(
+                  width: double.infinity,
+                  height: footerHeight,
+                  color: const Color(0xFF3C3A3A),
+                  child: Row(
+                    children: [
+                      // TOTAL TRIPS
+                      Expanded(
+                        child: Padding(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: screenWidth < 350 ? 5 : 10,
+                          ),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Image.asset(
+                                "assets/autodocument.png",
+                                width: screenWidth < 350 ? 25 : 32,
+                                height: screenWidth < 350 ? 25 : 32,
+                                fit: BoxFit.contain,
                               ),
 
-                            ),
+                              const SizedBox(width: 6),
 
-                            Text(
+                              Flexible(
+                                child: Column(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  crossAxisAlignment:
+                                  CrossAxisAlignment.start,
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Text(
+                                      "Total Trips",
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: TextStyle(
+                                        color: Colors.white,
+                                        fontSize:
+                                        screenWidth < 350 ? 10 : 12,
+                                      ),
+                                    ),
+                                    FittedBox(
+                                      fit: BoxFit.scaleDown,
+                                      alignment: Alignment.centerLeft,
+                                      child: Text(
+                                        "$totalTrips",
+                                        style: TextStyle(
+                                          color: Colors.white,
+                                          fontWeight: FontWeight.bold,
+                                          fontSize:
+                                          screenWidth < 350 ? 19 : 23,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
 
-                              totalDistance,
+                      // DIVIDER
+                      Container(
+                        width: 1,
+                        height: footerHeight * 0.55,
+                        color: Colors.white54,
+                      ),
 
-                              style: const TextStyle(
-
+                      // TOTAL DISTANCE
+                      Expanded(
+                        child: Padding(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: screenWidth < 350 ? 5 : 10,
+                          ),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Icon(
+                                Icons.route,
                                 color: Colors.white,
-                                fontWeight: FontWeight.bold,
-                                fontSize: 24,
-
+                                size: screenWidth < 350 ? 25 : 32,
                               ),
 
-                            ),
+                              const SizedBox(width: 6),
 
-                          ],
-
+                              Flexible(
+                                child: Column(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  crossAxisAlignment:
+                                  CrossAxisAlignment.start,
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Text(
+                                      "Total Distance",
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: TextStyle(
+                                        color: Colors.white,
+                                        fontSize:
+                                        screenWidth < 350 ? 10 : 12,
+                                      ),
+                                    ),
+                                    FittedBox(
+                                      fit: BoxFit.scaleDown,
+                                      alignment: Alignment.centerLeft,
+                                      child: Text(
+                                        totalDistance,
+                                        style: TextStyle(
+                                          color: Colors.white,
+                                          fontWeight: FontWeight.bold,
+                                          fontSize:
+                                          screenWidth < 350 ? 19 : 23,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
-
-                      ],
-
-                    ),
-
+                      ),
+                    ],
                   ),
-
-                ],
-
-              ),
-
-            ),
-
-          ],
-
+                ),
+              ],
+            );
+          },
         ),
-
       ),
-
     );
   }
-  ////////////////////////////////////////////////////////
-  /// FILTER BUTTON
-////////////////////////////////////////////////////////
+
+  // =========================================================
+  // FILTER BUTTON
+  // =========================================================
 
   Widget filterButton(String title) {
-
-    bool isSelected = selectedFilter == title;
+    final bool isSelected = selectedFilter == title;
 
     return Expanded(
-
       child: GestureDetector(
-
+        behavior: HitTestBehavior.opaque,
         onTap: () {
           if (selectedFilter != title) {
             setState(() {
               selectedFilter = title;
             });
+
             _loadTrips(title);
           }
         },
-
         child: Container(
-
           margin: const EdgeInsets.symmetric(
-            horizontal: 5,
-            vertical: 7,
+            horizontal: 4,
+            vertical: 5,
           ),
-
           decoration: BoxDecoration(
-
             color: isSelected
                 ? const Color(0xFFD0D0D0)
                 : Colors.white,
-
             borderRadius: BorderRadius.circular(30),
-
           ),
-
           child: Center(
-
-            child: Text(
-
-              title,
-
-              style: const TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.w400,
-                color: Colors.black,
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                title,
+                style: const TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w500,
+                  color: Colors.black,
+                ),
               ),
-
             ),
-
           ),
-
         ),
-
       ),
-
     );
-
   }
 
-////////////////////////////////////////////////////////
-  /// RIDE CARD
-////////////////////////////////////////////////////////
+  // =========================================================
+  // COMPACT RIDE CARD
+  // =========================================================
 
-  Widget rideCard(RideHistoryModel ride) {
+  Widget rideCard(RideHistoryModel ride, double screenWidth) {
+    final bool compact = screenWidth < 350;
 
     return InkWell(
-
       onTap: () {
-
-        //////////////////////////////////////
-        /// OPEN RIDE DETAILS
-        //////////////////////////////////////
-
+        // OPEN RIDE DETAILS
       },
-
+      borderRadius: BorderRadius.circular(9),
       child: Container(
-
-        margin: const EdgeInsets.only(bottom: 10),
-
-        padding: const EdgeInsets.all(15),
-
-        decoration: BoxDecoration(
-
-          color: Colors.white,
-
-          borderRadius: BorderRadius.circular(10),
-
+        width: double.infinity,
+        margin: const EdgeInsets.only(bottom: 7),
+        padding: EdgeInsets.symmetric(
+          horizontal: compact ? 9 : 11,
+          vertical: compact ? 8 : 9,
         ),
-
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(9),
+        ),
         child: Row(
-
-          crossAxisAlignment: CrossAxisAlignment.start,
-
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-
+            // PICKUP, DROP, DATE AND TIME
             Expanded(
-
               child: Column(
-
-                crossAxisAlignment:
-                CrossAxisAlignment.start,
-
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
                 children: [
-
+                  // PICKUP
                   Row(
-
                     children: [
-
-                      const Icon(
+                      Icon(
                         Icons.location_on,
                         color: Colors.green,
-                        size: 18,
+                        size: compact ? 15 : 17,
                       ),
-
-                      const SizedBox(width: 6),
-
-                      Text(
-
-                        ride.pickup,
-
-                        style: const TextStyle(
-                          fontSize: 16,
+                      const SizedBox(width: 5),
+                      Expanded(
+                        child: Text(
+                          ride.pickup,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: compact ? 12 : 13,
+                            color: Colors.black,
+                            fontWeight: FontWeight.w500,
+                          ),
                         ),
-
                       ),
-
                     ],
-
                   ),
 
-                  const SizedBox(height: 8),
+                  const SizedBox(height: 4),
 
+                  // DROP
                   Row(
-
                     children: [
-
-                      const Icon(
+                      Icon(
                         Icons.location_on,
                         color: Colors.red,
-                        size: 18,
+                        size: compact ? 15 : 17,
                       ),
-
-                      const SizedBox(width: 6),
-
-                      Text(
-
-                        ride.drop,
-
-                        style: const TextStyle(
-                          fontSize: 16,
+                      const SizedBox(width: 5),
+                      Expanded(
+                        child: Text(
+                          ride.drop,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: compact ? 12 : 13,
+                            color: Colors.black,
+                            fontWeight: FontWeight.w500,
+                          ),
                         ),
-
                       ),
-
                     ],
-
                   ),
 
-                  const SizedBox(height: 10),
+                  const SizedBox(height: 5),
+
+                  // DATE AND TIME
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          ride.date,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: compact ? 10 : 11,
+                            color: Colors.grey.shade600,
+                          ),
+                        ),
+                      ),
+
+                      if (ride.time.isNotEmpty) ...[
+                        const SizedBox(width: 5),
+                        Text(
+                          "|",
+                          style: TextStyle(
+                            fontSize: compact ? 10 : 11,
+                            color: Colors.grey.shade500,
+                          ),
+                        ),
+                        const SizedBox(width: 5),
+                        Flexible(
+                          child: Text(
+                            ride.time,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: compact ? 10 : 11,
+                              color: Colors.grey.shade600,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                ],
+              ),
+            ),
+
+            const SizedBox(width: 8),
+
+            // STATUS
+            ConstrainedBox(
+              constraints: BoxConstraints(
+                maxWidth: compact ? 65 : 80,
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    Icons.check_circle,
+                    color: Colors.green,
+                    size: compact ? 21 : 24,
+                  ),
+
+                  const SizedBox(height: 2),
 
                   Text(
-
-                    "${ride.date}      |      ${ride.time}",
-
-                    style: const TextStyle(
-                      fontSize: 11,
-                      color: Colors.grey,
+                    ride.status,
+                    textAlign: TextAlign.center,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      color: const Color(0xFF09AC32),
+                      fontSize: compact ? 9 : 11,
+                      fontWeight: FontWeight.w500,
                     ),
-
                   ),
-
                 ],
-
               ),
-
             ),
-
-            const SizedBox(width: 10),
-
-            Column(
-
-              children: [
-
-                const Icon(
-
-                  Icons.check_circle,
-
-                  color: Colors.green,
-
-                  size: 28,
-
-                ),
-
-                const SizedBox(height: 3),
-
-                Text(
-
-                  ride.status,
-
-                  style: const TextStyle(
-
-                    color: Color(0xFF09AC32),
-
-                    fontSize: 12,
-
-                  ),
-
-                ),
-
-              ],
-
-            ),
-
           ],
-
         ),
-
       ),
-
     );
-
   }
 
-////////////////////////////////////////////////////////
-  /// BACKEND PLACEHOLDERS
-////////////////////////////////////////////////////////
+  // =========================================================
+  // BACKEND PLACEHOLDERS - KEPT AS IN YOUR ORIGINAL FILE
+  // =========================================================
 
   Future<void> getTodayRides() async {
-
-    /// TODAY API
-
+    // TODAY API
   }
 
   Future<void> getWeeklyRides() async {
-
-    /// WEEKLY API
-
+    // WEEKLY API
   }
 
   Future<void> getMonthlyRides() async {
-
-    /// MONTHLY API
-
+    // MONTHLY API
   }
-
 }

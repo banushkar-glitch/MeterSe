@@ -69,9 +69,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       size: 28,
                     ),
                   ),
-                  const Text(
-                    "Settings",
-                    style: TextStyle(
+                  Text(
+                    AppText.getText("Settings"),
+                    style: const TextStyle(
                       fontSize: 22,
                       fontWeight: FontWeight.w600,
                     ),
@@ -83,11 +83,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
               const SizedBox(height: 20),
 
               /// ACCOUNT
-              sectionTitle("Account"),
+              sectionTitle(AppText.getText("Account")),
               settingsCard([
                 settingItem(
                   icon: Icons.person_outline,
-                  title: "Personal Information",
+                  title: AppText.getText("Personal Information"),
                   onTap: () {
                     Navigator.push(
                       context,
@@ -101,7 +101,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ),
                 settingItem(
                   icon: Icons.lock_outline,
-                  title: "Change Password",
+                  title: AppText.getText("Change Password"),
                   onTap: () {
                     Navigator.push(
                       context,
@@ -114,7 +114,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ),
                 settingItem(
                   icon: Icons.credit_card,
-                  title: "Documents",
+                  title: AppText.getText("Documents"),
                   onTap: () {
                     Navigator.push(
                       context,
@@ -131,16 +131,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
               const SizedBox(height: 20),
 
               /// PREFERENCES
-              sectionTitle("Preferences"),
+              sectionTitle(AppText.getText("Preferences")),
               settingsCard([
                 settingItem(
                   icon: Icons.language,
-                  title: "Language",
+                  title: AppText.getText("Language"),
                   trailingText: AppText.selectedLanguage == "मराठी"
                       ? "मराठी"
                       : AppText.selectedLanguage == "हिंदी"
                       ? "हिंदी"
-                      : "English",
+                      : AppText.getText("English"),
                   onTap: () {
                     Navigator.push(
                       context,
@@ -153,7 +153,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ),
                 settingItem(
                   icon: Icons.notifications_none,
-                  title: "Notifications",
+                  title: AppText.getText("Notifications"),
                   onTap: () {
                     Navigator.push(
                       context,
@@ -166,14 +166,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ),
                 settingItem(
                   icon: Icons.security_outlined, // permission-like icon
-                  title: "Permission Management",
+                  title: AppText.getText("Permission Management"),
                   onTap: () {
                     // navigate or handle click
                   },
                 ),
                 switchItem(
                   icon: Icons.volume_up_outlined,
-                  title: "Sound",
+                  title: AppText.getText("Sound"),
                   value: isSoundOn,
                   onChanged: (val) {
                     _setSound(val);
@@ -184,11 +184,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
               const SizedBox(height: 20),
 
               /// APP
-              sectionTitle("App"),
+              sectionTitle(AppText.getText("App")),
               settingsCard([
                 settingItem(
                   icon: Icons.privacy_tip_outlined,
-                  title: "Privacy Policy",
+                  title: AppText.getText("Privacy Policy"),
                   onTap: () {
                     Navigator.push(
                       context,
@@ -201,7 +201,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ),
                 settingItem(
                   icon: Icons.description_outlined,
-                  title: "Terms & Conditions",
+                  title: AppText.getText("Terms & Conditions"),
                   onTap: () {
                     Navigator.push(
                       context,
@@ -214,7 +214,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ),
                 settingItem(
                   icon: Icons.help_outline,
-                  title: "Help & Support",
+                  title: AppText.getText("Help & Support"),
                   onTap: () {
                     Navigator.push(
                       context,
@@ -227,7 +227,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ),
                 settingItem(
                   icon: Icons.info_outline,
-                  title: "About Us",
+                  title: AppText.getText("About Us"),
                   onTap: () {
                     Navigator.push(
                       context,
@@ -243,11 +243,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
               const SizedBox(height: 20),
 
               /// MORE
-              sectionTitle("More"),
+              sectionTitle(AppText.getText("More")),
               settingsCard([
                 settingItem(
                   icon: Icons.logout,
-                  title: "Logout",
+                  title: AppText.getText("Logout"),
                   iconColor: Colors.red,
                   onTap: () {
                     Navigator.push(

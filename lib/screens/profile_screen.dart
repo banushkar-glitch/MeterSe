@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../api_serive.dart';
+import '../utils/app_text.dart';
 import 'settings/personal_info/personalinfo_screen.dart';
 import 'settings/language_select/languagesetting_screen.dart';
 import 'settings/help_support/helpsupportsettings_screen.dart';
@@ -82,9 +83,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       },
                       child: const Icon(Icons.menu, size: 28),
                     ),
-                    const Text(
-                      "My Profile",
-                      style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                    Text(
+                      AppText.getText("My Profile"),
+                      style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
                     ),
                     const Icon(Icons.notifications_none, size: 28),
                   ],
@@ -157,9 +158,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         ),
                       );
                     },
-                    child: const Text(
-                      "Logout",
-                      style: TextStyle(color: Colors.red, fontSize: 18),
+                    child: Text(
+                      AppText.getText("Logout"),
+                      style: const TextStyle(color: Colors.red, fontSize: 18),
                     ),
                   ),
                 ),
@@ -185,11 +186,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
         ),
         child: Column(
           children: [
-            _infoRow(Icons.credit_card, "DL Number", dlNumber),
+            _infoRow(Icons.credit_card, AppText.getText("DL Number"), dlNumber),
             const Divider(),
-            _infoRow(Icons.directions_car, "Vehicle Number", vehicleNumber),
+            _infoRow(Icons.directions_car, AppText.getText("Vehicle Number"), vehicleNumber),
             const Divider(),
-            _infoRow(Icons.phone, "Phone", phone),
+            _infoRow(Icons.phone, AppText.getText("Phone"), phone),
           ],
         ),
       ),
@@ -230,7 +231,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             _settingItem(
               context,
               Icons.person_outline,
-              "Edit Profile",
+              AppText.getText("Edit Profile"),
               onTap: () async {
                 final updated = await Navigator.push(
                   context,
@@ -247,7 +248,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             _settingItem(
               context,
               Icons.language,
-              "Language",
+              AppText.getText("Language"),
               onTap: () {
                 Navigator.push(
                   context,
@@ -261,7 +262,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             _settingItem(
               context,
               Icons.help_outline,
-              "Help",
+              AppText.getText("Help"),
               onTap: () {
                 Navigator.push(
                   context,
@@ -275,7 +276,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             _settingItem(
               context,
               Icons.description_outlined,
-              "Terms & Conditions",
+              AppText.getText("Terms & Conditions"),
               onTap: () {
                 Navigator.push(
                   context,

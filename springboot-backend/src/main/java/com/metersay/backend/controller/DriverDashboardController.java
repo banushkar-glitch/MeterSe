@@ -79,6 +79,7 @@ public class DriverDashboardController {
             data.put("total_rides", totalTrips != null ? totalTrips : 0);
             data.put("total_distance", totalDist != null ? totalDist : 0);
             data.put("rating", driver.getRating() != null ? driver.getRating() : 4.8);
+            data.put("language", driver.getLanguage() != null ? driver.getLanguage() : "ENGLISH");
 
             return ResponseEntity.ok(Map.of(
                     "success", true,

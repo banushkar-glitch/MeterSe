@@ -70,12 +70,11 @@ class LanguageScreen extends StatelessWidget {
             ),
             elevation: 5,
           ),
-          onPressed: () {
+          onPressed: () async {
 
-            // 🔥 TODO: SAVE LANGUAGE (API / LOCAL STORAGE)
             print("Selected Language: $text");
-            // 👉 GO TO HOME SCREEN
-              AppText.selectedLanguage = text;
+            await AppText.setLanguage(text, syncBackend: true);
+            if (!context.mounted) return;
 
               Navigator.pushReplacement(
                 context,

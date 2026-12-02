@@ -31,8 +31,8 @@ class _LoginScreenState extends State<LoginScreen> {
 
     if (phone.isEmpty || password.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text("Please enter both phone number and password"),
+        SnackBar(
+          content: Text(AppText.getText("Please enter both phone number and password")),
           backgroundColor: Colors.black,
         ),
       );
@@ -91,9 +91,15 @@ class _LoginScreenState extends State<LoginScreen> {
             print("TOKEN SAVED: ${responseData['token']}");
           }
 
-          if (!mounted) return;
-
           final driverData = responseData['data'] is Map ? responseData['data'] as Map : {};
+          final savedBackendLang = (driverData['language'] ?? responseData['language'])?.toString();
+          if (savedBackendLang != null && savedBackendLang.trim().isNotEmpty) {
+            await AppText.setLanguage(savedBackendLang, syncBackend: false);
+          } else {
+            await AppText.setLanguage(AppText.selectedLanguage, syncBackend: true);
+          }
+
+          if (!mounted) return;
           final bool hasDocuments = driverData['has_documents'] == true;
           final bool isDetailsCompleted = driverData['is_details_completed'] == true;
 
@@ -116,7 +122,7 @@ class _LoginScreenState extends State<LoginScreen> {
           return;
         } else {
           // Parse server error message cleanly
-          String errorMessage = "Login failed. Please check your credentials.";
+          String errorMessage = AppText.getText("Login failed. Please check your credentials.");
           try {
             final errJson = jsonDecode(response.body);
             if (errJson is Map && errJson['message'] != null) {
@@ -143,8 +149,8 @@ class _LoginScreenState extends State<LoginScreen> {
         // No server responded on any candidate URL
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text("Unable to connect to server. Please ensure the backend server is running on port 5000."),
+            SnackBar(
+              content: Text(AppText.getText("Unable to connect to server. Please ensure the backend server is running on port 5000.")),
               backgroundColor: Colors.black,
             ),
           );
@@ -156,8 +162,8 @@ class _LoginScreenState extends State<LoginScreen> {
 
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text("Connection error. Please ensure the backend server is running on port 5000."),
+          SnackBar(
+            content: Text(AppText.getText("Connection error. Please ensure the backend server is running on port 5000.")),
             backgroundColor: Colors.black,
           ),
         );
@@ -303,7 +309,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
-                    "Don't have an account? ",
+                    AppText.getText("Don't have an account? "),
                     style: TextStyle(fontSize: width * 0.038, color: Colors.black54),
                   ),
                   GestureDetector(
@@ -316,7 +322,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       );
                     },
                     child: Text(
-                      "Create Account",
+                      AppText.getText("Create Account"),
                       style: TextStyle(
                         fontSize: width * 0.038,
                         fontWeight: FontWeight.bold,

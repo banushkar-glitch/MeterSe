@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../settings_screen.dart';
 import '../../../api_serive.dart';
+import '../../../utils/app_text.dart';
 
 class PersonalInfoScreen extends StatefulWidget {
   const PersonalInfoScreen({super.key});
@@ -111,11 +112,11 @@ class _PersonalInfoScreenState
                       ),
                     ),
 
-                    const Expanded(
+                    Expanded(
                       child: Text(
-                        "Personal Information",
+                        AppText.getText("Personal Information"),
                         textAlign: TextAlign.center,
-                        style: TextStyle(
+                        style: const TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.w400,
                         ),
@@ -177,9 +178,9 @@ class _PersonalInfoScreenState
 
                           const SizedBox(height: 8),
 
-                          const Text(
-                            "Tap to change profile photo",
-                            style: TextStyle(
+                          Text(
+                            AppText.getText("Tap to change profile photo"),
+                            style: const TextStyle(
                               fontSize: 14,
                             ),
                           ),
@@ -187,13 +188,13 @@ class _PersonalInfoScreenState
                           const SizedBox(height: 15),
 
                           buildField(
-                            label: "Full Name",
+                            label: AppText.getText("Full Name"),
                             icon: Icons.badge,
                             controller: fullNameController,
                           ),
 
                           buildField(
-                            label: "Phone Number",
+                            label: AppText.getText("Phone Number"),
                             icon: Icons.phone,
                             controller: phoneController,
                             keyboard:
@@ -204,14 +205,14 @@ class _PersonalInfoScreenState
 
                           buildField(
                             label:
-                            "Driving License Number",
+                            AppText.getText("Driving License Number"),
                             icon: Icons.credit_card,
                             controller:
                             licenseController,
                           ),
 
                           buildField(
-                            label: "Vehicle Number",
+                            label: AppText.getText("Vehicle Number"),
                             icon:
                             Icons.directions_car,
                             controller:
@@ -241,8 +242,8 @@ class _PersonalInfoScreenState
                                 if (!mounted) return;
                                 if (res["success"] == true) {
                                   ScaffoldMessenger.of(context).showSnackBar(
-                                    const SnackBar(
-                                      content: Text("Profile updated successfully"),
+                                    SnackBar(
+                                      content: Text(AppText.getText("Profile updated successfully")),
                                       backgroundColor: Colors.green,
                                     ),
                                   );
@@ -250,7 +251,7 @@ class _PersonalInfoScreenState
                                 } else {
                                   ScaffoldMessenger.of(context).showSnackBar(
                                     SnackBar(
-                                      content: Text(res["message"] ?? "Failed to update profile"),
+                                      content: Text(res["message"] ?? AppText.getText("Failed to update profile")),
                                       backgroundColor: Colors.red,
                                     ),
                                   );
@@ -281,9 +282,9 @@ class _PersonalInfoScreenState
                                           color: Colors.black,
                                         ),
                                       )
-                                    : const Text(
-                                        "Save",
-                                        style: TextStyle(
+                                    : Text(
+                                        AppText.getText("Save"),
+                                        style: const TextStyle(
                                           fontSize: 14,
                                         ),
                                       ),
@@ -360,7 +361,7 @@ class _PersonalInfoScreenState
                     validator: (value) {
                       if (value == null ||
                           value.isEmpty) {
-                        return "Required";
+                        return AppText.getText("Required");
                       }
                       return null;
                     },
@@ -419,9 +420,9 @@ class _PersonalInfoScreenState
               CrossAxisAlignment.start,
               children: [
 
-                const Text(
-                  "Date Of Birth",
-                  style: TextStyle(
+                Text(
+                  AppText.getText("Date Of Birth"),
+                  style: const TextStyle(
                     fontSize: 12,
                   ),
                 ),
@@ -440,7 +441,7 @@ class _PersonalInfoScreenState
                     validator: (value) {
                       if (value == null ||
                           value.isEmpty) {
-                        return "Required";
+                        return AppText.getText("Required");
                       }
                       return null;
                     },
@@ -486,9 +487,9 @@ class _PersonalInfoScreenState
             CrossAxisAlignment.start,
             children: [
 
-              const Text(
-                "Address",
-                style: TextStyle(
+              Text(
+                AppText.getText("Address"),
+                style: const TextStyle(
                   fontSize: 12,
                 ),
               ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../utils/app_text.dart';
 
 class PromotionsOffersHelpScreen extends StatefulWidget {
   const PromotionsOffersHelpScreen({super.key});
@@ -90,15 +91,15 @@ class _PromotionsOffersHelpScreenState
 
                   ),
 
-                  const Expanded(
+                  Expanded(
 
                     child: Text(
 
-                      "Promotion & Offers",
+                      AppText.getText("Promotion & Offers"),
 
                       textAlign: TextAlign.center,
 
-                      style: TextStyle(
+                      style: const TextStyle(
 
                         fontSize: 20,
 
@@ -152,11 +153,11 @@ class _PromotionsOffersHelpScreenState
 
                 children: [
 
-                  const Text(
+                  Text(
 
-                    "Have questions about offers?",
+                    AppText.getText("Have questions about offers?"),
 
-                    style: TextStyle(
+                    style: const TextStyle(
 
                       fontSize: 20,
 
@@ -168,17 +169,17 @@ class _PromotionsOffersHelpScreenState
 
                   const SizedBox(height: 8),
 
-                  const SizedBox(
+                  SizedBox(
 
                     width: 300,
 
                     child: Text(
 
-                      "Find answers to all your questions related to promotions and offers.",
+                      AppText.getText("Find answers to all your questions related to promotions and offers."),
 
                       textAlign: TextAlign.center,
 
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontSize: 12,
                       ),
 
@@ -209,7 +210,7 @@ class _PromotionsOffersHelpScreenState
                       decoration: InputDecoration(
 
                         hintText:
-                        "Search promotions and offers issues",
+                        AppText.getText("Search promotions and offers issues"),
 
                         hintStyle: const TextStyle(
                           fontSize: 11,
@@ -296,11 +297,11 @@ class _PromotionsOffersHelpScreenState
 
                     const SizedBox(height: 8),
 
-                    const Text(
+                    Text(
 
-                      "Common Promotions & Offers Issues",
+                      AppText.getText("Common Promotions & Offers Issues"),
 
-                      style: TextStyle(
+                      style: const TextStyle(
 
                         fontSize: 13,
 
@@ -370,7 +371,7 @@ class _PromotionsOffersHelpScreenState
 
                                       Text(
 
-                                        issues[index]["title"]!,
+                                        AppText.getText(issues[index]["title"]!),
 
                                         style: const TextStyle(
 
@@ -387,7 +388,7 @@ class _PromotionsOffersHelpScreenState
 
                                       Text(
 
-                                        issues[index]["subtitle"]!,
+                                        AppText.getText(issues[index]["subtitle"]!),
 
                                         style: const TextStyle(
 
@@ -493,7 +494,7 @@ class _PromotionsOffersHelpScreenState
 
                                   const SizedBox(width: 12),
 
-                                  const Expanded(
+                                  Expanded(
 
                                     child: Column(
 
@@ -507,9 +508,9 @@ class _PromotionsOffersHelpScreenState
 
                                         Text(
 
-                                          "Still need help?",
+                                          AppText.getText("Still need help?"),
 
-                                          style: TextStyle(
+                                          style: const TextStyle(
 
                                             fontSize: 12,
 
@@ -559,9 +560,9 @@ class _PromotionsOffersHelpScreenState
 
                                       ),
 
-                                      child: const Text(
+                                      child: Text(
 
-                                        "Chat with Us",
+                                        AppText.getText("Chat with Us"),
 
                                         style: TextStyle(
 
@@ -629,7 +630,7 @@ class _PromotionsOffersHelpScreenState
 
                                   const SizedBox(width: 12),
 
-                                  const Column(
+                                  Column(
 
                                     crossAxisAlignment:
                                     CrossAxisAlignment.start,
@@ -638,9 +639,9 @@ class _PromotionsOffersHelpScreenState
 
                                       Text(
 
-                                        "Email us",
+                                        AppText.getText("Email us"),
 
-                                        style: TextStyle(
+                                        style: const TextStyle(
 
                                           fontSize: 10,
 
@@ -651,11 +652,11 @@ class _PromotionsOffersHelpScreenState
 
                                       ),
 
-                                      SizedBox(height: 2),
+                                      const SizedBox(height: 2),
 
                                       Text(
 
-                                        "Support@metersay.com",
+                                        AppText.getText("Support@metersay.com"),
 
                                         style: TextStyle(
 

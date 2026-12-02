@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'helpsupportsettings_screen.dart';
+import '../../../utils/app_text.dart';
 class PaymentIssuesScreen extends StatelessWidget {
   const PaymentIssuesScreen({super.key});
 
@@ -44,7 +45,7 @@ class PaymentIssuesScreen extends StatelessWidget {
                     ),
 
                     Text(
-                      "Payment Issues",
+                      AppText.getText("Payment Issues"),
 
                       style: TextStyle(
                         fontSize: size.width * 0.048,
@@ -83,7 +84,7 @@ class PaymentIssuesScreen extends StatelessWidget {
 
                 /// 🔹 TITLE
                 Text(
-                  "Having trouble with payments?",
+                  AppText.getText("Having trouble with payments?"),
 
                   textAlign: TextAlign.center,
 
@@ -97,7 +98,7 @@ class PaymentIssuesScreen extends StatelessWidget {
 
                 /// 🔹 SUBTITLE
                 Text(
-                  "We're here to help you resolve any payment related issues.",
+                  AppText.getText("We're here to help you resolve any payment related issues."),
 
                   textAlign: TextAlign.center,
 
@@ -137,7 +138,7 @@ class PaymentIssuesScreen extends StatelessWidget {
                         child: TextField(
                           decoration: InputDecoration(
                             hintText:
-                            "Search payment issues...",
+                            AppText.getText("Search payment issues..."),
 
                             hintStyle: TextStyle(
                               fontSize:
@@ -160,7 +161,7 @@ class PaymentIssuesScreen extends StatelessWidget {
                   alignment: Alignment.centerLeft,
 
                   child: Text(
-                    "Common Payment Issues",
+                    AppText.getText("Common Payment Issues"),
 
                     style: TextStyle(
                       fontSize: size.width * 0.028,
@@ -263,7 +264,7 @@ class PaymentIssuesScreen extends StatelessWidget {
                                 children: [
 
                                   Text(
-                                    "Still need help?",
+                                    AppText.getText("Still need help?"),
 
                                     style: TextStyle(
                                       fontSize:
@@ -279,7 +280,7 @@ class PaymentIssuesScreen extends StatelessWidget {
                                   ),
 
                                   Text(
-                                    "Our support team is available\n24/7 to assist you",
+                                    AppText.getText("Our support team is available\n24/7 to assist you"),
 
                                     style: TextStyle(
                                       fontSize:
@@ -318,7 +319,7 @@ class PaymentIssuesScreen extends StatelessWidget {
                               ),
 
                               child: Text(
-                                "Chat With Us",
+                                AppText.getText("Chat With Us"),
 
                                 style: TextStyle(
                                   fontSize:
@@ -366,7 +367,7 @@ class PaymentIssuesScreen extends StatelessWidget {
                                   children: [
 
                                     Text(
-                                      "Email us",
+                                      AppText.getText("Email us"),
 
                                       style: TextStyle(
                                         fontSize:
@@ -385,7 +386,7 @@ class PaymentIssuesScreen extends StatelessWidget {
                                     ),
 
                                     Text(
-                                      "Support@metersay.com",
+                                      AppText.getText("Support@metersay.com"),
 
                                       style: TextStyle(
                                         fontSize:
@@ -463,7 +464,7 @@ class PaymentIssueTile extends StatelessWidget {
                     children: [
 
                       Text(
-                        title,
+                        AppText.getText(title),
 
                         style: TextStyle(
                           fontSize: size.width * 0.028,
@@ -476,7 +477,7 @@ class PaymentIssueTile extends StatelessWidget {
                       ),
 
                       Text(
-                        subtitle,
+                        AppText.getText(subtitle),
 
                         style: TextStyle(
                           fontSize: size.width * 0.022,

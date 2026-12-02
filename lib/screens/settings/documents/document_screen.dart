@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../settings_screen.dart';
 import '../../../../api_serive.dart';
+import '../../../../utils/app_text.dart';
 
 class DocumentsScreen extends StatefulWidget {
   const DocumentsScreen({super.key});
@@ -127,11 +128,11 @@ class _DocumentsScreenState extends State<DocumentsScreen> {
 
                     child: Text(
 
-                      "Documents",
+                      AppText.getText("Documents"),
 
                       textAlign: TextAlign.center,
 
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontSize: 20,
                         fontWeight: FontWeight.w400,
                         color: Colors.black,
@@ -268,7 +269,7 @@ class _DocumentsScreenState extends State<DocumentsScreen> {
 
                       Text(
 
-                        item.title,
+                        AppText.getText(item.title),
 
                         style: const TextStyle(
                           fontSize: 16,
@@ -282,7 +283,7 @@ class _DocumentsScreenState extends State<DocumentsScreen> {
 
                       Text(
 
-                        item.subtitle,
+                        AppText.getText(item.subtitle),
 
                         style: const TextStyle(
                           fontSize: 13,
@@ -314,8 +315,8 @@ class _DocumentsScreenState extends State<DocumentsScreen> {
                           Text(
 
                             item.verified
-                                ? "Verified"
-                                : "Pending",
+                                ? AppText.getText("Verified")
+                                : AppText.getText("Pending"),
 
                             style: TextStyle(
 
@@ -405,7 +406,7 @@ class _DocumentsScreenState extends State<DocumentsScreen> {
 
           const SizedBox(width: 12),
 
-          const Expanded(
+          Expanded(
 
             child: Column(
 
@@ -415,9 +416,9 @@ class _DocumentsScreenState extends State<DocumentsScreen> {
 
                 Text(
 
-                  "Keep your documents updated",
+                  AppText.getText("Keep your documents updated"),
 
-                  style: TextStyle(
+                  style: const TextStyle(
 
                     fontWeight: FontWeight.bold,
                     fontSize: 12,
@@ -426,13 +427,13 @@ class _DocumentsScreenState extends State<DocumentsScreen> {
 
                 ),
 
-                SizedBox(height: 2),
+                const SizedBox(height: 2),
 
                 Text(
 
-                  "Expired documents may affect your ride requests",
+                  AppText.getText("Expired documents may affect your ride requests"),
 
-                  style: TextStyle(
+                  style: const TextStyle(
                     fontSize: 10,
                   ),
 
@@ -466,9 +467,9 @@ class _DocumentsScreenState extends State<DocumentsScreen> {
 
             ),
 
-            child:  Text(
+            child: Text(
 
-              "Update Now",
+              AppText.getText("Update Now"),
 
               style: TextStyle(
 
